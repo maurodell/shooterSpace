@@ -1,0 +1,213 @@
+/* UI del juego en la maqueta. Medidas en unidades de 1080 de ancho: calc(N * var(--px)).
+   Solo cosas que uGUI + TMP + NeonShapeGraphic pueden reproducir; lo que no, va comentado. */
+
+#screen {
+  --cian: #33FFFF;
+  --ambar: #FFB800;
+  --magenta: #FF33D9;
+  --verde: #4DFF73;
+  --violeta: #8C73FF;
+  --rojo: #FF521F;
+  --azul: #4D8BFF;
+  --gris: #8A93A6;
+  --fondo: #05050A;
+  --px: 0.333px; /* lo recalcula app.js: ancho de la pantalla / 1080 */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  color: #fff;
+  /* TMP usa LiberationSans SDF por defecto. */
+  font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.layer { position: absolute; inset: 0; z-index: 0; } /* cada capa = un Canvas: lo de una no se dibuja sobre la siguiente */
+.no-input { pointer-events: none; }
+.hidden { display: none !important; }
+
+/* SafeAreaFitter: anchors = Screen.safeArea. */
+.safe {
+  position: absolute;
+  top: var(--safe-t, 0px);
+  bottom: var(--safe-b, 0px);
+  left: var(--safe-l, 0px);
+  right: var(--safe-r, 0px);
+}
+
+[data-rt] { position: absolute; }
+.fill-all { position: absolute; inset: 0; }
+.strip { container-type: size; }
+
+/* ---------- Texto (TMP) ---------- */
+.t { font-size: calc(var(--fs, 40) * var(--px)); line-height: 1.1; white-space: nowrap; }
+.t.wrap { white-space: normal; }
+.b { font-weight: 700; letter-spacing: .05em; }
+.center { display: flex; align-items: center; justify-content: center; text-align: center; }
+.right { display: flex; align-items: center; justify-content: flex-end; text-align: right; }
+.wrap.center { align-items: flex-start; }
+/* Brillo del texto: en TMP, Glow del material o un Underlay. */
+.glow { text-shadow: 0 0 calc(14 * var(--px)) currentColor; }
+.c-cian { color: var(--cian); }
+.c-ambar { color: var(--ambar); }
+.c-magenta { color: var(--magenta); }
+.c-verde { color: var(--verde); }
+.c-azul { color: var(--azul); }
+.c-gris { color: var(--gris); }
+.c-dim { color: rgba(255, 255, 255, .55); }
+
+/* ---------- Formas neón ---------- */
+.neon > svg.neon-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.neon > :not(.neon-svg):not([data-rt]):not(.fill-all):not(.ico) { position: relative; }
+.dim35 { opacity: .35; }
+.dim28 { opacity: .28; }
+
+/* ---------- Botones: escala al presionar, como TouchControlFeedback ---------- */
+.btn { cursor: pointer; transition: transform .08s ease-out, opacity .2s; }
+.btn:active { transform: scale(.94); }
+.ico { position: absolute; inset: 26%; width: 48%; height: 48%; fill: none; stroke: var(--cian); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ico .ico-ambar { stroke: var(--ambar); fill: rgba(255, 184, 0, .25); }
+
+/* ---------- Franja 1: mapa ---------- */
+.routes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.routes line { stroke-linecap: round; }
+.routes .bloqueado { stroke: #4A5060; opacity: .5; }
+.routes .disponible, .routes .completado { stroke: var(--cian); opacity: .35; }
+.routes .sel { stroke: var(--cian); opacity: .95; animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: calc(-52 * var(--px)); } }
+
+.planet { cursor: pointer; }
+.planet .name { color: #fff; }
+.planet.bloqueado .name { color: #5d6474; }
+.planet .ring, .planet .pulse { display: none; pointer-events: none; }
+.planet.selected .ring, .planet.selected .pulse { display: block; }
+.planet .pulse { animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+.planet.shake { animation: shake .35s; }
+@keyframes shake { 20%, 60% { transform: translateX(calc(-10 * var(--px))); } 40%, 80% { transform: translateX(calc(10 * var(--px))); } }
+.planet .badge-ok { color: var(--verde); }
+.planet .card { display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--px)); }
+.planet .card .t { display: inline-flex; align-items: center; gap: calc(4 * var(--px)); }
+.cristal-ico { width: calc(16 * var(--px)); height: calc(26 * var(--px)); fill: rgba(255, 184, 0, .35); stroke: var(--ambar); stroke-width: 1.5; }
+.lock-ico { fill: none; stroke: #6a7284; stroke-width: 2.4; stroke-linecap: round; }
+
+#map-ship .rot { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.3, .8, .3, 1); }
+.rock { opacity: .55; pointer-events: none; }
+
+/* ---------- Franja 2: base / hangar ---------- */
+#base-stage { perspective: calc(2200 * var(--px)); perspective-origin: 50% 35%; cursor: grab; }
+#base-stage:active { cursor: grabbing; }
+.deck {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  top: 50%;
+  aspect-ratio: 9.4 / 4;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.deck-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.deck-svg path, .deck-svg line, .deck-svg circle { fill: none; stroke: var(--verde); stroke-linejoin: miter; stroke-linecap: round; }
+.deck-svg .hull { fill: rgba(77, 255, 115, .06); stroke: none; }
+.deck-svg .halo { stroke-opacity: .18; }
+.deck-svg .pad { stroke-dasharray: .14 .1; stroke-opacity: .6; }
+.deck-shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24%;
+  height: 46%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0));
+}
+.deck-ship {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+.deck-ship svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.deck-ship .body { fill: #071a1f; stroke: var(--cian); stroke-linejoin: miter; }
+.deck-ship .layer-low .body { fill: #040d10; stroke-opacity: .35; }
+.deck-ship .detail { fill: none; stroke: var(--cian); stroke-opacity: .7; }
+.deck-ship .halo { fill: none; stroke: var(--cian); stroke-opacity: .2; }
+.deck-ship .engine { fill: var(--ambar); animation: engine 1.1s ease-in-out infinite alternate; }
+@keyframes engine { from { opacity: .45; } to { opacity: 1; } }
+
+/* ---------- Franja 3: START ---------- */
+#start .t { pointer-events: none; }
+.arc { pointer-events: none; }
+.arc svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.arc circle { fill: none; stroke-width: 1.4; }
+.arc .arc-bg { stroke: rgba(51, 255, 255, .12); }
+.arc .arc-fg { stroke: var(--cian); stroke-opacity: .7; stroke-linecap: round; }
+
+/* ---------- Paneles ---------- */
+.panel .dim { position: absolute; inset: 0; background: rgba(5, 5, 10, .82); }
+.pulse-alpha { animation: alpha 1.4s ease-in-out infinite alternate; }
+@keyframes alpha { from { opacity: 1; } to { opacity: .3; } }
+.panel .after-delay { visibility: hidden; }
+.panel.ready .after-delay { visibility: visible; }
+.stat { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+
+.toggle .knob { transition: left .15s; }
+.toggle.off .knob { left: calc(10 * var(--px)) !important; }
+
+/* ---------- Partida simulada ---------- */
+.ammo-fill { position: absolute; left: 8%; top: 22%; bottom: 22%; width: 60%; background: var(--ambar); }
+.sim { border: calc(3 * var(--px)) dashed rgba(255, 255, 255, .25); background: rgba(5, 5, 10, .55); border-radius: calc(16 * var(--px)); }
+.sim-btn { cursor: pointer; border: calc(3 * var(--px)) dashed rgba(255, 255, 255, .45); border-radius: calc(10 * var(--px)); color: #dfe6f2; }
+.sim-btn:active { background: rgba(255, 255, 255, .08); }
+
+/* ---------- Toast y fundido ---------- */
+.toast {
+  background: rgba(10, 14, 20, .92);
+  border: calc(3 * var(--px)) solid rgba(51, 255, 255, .5);
+  color: #fff;
+  white-space: normal;
+  padding: 0 calc(28 * var(--px));
+  opacity: 0;
+  transition: opacity .25s;
+}
+.toast.on { opacity: 1; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
+#fade.on { opacity: 1; pointer-events: all; }
+
+/* ---------- "A definir" y notas de la maqueta ---------- */
+body.no-futuro .futuro { display: none !important; }
+body:not(.tags) .nota { display: none !important; }
+body.tags .futuro::after {
+  content: "A DEFINIR";
+  position: absolute;
+  top: calc(-12 * var(--px));
+  right: calc(-8 * var(--px));
+  padding: calc(3 * var(--px)) calc(8 * var(--px));
+  font: 700 calc(15 * var(--px)) / 1 "Liberation Sans", Arial, sans-serif;
+  letter-spacing: .05em;
+  color: var(--magenta);
+  background: #1d0a1c;
+  border: calc(2 * var(--px)) dashed var(--magenta);
+  border-radius: calc(6 * var(--px));
+  pointer-events: none;
+  z-index: 5;
+  white-space: nowrap;
+}
+body.tags .arc.futuro::after { display: none; }
+#screen.has-panel .sim { visibility: hidden; }
+body.tags .stat.futuro::after { top: 50%; right: auto; left: calc(100% + 12 * var(--px)); transform: translateY(-50%); }
+
+/* ---------- Decoración del dispositivo ---------- */
+.decor { display: none; pointer-events: none; z-index: 25; }
+#screen[data-decor="island"] .island { display: block; background: #000; border-radius: calc(48 * var(--px)); }
+#screen[data-decor="hole"] .hole { display: block; background: #000; border-radius: 50%; box-shadow: 0 0 0 calc(3 * var(--px)) #111; }
+#screen[data-decor="island"] .homebar,
+#screen[data-decor="hole"] .homebar { display: block; background: rgba(255, 255, 255, .6); border-radius: calc(7 * var(--px)); }

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05050A">
+<title>NavesShooter · Maqueta del menú</title>
+<link rel="stylesheet" href="css/maqueta.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+
+<!-- ============ Herramientas de la maqueta (no son parte del juego) ============ -->
+<button id="tools-toggle" type="button" aria-label="Herramientas">⚙</button>
+<aside id="tools">
+  <h1>Maqueta · Menú principal</h1>
+  <p class="sub">NavesShooter · referencia 1080×1920, CanvasScaler por ancho</p>
+
+  <label class="row">Pantalla
+    <select id="opt-device"></select>
+  </label>
+  <label class="check"><input type="checkbox" id="opt-safe"> Área segura simulada (notch y home)</label>
+  <label class="check"><input type="checkbox" id="opt-futuro"> Mostrar elementos futuros</label>
+  <label class="check"><input type="checkbox" id="opt-tags"> Etiquetas "a definir" y notas</label>
+  <label class="check"><input type="checkbox" id="opt-guides"> Guías de los rects</label>
+  <label class="check"><input type="checkbox" id="opt-boceto"> Ver boceto al lado</label>
+
+  <h2>Inspeccionar</h2>
+  <label class="check"><input type="checkbox" id="opt-inspect"> Modo inspección (tocá un elemento)</label>
+  <pre id="inspect-out">Activá el modo inspección y tocá un elemento para ver sus valores de RectTransform.</pre>
+
+  <h2>Progreso de prueba</h2>
+  <div class="buttons">
+    <button type="button" data-demo="nuevo">Nuevo</button>
+    <button type="button" data-demo="mitad">A mitad</button>
+    <button type="button" data-demo="completo">Todo completo</button>
+  </div>
+
+  <h2>Navegación</h2>
+  <div class="buttons">
+    <button type="button" id="btn-back">◁ Atrás de Android (Esc)</button>
+  </div>
+</aside>
+
+<main id="stage">
+  <div id="device">
+    <div id="screen">
+      <canvas id="stars" data-name="SpaceBackground (en Unity: SpaceBackdrop + ParticleStarfield)"></canvas>
+
+      <!-- ===================== MENÚ PRINCIPAL (escena MainMenu, Canvas "Menu") ===================== -->
+      <div class="layer" id="menu" data-name="Menu">
+        <div class="safe" data-name="SafeArea">
+
+          <!-- Franja 1: misión seleccionada (40%) -->
+          <section class="strip" id="strip-mission" data-name="MissionStrip" data-rt="min=0,0.6 max=1,1">
+            <svg class="routes" id="routes" aria-hidden="true"></svg>
+            <div class="t b c-cian glow" id="system-title" data-name="SystemTitle" data-rt="a=0,1 p=0,1 pos=36,-24 size=460,56" style="--fs:40">SISTEMA 1</div>
+            <div class="t right c-dim" id="planet-info" data-name="PlanetInfo" data-rt="a=1,1 p=1,1 pos=-36,-28 size=600,50" style="--fs:30"></div>
+            <div id="planets" data-name="Planets" data-rt="stretch"></div>
+            <div id="map-ship" data-name="ShipMarker" data-rt="a=0.5,0.5 size=96,96">
+              <div class="rot"><div class="neon fill-all" data-shape="triangulo" data-color="cian" data-fill="0.15" data-thickness="5" data-glow="6"></div></div>
+            </div>
+            <div class="btn neon hidden" id="jump-btn" data-action="jump" data-name="JumpSystemButton" data-shape="rect" data-color="verde" data-fill="0.15" data-rt="a=0.5,0.5 pos=0,-130 size=560,90">
+              <span class="t b c-verde center fill-all" style="--fs:36">SALTO AL SISTEMA 2 ›</span>
+            </div>
+            <div class="rock neon" data-shape="roca" data-seed="3" data-color="violeta" data-thickness="4" data-glow="4" data-rt="a=0.07,0.9 size=60,60"></div>
+            <div class="rock neon" data-shape="roca" data-seed="8" data-color="violeta" data-thickness="3" data-glow="3" data-rt="a=0.13,0.82 size=36,36"></div>
+            <div class="rock neon" data-shape="roca" data-seed="5" data-color="violeta" data-thickness="4" data-glow="4" data-rt="a=0.94,0.55 size=52,52"></div>
+            <div class="rock neon" data-shape="roca" data-seed="11" data-color="violeta" data-thickness="3" data-glow="3" data-rt="a=0.58,0.12 size=40,40"></div>
+          </section>
+
+          <!-- Franja 2: base / hangar con la nave aterrizada (35%) -->
+          <section class="strip" id="strip-base" data-name="BaseStrip" data-rt="min=0,0.25 max=1,0.6">
+            <div id="base-stage" data-name="ShipViewZone (RaycastZone + arrastre)" data-rt="stretch">
+              <div class="deck" id="deck">
+                <svg class="deck-svg" viewBox="-4.7 -2 9.4 4" aria-hidden="true" id="deck-svg"></svg>
+                <div class="deck-shadow"></div>
+                <div class="deck-ship" id="deck-ship"></div>
+              </div>
+            </div>
+            <div class="btn area neon" data-action="area" data-area="tecnologias" data-name="TechButton" data-shape="rect" data-color="azul" data-fill="0.14" data-rt="min=0.04,0.74 max=0.42,0.92">
+              <span class="t b c-azul center fill-all" style="--fs:38">TECNOLOGÍAS</span>
+            </div>
+            <div class="btn area neon" data-action="area" data-area="recursos" data-name="ResourcesButton" data-shape="rect" data-color="verde" data-fill="0.14" data-rt="min=0.58,0.78 max=0.96,0.96">
+              <span class="t b c-verde center fill-all" style="--fs:38">RECURSOS</span>
+            </div>
+            <div class="btn area neon" data-action="area" data-area="mejorar" data-name="UpgradeButton" data-shape="rect" data-color="ambar" data-fill="0.14" data-rt="min=0.04,0.1 max=0.42,0.28">
+              <span class="t b c-ambar center fill-all" style="--fs:38">MEJORAR NAVE</span>
+            </div>
+            <div class="btn area neon futuro" data-action="area" data-area="cuarta" data-name="FourthButton" data-shape="rect" data-color="gris" data-fill="0.14" data-rt="min=0.58,0.16 max=0.96,0.34">
+              <span class="t b c-gris center fill-all" style="--fs:38">¿4º ÁREA?</span>
+            </div>
+            <div class="t center c-dim nota" data-name="(nota de maqueta)" data-rt="a=0.5,0 p=0.5,0 pos=0,8 size=420,34" style="--fs:22">NAVE PROVISORIA · ARRASTRÁ PARA GIRAR</div>
+          </section>
+
+          <!-- Franja 3: quick start y misiones temporales (25%) -->
+          <section class="strip" id="strip-bar" data-name="QuickStartStrip" data-rt="min=0,0 max=1,0.25">
+            <div class="btn neon futuro" data-action="area" data-area="temporales" id="timed" data-name="TimedMission" data-shape="rect" data-color="magenta" data-fill="0.12" data-thickness="4" data-glow="6" data-rt="min=0.03,0.72 max=0.33,0.98">
+              <div class="t b center" id="timed-clock" data-rt="a=0.5,0.66 size=300,48" style="--fs:40">00:00:00</div>
+              <div class="t b center c-ambar" data-rt="a=0.5,0.27 size=300,40" style="--fs:32">513 ★ <span class="c-dim">· ×2</span></div>
+            </div>
+
+            <div class="arc futuro" data-name="StartProgressArc" data-rt="a=0.5,0.47 size=430,430 fit=1">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" class="arc-bg"/>
+                <circle cx="50" cy="50" r="48" class="arc-fg" id="arc-fg"/>
+              </svg>
+            </div>
+            <div class="btn round neon" id="start" data-action="start" data-name="StartButton" data-shape="circulo" data-color="cian" data-fill="0.1" data-thickness="10" data-glow="14" data-rt="a=0.5,0.47 size=360,360 fit=0.84">
+              <div class="t b center futuro c-cian" data-name="Energy (11/13)" data-rt="a=0.5,0.5 pos=0,92 size=220,44" style="--fs:30">▲ 11/13</div>
+              <div class="t b center glow" data-name="StartLabel" data-rt="a=0.5,0.5 size=330,90" style="--fs:80">START</div>
+              <div class="t b center c-cian" id="start-planet" data-name="StartPlanet" data-rt="a=0.5,0.5 pos=0,-74 size=300,40" style="--fs:28"></div>
+            </div>
+
+            <div class="btn round neon" data-action="settings" data-name="SettingsButton" data-shape="circulo" data-color="cian" data-fill="0.08" data-rt="a=0.12,0.38 size=150,150">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+            </div>
+            <div class="btn round neon futuro" data-action="area" data-area="nave" data-name="ShipStarButton" data-shape="circulo" data-color="cian" data-fill="0.08" data-rt="a=0.88,0.38 size=150,150">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 15-6-3-6 3z"/><path class="ico-ambar" d="M17 14l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z"/></svg>
+              <div class="neon badge" data-shape="circulo" data-color="magenta" data-fill="0.9" data-thickness="3" data-glow="0" data-rt="a=1,1 pos=-22,-22 size=50,50"><span class="t b center fill-all" style="--fs:30">!</span></div>
+            </div>
+            <div class="btn round neon futuro" data-action="area" data-area="ranking" data-name="RankingButton" data-shape="circulo" data-color="cian" data-fill="0.08" data-thickness="4" data-glow="5" data-rt="a=0.8,0.86 size=100,100">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h5v7M9 20V8h6v12M15 20v-9h5v9M3 20h18"/></svg>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ===================== PARTIDA SIMULADA (escena Game, Canvas HUD + TouchControls) ===================== -->
+      <div class="layer hidden" id="game" data-name="Game (simulada)">
+        <div class="safe" data-name="SafeArea">
+          <div data-name="PlayerStatus" data-rt="a=0,1 p=0,1 pos=30,-62 size=192,92">
+            <div class="lives" data-name="Lives" data-rt="a=0,1 p=0,1 size=192,56">
+              <div class="neon" data-shape="rombo" data-color="cian" data-rt="a=0,0.5 p=0,0.5 pos=0,0 size=56,56"></div>
+              <div class="neon" data-shape="rombo" data-color="cian" data-rt="a=0,0.5 p=0,0.5 pos=68,0 size=56,56"></div>
+              <div class="neon" data-shape="rombo" data-color="cian" data-rt="a=0,0.5 p=0,0.5 pos=136,0 size=56,56"></div>
+            </div>
+            <div class="ammo" data-name="AmmoBar" data-rt="a=0,0 p=0,0 size=192,28">
+              <div class="ammo-fill" id="ammo-fill"></div>
+              <div class="neon fill-all" data-shape="rect" data-color="ambar" data-thickness="3" data-glow="3"></div>
+            </div>
+          </div>
+          <div class="t b center" id="hud-score" data-name="Score" data-rt="a=0.5,1 p=0.5,1 pos=0,-48 size=400,80" style="--fs:60">0</div>
+          <div data-name="Radar" data-rt="a=1,1 p=1,1 pos=-30,-30 size=240,240">
+            <div class="neon fill-all dim35" data-shape="circulo" data-color="cian" data-thickness="4" data-glow="4"></div>
+            <div class="neon dim35" data-shape="circulo" data-color="cian" data-thickness="3" data-glow="0" data-rt="a=0.5,0.5 size=120,120"></div>
+            <div class="neon" data-shape="triangulo" data-color="cian" data-thickness="3" data-glow="2" data-rt="a=0.5,0.5 size=30,30"></div>
+            <div class="neon" data-shape="rombo" data-color="verde" data-fill="0.6" data-thickness="3" data-glow="3" data-rt="a=0.5,0.97 p=0.5,1 size=30,30"></div>
+            <div class="neon" data-shape="circulo" data-color="rojo" data-fill="1" data-thickness="2" data-glow="0" data-rt="a=0.3,0.62 size=18,18"></div>
+            <div class="neon" data-shape="circulo" data-color="rojo" data-fill="1" data-thickness="2" data-glow="0" data-rt="a=0.74,0.4 size=18,18"></div>
+          </div>
+          <div class="t b center c-cian" id="hud-progress" data-name="RadarProgress" data-rt="a=1,1 p=0.5,1 pos=-150,-280 size=240,44" style="--fs:32">0%</div>
+
+          <div class="neon dim28" data-name="Joystick" data-shape="circulo" data-color="cian" data-rt="a=0.22,0.15 size=260,260">
+            <div class="t center c-cian fill-all" id="hud-joy" style="--fs:24">FLOTANTE</div>
+          </div>
+          <div class="neon dim28" data-name="FireButton" data-shape="circulo" data-color="cian" data-rt="a=0.84,0.13 size=200,200">
+            <div class="neon" data-shape="triangulo" data-color="cian" data-rt="a=0.5,0.5 size=90,90"></div>
+          </div>
+
+          <div class="sim" data-name="(simulación, solo maqueta)" data-rt="a=0.5,0.52 size=720,560">
+            <div class="t b center c-dim" data-rt="a=0.5,1 p=0.5,1 pos=0,-34 size=680,40" style="--fs:28">PARTIDA SIMULADA · SOLO MAQUETA</div>
+            <div class="t b center c-cian" id="sim-planet" data-rt="a=0.5,1 p=0.5,1 pos=0,-90 size=680,60" style="--fs:48"></div>
+            <div class="sim-btn" data-action="sim-pause" data-rt="a=0.5,0.56 size=620,96"><span class="t b center fill-all" style="--fs:36">PAUSA</span></div>
+            <div class="sim-btn" data-action="sim-die" data-rt="a=0.5,0.36 size=620,96"><span class="t b center fill-all" style="--fs:36">MORIR</span></div>
+            <div class="sim-btn" data-action="sim-win" data-rt="a=0.5,0.16 size=620,96"><span class="t b center fill-all" style="--fs:32">ACOPLAR (COMPLETAR NIVEL)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PANELES ===================== -->
+
+      <!-- Ajustes -->
+      <div class="layer panel hidden" id="p-settings" data-name="SettingsPanel" data-tap="close" data-back="close">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="box neon" data-name="Box" data-shape="rect" data-color="cian" data-fill="0.94" data-fillcolor="fondo" data-rt="min=0.06,0.26 max=0.94,0.74">
+            <div class="t b center c-cian glow" data-rt="a=0.5,1 p=0.5,1 pos=0,-50 size=600,80" style="--fs:64">AJUSTES</div>
+            <div class="btn round neon" data-action="close" data-name="CloseButton" data-shape="circulo" data-color="gris" data-thickness="4" data-glow="4" data-rt="a=1,1 p=1,1 pos=-28,-28 size=90,90">
+              <span class="t b center fill-all c-gris" style="--fs:40">✕</span>
+            </div>
+
+            <div data-name="VibrationRow" data-rt="min=0.07,0.6 max=0.93,0.72">
+              <div class="t b" data-rt="a=0,0.5 p=0,0.5 size=400,50" style="--fs:38">VIBRACIÓN</div>
+              <div class="btn toggle neon" id="vib-toggle" data-action="vib" data-name="Toggle" data-shape="rect" data-color="cian" data-fill="0.2" data-thickness="4" data-glow="4" data-rt="a=1,0.5 p=1,0.5 size=180,84">
+                <div class="neon knob" data-shape="rombo" data-color="cian" data-fill="0.8" data-thickness="3" data-glow="0" data-rt="a=1,0.5 p=1,0.5 pos=-10,0 size=64,64"></div>
+              </div>
+            </div>
+
+            <div data-name="JoystickRow" data-rt="min=0.07,0.42 max=0.93,0.54">
+              <div class="t b" data-rt="a=0,0.5 p=0,0.5 size=300,50" style="--fs:38">JOYSTICK</div>
+              <div class="btn seg neon" data-action="joy" data-value="fijo" data-shape="rect" data-color="gris" data-thickness="4" data-glow="4" data-rt="a=1,0.5 p=1,0.5 pos=-226,0 size=220,84">
+                <span class="t b center fill-all" style="--fs:30">FIJO</span>
+              </div>
+              <div class="btn seg neon" data-action="joy" data-value="flotante" data-shape="rect" data-color="gris" data-thickness="4" data-glow="4" data-rt="a=1,0.5 p=1,0.5 size=220,84">
+                <span class="t b center fill-all" style="--fs:30">FLOTANTE</span>
+              </div>
+            </div>
+
+            <div class="btn neon" data-action="wipe" data-name="WipeButton" data-shape="rect" data-color="magenta" data-fill="0.1" data-rt="a=0.5,0.18 size=600,110">
+              <span class="t b center fill-all c-magenta" style="--fs:36">BORRAR PROGRESO</span>
+            </div>
+            <div class="t center c-dim nota" data-rt="a=0.5,0 p=0.5,0 pos=0,24 size=700,32" style="--fs:22">Ajustes en SaveData · vibración la respeta Haptics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmar borrado -->
+      <div class="layer panel hidden" id="p-confirm" data-name="ConfirmWipePanel" data-back="close">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="box neon" data-name="Box" data-shape="rect" data-color="magenta" data-fill="0.96" data-fillcolor="fondo" data-rt="min=0.08,0.36 max=0.92,0.64">
+            <div class="t b center c-magenta glow" data-rt="a=0.5,0.75 size=860,70" style="--fs:48">¿BORRAR TODO EL PROGRESO?</div>
+            <div class="t center c-dim wrap" data-rt="a=0.5,0.52 size=760,90" style="--fs:30">Se pierden planetas completados y récords. Los ajustes se conservan.</div>
+            <div class="btn neon" data-action="close" data-shape="rect" data-color="cian" data-fill="0.1" data-rt="a=0.28,0.2 size=360,110">
+              <span class="t b center fill-all c-cian" style="--fs:36">CANCELAR</span>
+            </div>
+            <div class="btn neon" data-action="wipe-ok" data-shape="rect" data-color="magenta" data-fill="0.15" data-rt="a=0.72,0.2 size=360,110">
+              <span class="t b center fill-all c-magenta" style="--fs:36">BORRAR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximamente -->
+      <div class="layer panel hidden" id="p-soon" data-name="ComingSoonPanel" data-tap="close" data-back="close">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="box neon" id="soon-box" data-name="Box" data-shape="rect" data-color="cian" data-fill="0.94" data-fillcolor="fondo" data-rt="min=0.08,0.3 max=0.92,0.7">
+            <div class="btn round neon" data-action="close" data-shape="circulo" data-color="gris" data-thickness="4" data-glow="4" data-rt="a=1,1 p=1,1 pos=-28,-28 size=90,90">
+              <span class="t b center fill-all c-gris" style="--fs:40">✕</span>
+            </div>
+            <div class="neon" id="soon-icon" data-shape="rombo" data-color="cian" data-fill="0.12" data-rt="a=0.5,0.74 size=180,180"></div>
+            <div class="t b center glow" id="soon-title" data-rt="a=0.5,0.5 size=900,80" style="--fs:60"></div>
+            <div class="t b center c-dim" data-rt="a=0.5,0.39 size=900,50" style="--fs:36">PRÓXIMAMENTE</div>
+            <div class="t center c-dim wrap" id="soon-desc" data-rt="a=0.5,0.18 size=780,130" style="--fs:28"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pausa -->
+      <div class="layer panel hidden" id="p-pause" data-name="PausePanel" data-tap="resume" data-back="resume">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="t b center c-cian glow" data-name="PauseText" data-rt="a=0.5,0.58 size=1000,150" style="--fs:120">PAUSA</div>
+          <div class="t center pulse-alpha" data-rt="a=0.5,0.47 size=1000,60" style="--fs:44">TOCÁ PARA CONTINUAR</div>
+          <div class="btn neon" data-action="menu" data-name="MenuButton" data-shape="rect" data-color="cian" data-fill="0.1" data-rt="a=0.5,0.2 size=420,120">
+            <span class="t b center fill-all c-cian" style="--fs:44">MENÚ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game over -->
+      <div class="layer panel hidden" id="p-gameover" data-name="GameOverPanel" data-tap="retry" data-back="menu" data-delay="500">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="t b center c-magenta glow" data-name="GameOverText" data-rt="a=0.5,0.58 size=1000,150" style="--fs:120">GAME OVER</div>
+          <div class="t center pulse-alpha after-delay" data-rt="a=0.5,0.47 size=1000,60" style="--fs:44">TOCÁ PARA REINTENTAR</div>
+          <div class="btn neon" data-action="menu" data-name="MenuButton" data-shape="rect" data-color="cian" data-fill="0.1" data-rt="a=0.5,0.2 size=420,120">
+            <span class="t b center fill-all c-cian" style="--fs:44">MENÚ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen del nivel -->
+      <div class="layer panel hidden" id="p-summary" data-name="LevelCompletedPanel" data-tap="next" data-back="base" data-delay="1000">
+        <div class="dim"></div>
+        <div class="safe" data-name="SafeArea">
+          <div class="t b center c-verde glow" id="sum-title" data-name="LevelCompletedText" data-rt="a=0.5,0.78 size=1040,110" style="--fs:80">NIVEL 1 COMPLETADO</div>
+          <div class="t b center c-dim" id="sum-planet" data-rt="a=0.5,0.715 size=1000,50" style="--fs:36"></div>
+          <div data-name="StatsText" data-rt="min=0.16,0.42 max=0.84,0.66">
+            <div class="stat" data-rt="min=0,0.75 max=1,1"><span class="t c-dim" style="--fs:36">PUNTAJE</span><span class="t b" id="sum-score" style="--fs:44"></span></div>
+            <div class="stat" data-rt="min=0,0.5 max=1,0.75"><span class="t c-dim" style="--fs:36">ENEMIGOS</span><span class="t b" id="sum-enemies" style="--fs:44"></span></div>
+            <div class="stat" data-rt="min=0,0.25 max=1,0.5"><span class="t c-dim" style="--fs:36">TIEMPO</span><span class="t b" id="sum-time" style="--fs:44"></span></div>
+            <div class="stat futuro" data-rt="min=0,0 max=1,0.25"><span class="t c-dim" style="--fs:36">MINERALES</span><span class="t b c-ambar" id="sum-minerals" style="--fs:44"></span></div>
+          </div>
+          <div class="t b center c-ambar hidden" id="sum-record" data-name="RecordBadge" data-rt="a=0.5,0.385 size=600,50" style="--fs:34">¡NUEVO RÉCORD!</div>
+          <div class="btn neon" data-action="base" data-name="BaseButton" data-shape="rect" data-color="cian" data-fill="0.1" data-rt="a=0.28,0.22 size=400,120">
+            <span class="t b center fill-all c-cian" style="--fs:44">BASE</span>
+          </div>
+          <div class="btn neon" data-action="next" data-name="NextButton" data-shape="rect" data-color="verde" data-fill="0.12" data-rt="a=0.72,0.22 size=400,120">
+            <span class="t b center fill-all c-verde" id="sum-next" style="--fs:40">SIGUIENTE</span>
+          </div>
+          <div class="t center pulse-alpha after-delay" data-name="ContinueText" data-rt="a=0.5,0.1 size=1000,60" style="--fs:40">TOCÁ PARA CONTINUAR</div>
+        </div>
+      </div>
+
+      <!-- Aviso breve -->
+      <div class="layer no-input" data-name="Toast">
+        <div class="safe">
+          <div class="t b center toast" id="toast" data-rt="a=0.5,0.32 size=960,120" style="--fs:30"></div>
+        </div>
+      </div>
+
+      <!-- Fundido entre escenas (SceneLoader) -->
+      <div id="fade" data-name="SceneFade"></div>
+
+      <!-- Decoración del dispositivo simulado -->
+      <div class="decor island" data-rt="a=0.5,1 p=0.5,1 pos=0,-34 size=330,96"></div>
+      <div class="decor hole" data-rt="a=0.5,1 p=0.5,1 pos=0,-22 size=34,34"></div>
+      <div class="decor homebar" data-rt="a=0.5,0 p=0.5,0 pos=0,24 size=380,14"></div>
+    </div>
+  </div>
+
+  <figure id="ref">
+    <img src="../referencia/boceto.jpeg" alt="Boceto del menú principal (draft)">
+    <figcaption>Boceto original (draft)</figcaption>
+  </figure>
+</main>
+
+<script src="js/rect.js"></script>
+<script src="js/neon.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

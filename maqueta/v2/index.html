@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#020304">
+<title>NavesShooter · Maqueta del menú v2</title>
+<link rel="stylesheet" href="css/maqueta.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+
+<!-- ============ Herramientas de la maqueta (no son parte del juego) ============ -->
+<button id="tools-toggle" type="button" aria-label="Herramientas">⚙</button>
+<aside id="tools">
+  <h1>Maqueta v2 · Menú principal</h1>
+  <p class="sub">NavesShooter · referencia 1080×1920, CanvasScaler por ancho</p>
+  <label class="row" id="row-device">Pantalla <select id="opt-device"></select></label>
+  <label class="check" id="row-safe"><input type="checkbox" id="opt-safe"> Área segura simulada (notch y home)</label>
+  <label class="check"><input type="checkbox" id="opt-hubs"> Mostrar los HUB</label>
+  <label class="check"><input type="checkbox" id="opt-guides"> Guías de los rects</label>
+
+  <h2>Animación de carga</h2>
+  <div class="buttons">
+    <button type="button" data-play="all">▶ Los 3 HUB</button>
+    <button type="button" data-play="0">HUB 1</button>
+    <button type="button" data-play="1">HUB 2</button>
+    <button type="button" data-play="2">HUB 3</button>
+  </div>
+  <label class="check"><input type="checkbox" id="opt-slow"> Cámara lenta (×4)</label>
+
+  <h2>HUB 1 · progreso de prueba</h2>
+  <div class="buttons">
+    <button type="button" data-done="0">Nuevo</button>
+    <button type="button" data-done="1">1 completo</button>
+    <button type="button" data-done="2">2 completos</button>
+    <button type="button" data-done="4">Todo completo</button>
+  </div>
+
+  <h2>HUB 2 · datos de prueba</h2>
+  <div class="buttons">
+    <button type="button" data-minerals="0">Sin minerales</button>
+    <button type="button" data-minerals="500">500</button>
+    <button type="button" data-minerals="9999">9999</button>
+    <button type="button" id="btn-reset-tech">Borrar compras</button>
+  </div>
+</aside>
+
+<main id="stage">
+  <div id="device">
+    <div id="screen">
+      <!-- Fondo del menú: el mismo paisaje sin planetas ni órbitas. Está siempre debajo de la imagen de carga. -->
+      <img id="background-menu" src="img/fondo2.jpg" alt="" draggable="false">
+      <!-- Imagen de carga: se desvanece cuando terminan de abrirse los 3 HUB y deja ver la del menú. Ocupa toda la pantalla, también detrás del notch. En Unity: Image + AspectRatioFitter (Envelope Parent). -->
+      <img id="background" src="img/fondo.jpg" alt="" draggable="false">
+
+      <div class="layer" id="menu">
+        <div class="safe">
+          <!-- Las 3 franjas miden lo mismo que en v1: 40 / 35 / 25% del área segura. El contenido va dentro de .hub-body. -->
+          <section class="strip hub" id="hub-mission" data-name="MissionStrip" data-rt="min=0,0.6 max=1,1">
+            <div class="hub-frame"><i></i><i></i><i></i><i></i><b class="hub-scan"></b></div>
+            <!-- Los planetas los agrega js/hub-mission.js. -->
+            <div class="hub-body">
+              <canvas aria-hidden="true"></canvas>
+              <div class="t b head" data-rt="a=0,1 p=0,1 pos=34,-26 size=420,48" style="--fs:38">SISTEMA 1 <span id="mission-count"></span></div>
+              <div class="t b head right" id="mission-info" aria-live="polite" data-rt="a=1,1 p=1,1 pos=-34,-26 size=600,48" style="--fs:30"></div>
+            </div>
+          </section>
+          <section class="strip hub" id="hub-base" data-name="BaseStrip" data-rt="min=0,0.25 max=1,0.6">
+            <div class="hub-frame"><i></i><i></i><i></i><i></i><b class="hub-scan"></b></div>
+            <div class="hub-body">
+              <!-- Arriba: carrusel (las tarjetas las agrega js/hub-base.js). -->
+              <div id="tech-carousel" data-name="TechCarousel" data-rt="min=0.012,0.71 max=0.988,0.98"><div id="tech-track"></div></div>
+              <div class="t b head" id="tech-message" aria-live="polite" data-rt="a=0,0.68 p=0,0.5 pos=24,0 size=760,36" style="--fs:26">TECNOLOGÍAS</div>
+              <div class="t b head right" id="tech-balance" data-rt="a=1,0.68 p=1,0.5 pos=-24,0 size=240,36" style="--fs:30"></div>
+              <!-- Abajo: nave elegida, en 3D sobre su plataforma (js/ship-view.js). Deslizar cambia de nave. -->
+              <div id="base-main" data-name="BaseMain" data-rt="min=0.012,0.03 max=0.988,0.65">
+                <div id="ship-zone" data-name="ShipZone (RaycastZone + arrastre)" tabindex="0" role="group" aria-label="Elegir nave: flechas izquierda y derecha" data-rt="min=0,0.17 max=1,1">
+                  <canvas data-name="ShipView" data-rt="min=0,0 max=1,0.92" aria-hidden="true"></canvas>
+                </div>
+                <div class="t b head no-input" id="ship-name" aria-live="polite" data-rt="a=0,1 p=0,1 pos=22,-14 size=560,44" style="--fs:36"></div>
+                <div class="t b head right no-input" id="ship-upgrades" data-rt="a=1,1 p=1,1 pos=-22,-14 size=400,44" style="--fs:26"></div>
+                <div id="ship-stats" data-rt="min=0.02,0.03 max=0.98,0.17"></div>
+              </div>
+            </div>
+          </section>
+          <section class="strip hub" id="hub-start" data-name="QuickStartStrip" data-rt="min=0,0 max=1,0.25">
+            <div class="hub-frame"><i></i><i></i><i></i><i></i><b class="hub-scan"></b></div>
+            <div class="hub-body">
+              <!-- El dibujo de los dos botones lo arma js/hub-start.js. -->
+              <button type="button" id="start" data-name="StartButton" data-rt="a=0.5,0.5 size=460,460 fit=0.9"></button>
+              <button type="button" id="settings" data-name="SettingsButton" aria-label="Ajustes" data-rt="a=0.085,0.17 size=84,84 fit=0.23"></button>
+              <button type="button" id="ranking" data-name="RankingButton" aria-label="Ranking" data-rt="a=0.915,0.17 size=84,84 fit=0.23"></button>
+              <button type="button" id="timed" data-name="TimedMissionButton" aria-label="Misión temporal" data-rt="a=0.085,0.83 size=84,84 fit=0.23"></button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Compra de un componente -->
+      <div class="layer pop" id="p-buy" data-name="BuyPanel" role="dialog" aria-modal="true" aria-labelledby="buy-name">
+        <div class="safe">
+          <div class="pop-box" data-rt="a=0.5,0.5 size=880,840">
+            <div class="pop-clip">
+              <svg class="pop-frame frame-art" viewBox="0 0 880 840" aria-hidden="true">
+                <path class="outer" d="M34,0H846L872,10L880,34V806L872,830L846,840H34L8,830L0,806V34L8,10Z"/>
+                <path class="inner" d="M44,16H836L858,24L864,44V796L858,816L836,824H44L22,816L16,796V44L22,24Z"/>
+                <path class="accent-halo" d="M-4,130L-22,148V330L-4,348ZM-4,560L-22,578V690L-4,708ZM884,330L902,348V560L884,578Z"/>
+                <path class="accent" d="M-4,130L-22,148V330L-4,348ZM-4,560L-22,578V690L-4,708ZM884,330L902,348V560L884,578Z"/>
+                <path class="callout" d="M430,0L490,-60H540M612,-76H820M612,-60H750M612,-44H790"/>
+                <path class="callout" d="M576,-86L592,-72V-48L576,-34L560,-48V-72Z"/><path class="accent" d="M576,-72L583,-60L576,-48L569,-60Z"/>
+              </svg>
+              <div class="pop-body">
+                <div id="buy-icon" data-rt="a=0.5,1 p=0.5,1 pos=0,-76 size=170,170"></div>
+                <div class="t b center" id="buy-name" data-rt="a=0.5,1 p=0.5,1 pos=0,-276 size=800,70" style="--fs:56"></div>
+                <div class="t b center" id="buy-level" data-rt="a=0.5,1 p=0.5,1 pos=0,-360 size=800,50" style="--fs:36"></div>
+                <div class="t center wrap" id="buy-effect" data-rt="a=0.5,1 p=0.5,1 pos=0,-440 size=720,110" style="--fs:36"></div>
+                <button type="button" class="t b" id="buy-cancel" data-rt="a=0.5,0 p=1,0 pos=-20,90 size=350,116" style="--fs:36">CANCELAR</button>
+                <button type="button" class="t b" id="buy-ok" data-rt="a=0.5,0 p=0,0 pos=20,90 size=350,116" style="--fs:36"></button>
+              </div>
+            </div>
+            <i class="pop-line top"></i><i class="pop-line bottom"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ajustes -->
+      <div class="layer pop" id="p-settings" data-name="SettingsPanel" role="dialog" aria-modal="true" aria-labelledby="set-title">
+        <div class="safe">
+          <div class="pop-box" data-rt="a=0.5,0.5 size=920,940">
+            <div class="pop-clip">
+              <svg class="pop-frame" viewBox="0 0 920 940" aria-hidden="true">
+                <defs><linearGradient id="pop-fill" x2="0" y2="1"><stop offset="0" stop-color="#1E242A"/><stop offset="1" stop-color="#08080A"/></linearGradient></defs>
+                <g class="frame-art" id="frame-notch"><path class="outer" d="M70,0H860L920,60V880L860,940H60L0,880V120L30,90V40Z"/>
+                <path class="inner" d="M77,16H853L904,67V873L853,924H67L16,873V127L46,97V47Z"/>
+                <path class="accent-halo" d="M286,-4L306,-22H700L720,-4ZM924,146L942,164V560L924,578Z"/>
+                <path class="accent" d="M286,-4L306,-22H700L720,-4ZM924,146L942,164V560L924,578ZM924,640L934,650V800L924,810Z"/>
+                <path class="callout" d="M110,0V-58H142M196,-74H420M196,-58H340M196,-42H380"/>
+                <circle class="callout" cx="164" cy="-58" r="18"/><circle class="accent" cx="164" cy="-58" r="7"/></g>
+              </svg>
+              <div class="pop-body">
+                <div class="t b center pop-title" id="set-title" data-rt="a=0.5,1 p=0.5,1 pos=0,-62 size=600,76" style="--fs:60">AJUSTES</div>
+                <button type="button" class="pop-close" id="set-close" aria-label="Cerrar" data-rt="a=1,1 p=1,1 pos=-50,-54 size=92,92"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6 6 6M6-6-6 6"/></svg></button>
+                <div class="pop-rule" data-rt="min=0.07,1 max=0.93,1 p=0.5,1 pos=0,-176 size=0,3"></div>
+                <div id="set-main" data-rt="stretch">
+                  <div class="t b" data-rt="a=0,1 p=0,0.5 pos=70,-290 size=380,50" style="--fs:38" id="lbl-vibration">VIBRACIÓN</div>
+                  <button type="button" id="set-vibration" role="switch" aria-labelledby="lbl-vibration" data-rt="a=1,1 p=1,0.5 pos=-70,-290 size=190,88"><i></i></button>
+                  <div class="t b" data-rt="a=0,1 p=0,0.5 pos=70,-450 size=300,50" style="--fs:38">JOYSTICK</div>
+                  <button type="button" class="t b" data-joystick="fijo" data-rt="a=1,1 p=1,0.5 pos=-306,-450 size=220,96" style="--fs:32">FIJO</button>
+                  <button type="button" class="t b" data-joystick="flotante" data-rt="a=1,1 p=1,0.5 pos=-70,-450 size=224,96" style="--fs:32">FLOTANTE</button>
+                  <button type="button" class="t b" id="btn-wipe" data-rt="a=0.5,0 p=0.5,0 pos=0,110 size=640,116" style="--fs:36">BORRAR PROGRESO</button>
+                </div>
+                <div id="set-confirm" data-rt="stretch" hidden>
+                  <div class="t b center" data-rt="a=0.5,1 p=0.5,0.5 pos=0,-320 size=800,60" style="--fs:42">¿BORRAR TODO EL PROGRESO?</div>
+                  <div class="t center wrap" data-rt="a=0.5,1 p=0.5,0.5 pos=0,-450 size=720,140" style="--fs:34">Se pierden los planetas completados y las mejoras de las naves. Los ajustes se conservan.</div>
+                  <button type="button" class="t b" id="wipe-cancel" data-rt="a=0.5,0 p=1,0 pos=-20,110 size=350,116" style="--fs:36">CANCELAR</button>
+                  <button type="button" class="t b" id="wipe-ok" data-rt="a=0.5,0 p=0,0 pos=20,110 size=350,116" style="--fs:36">BORRAR</button>
+                </div>
+              </div>
+            </div>
+            <i class="pop-line top"></i><i class="pop-line bottom"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranking (mismo marco que ajustes) -->
+      <div class="layer pop" id="p-ranking" data-name="RankingPanel" role="dialog" aria-modal="true" aria-labelledby="rank-title">
+        <div class="safe">
+          <div class="pop-box" data-rt="a=0.5,0.5 size=920,940">
+            <div class="pop-clip">
+              <svg class="pop-frame" viewBox="0 0 920 940" aria-hidden="true"><use href="#frame-notch"/></svg>
+              <div class="pop-body">
+                <div class="t b center pop-title" id="rank-title" data-rt="a=0.5,1 p=0.5,1 pos=0,-62 size=600,76" style="--fs:60">RANKING</div>
+                <button type="button" class="pop-close" id="rank-close" aria-label="Cerrar" data-rt="a=1,1 p=1,1 pos=-50,-54 size=92,92"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6 6 6M6-6-6 6"/></svg></button>
+                <div class="pop-rule" data-rt="min=0.07,1 max=0.93,1 p=0.5,1 pos=0,-176 size=0,3"></div>
+                <ol class="t b rank" id="rank-list" data-rt="min=0.07,1 max=0.93,1 p=0.5,1 pos=0,-200 size=0,500" style="--fs:38"></ol>
+                <ol class="t b rank" id="rank-player" data-rt="min=0.07,0 max=0.93,0 p=0.5,0 pos=0,72 size=0,110" style="--fs:38"></ol>
+              </div>
+            </div>
+            <i class="pop-line top"></i><i class="pop-line bottom"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Misión temporal -->
+      <div class="layer pop" id="p-timed" data-name="TimedMissionPanel" role="dialog" aria-modal="true" aria-labelledby="timed-title">
+        <div class="safe">
+          <div class="pop-box" data-rt="a=0.5,0.5 size=920,1040">
+            <div class="pop-clip">
+              <svg class="pop-frame frame-art" viewBox="0 0 920 1040" aria-hidden="true">
+                <path class="outer" d="M26,0H894L920,26V1014L894,1040H26L0,1014V26Z"/>
+                <path class="inner" d="M33,16H887L904,33V1007L887,1024H33L16,1007V33Z"/>
+                <path class="accent-halo" d="M250,-4L272,-22H690L712,-4ZM-4,250L-22,268V420L-4,438ZM-4,690L-22,708V860L-4,878ZM924,90L942,108V400L924,418Z"/>
+                <path class="accent" d="M250,-4L272,-22H690L712,-4ZM-4,250L-22,268V420L-4,438ZM-4,690L-22,708V860L-4,878ZM924,90L942,108V400L924,418Z"/>
+                <path class="callout" d="M90,0V-76M108,-76H330M108,-60H270M108,-44H300"/><path class="accent" d="M82,-84H98V-68H82Z"/>
+              </svg>
+              <div class="pop-body">
+                <div class="t b center pop-title" id="timed-title" data-rt="a=0.5,1 p=0.5,1 pos=0,-62 size=700,76" style="--fs:54">MISIÓN TEMPORAL</div>
+                <button type="button" class="pop-close" id="timed-close" aria-label="Cerrar" data-rt="a=1,1 p=1,1 pos=-50,-54 size=92,92"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6 6 6M6-6-6 6"/></svg></button>
+                <div class="pop-rule" data-rt="min=0.07,1 max=0.93,1 p=0.5,1 pos=0,-176 size=0,3"></div>
+                <div class="t b timed-label" data-rt="a=0,1 p=0,1 pos=66,-226 size=430,36" style="--fs:30">TIEMPO RESTANTE</div>
+                <div class="t b timed-clock" id="timed-left" data-rt="a=0,1 p=0,1 pos=62,-276 size=450,104" style="--fs:100"></div>
+                <div class="pop-rule" data-rt="a=0,1 p=0,1 pos=66,-398 size=410,3"></div>
+                <div class="t b c-violet" data-rt="a=0,1 p=0,1 pos=66,-424 size=430,34" style="--fs:28">TRANSCURRIDO</div>
+                <div class="t b timed-clock timed-label" id="timed-elapsed" data-rt="a=0,1 p=0,1 pos=66,-464 size=430,54" style="--fs:48"></div>
+                <svg id="timed-ring" viewBox="-100 -100 200 200" aria-hidden="true" data-rt="a=1,1 p=1,1 pos=-62,-204 size=340,340"></svg>
+                <div class="pop-rule" data-rt="min=0.07,1 max=0.93,1 p=0.5,1 pos=0,-574 size=0,3"></div>
+                <svg id="timed-route" viewBox="0 0 430 240" aria-hidden="true" data-rt="a=0,1 p=0,1 pos=62,-604 size=430,240"></svg>
+                <div class="t b timed-label" data-rt="a=1,1 p=0,1 pos=-330,-606 size=260,28" style="--fs:24">OBJETIVO</div>
+                <div class="t b" id="timed-planet" data-rt="a=1,1 p=0,1 pos=-330,-635 size=260,46" style="--fs:40"></div>
+                <div class="t b timed-label" data-rt="a=1,1 p=0,1 pos=-330,-692 size=260,28" style="--fs:24">MINERALES</div>
+                <div class="t b c-violet" data-rt="a=1,1 p=0,1 pos=-330,-721 size=260,46" style="--fs:40">×2</div>
+                <div class="t b timed-label" data-rt="a=1,1 p=0,1 pos=-330,-778 size=260,28" style="--fs:24">RECOMPENSA</div>
+                <div class="t b" data-rt="a=1,1 p=0,1 pos=-330,-807 size=260,46" style="--fs:40">513 ★</div>
+                <button type="button" class="t b" id="timed-choose" data-rt="a=0.5,0 p=0.5,0 pos=0,58 size=660,108" style="--fs:36"></button>
+              </div>
+            </div>
+            <i class="pop-line top"></i><i class="pop-line bottom"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla provisoria de la partida: en Unity es la escena Game. -->
+      <div class="layer" id="p-game" data-name="(partida, solo maqueta)" hidden>
+        <div class="safe">
+          <div class="t b center" data-rt="a=0.5,0.64 size=900,50" style="--fs:36">MISIÓN</div>
+          <div class="t b center" id="game-planet" data-rt="a=0.5,0.58 size=1000,130" style="--fs:120"></div>
+          <div class="t b center" id="game-ship" data-rt="a=0.5,0.515 size=900,50" style="--fs:36"></div>
+          <div class="t center" id="game-note" data-rt="a=0.5,0.4 size=820,150" style="--fs:34"></div>
+          <button type="button" class="t b" id="game-back" data-rt="a=0.5,0.27 size=560,116" style="--fs:36">VOLVER AL MENÚ</button>
+        </div>
+      </div>
+
+      <!-- Decoración del dispositivo simulado -->
+      <div class="decor island" data-rt="a=0.5,1 p=0.5,1 pos=0,-34 size=330,96"></div>
+      <div class="decor hole" data-rt="a=0.5,1 p=0.5,1 pos=0,-22 size=34,34"></div>
+      <div class="decor homebar" data-rt="a=0.5,0 p=0.5,0 pos=0,24 size=380,14"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/rect.js"></script>
+<script src="js/hub-mission.js"></script>
+<script src="js/lib/three.js"></script>
+<script src="js/ship-view.js"></script>
+<script src="js/popup.js"></script>
+<script src="js/hub-base.js"></script>
+<script src="js/hub-start.js"></script>
+<script src="js/settings-panel.js"></script>
+<script src="js/ranking-panel.js"></script>
+<script src="js/timed-panel.js"></script>
+<script src="js/app.js"></script>
+<script src="js/launch.js"></script>
+</body>
+</html>
