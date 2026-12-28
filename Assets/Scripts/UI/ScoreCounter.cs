@@ -53,7 +53,11 @@ namespace NavesShooter.UI
 
         private void Refresh()
         {
-            if (label != null) label.SetText("{0}", Score);
+            if (label == null) return;
+            // Miles separados con espacio fino, sin armar strings.
+            if (Score < 1000) label.SetText("{0}", Score);
+            else if (Score < 1000000) label.SetText("{0}<space=0.22em>{1:000}", (float)(Score / 1000), (float)(Score % 1000));
+            else label.SetText("{0}<space=0.22em>{1:000}<space=0.22em>{2:000}", (float)(Score / 1000000), (float)(Score / 1000 % 1000), (float)(Score % 1000));
         }
     }
 }
