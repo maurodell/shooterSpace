@@ -25,12 +25,23 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Flicker: 0.18
+    - _BoltDensity: 13
+    - _BoltRate: 18
+    - _BoltReach: 0.6
+    - _BoltSway: 0.6
+    - _BoltWidth: 0.009
     - _Level: 0
-    - _Speed: 9
+    - _RingEndSize: 0.25
+    - _RingFlatten: 0.42
+    - _RingRate: 1.8
+    - _RingSize: 1.25
+    - _RingWidth: 0.022
     m_Colors:
-    - _CoreColor: {r: 2.6, g: 2.2, b: 1.5, a: 1}
-    - _MidColor: {r: 2.4, g: 0.95, b: 0.15, a: 1}
-    - _TipColor: {r: 1.3, g: 0.16, b: 0.03, a: 1}
+    - _BoltColorA: {r: 1.5, g: 0.35, b: 2.8, a: 1}
+    - _BoltColorB: {r: 2.8, g: 0.18, b: 0.3, a: 1}
+    - _BoltColorC: {r: 0.2, g: 1.3, b: 2.8, a: 1}
+    - _RingColorA: {r: 1.7, g: 0.45, b: 2.8, a: 1}
+    - _RingColorB: {r: 2.6, g: 0.15, b: 0.35, a: 1}
+    - _RingColorC: {r: 0.2, g: 1.3, b: 2.8, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

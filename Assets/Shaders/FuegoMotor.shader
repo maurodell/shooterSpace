@@ -1,14 +1,31 @@
-// Llamas de los propulsores (EngineFlames): aditivo y HDR, así dispara el bloom. Un quad por tobera.
-// UV0 = (-1..1 a lo ancho, 0..1 de la tobera a la punta), UV1 = (largo, semilla). `_Level` estira la llama.
+// Estela de los propulsores (EngineFlames): aditivo y HDR, así dispara el bloom. Un quad por tobera, con tres rayos
+// eléctricos finos (violeta, celeste y rojo) y arandelas de luz, una violeta y una celeste, que salen de la boca y se achican y apagan al alejarse.
+// UV0 = (-1..1 a lo ancho, 0..1 de la tobera a la punta), UV1 = (largo, semilla, medio ancho de la tobera).
+// `_Level` estira la estela.
 Shader "NavesShooter/FuegoMotor"
 {
     Properties
     {
-        [HDR] _CoreColor ("Núcleo", Color) = (2.6, 2.2, 1.5, 1)
-        [HDR] _MidColor ("Medio", Color) = (2.4, 0.95, 0.15, 1)
-        [HDR] _TipColor ("Borde y punta", Color) = (1.3, 0.16, 0.03, 1)
-        _Flicker ("Parpadeo del largo", Range(0, 0.5)) = 0.18
-        _Speed ("Velocidad del fuego", Float) = 9
+        [Header(Rayos)]
+        [HDR] _BoltColorA ("Rayo violeta", Color) = (1.5, 0.35, 2.8, 1)
+        [HDR] _BoltColorB ("Rayo rojo", Color) = (2.8, 0.18, 0.3, 1)
+        [HDR] _BoltColorC ("Rayo celeste", Color) = (0.2, 1.3, 2.8, 1)
+        _BoltWidth ("Grosor (unidades)", Range(0.002, 0.05)) = 0.009
+        _BoltReach ("Largo (fracción de la estela)", Range(0.1, 1)) = 0.6
+        _BoltSway ("Desvío (en medios anchos)", Range(0, 1.4)) = 0.6
+        _BoltDensity ("Quiebres por unidad", Float) = 13
+        _BoltRate ("Cambios de forma por segundo", Float) = 18
+
+        [Header(Arandelas)]
+        [HDR] _RingColorA ("Violeta al salir", Color) = (1.7, 0.45, 2.8, 1)
+        [HDR] _RingColorB ("Violeta al apagarse", Color) = (2.6, 0.15, 0.35, 1)
+        [HDR] _RingColorC ("Celeste", Color) = (0.2, 1.3, 2.8, 1)
+        _RingWidth ("Grosor (unidades)", Range(0.002, 0.05)) = 0.022
+        _RingFlatten ("Achatado", Range(0.15, 1)) = 0.42
+        _RingSize ("Radio al salir (en medios anchos)", Range(0.5, 1.5)) = 1.25
+        _RingEndSize ("Radio al apagarse (en medios anchos)", Range(0, 1)) = 0.25
+        _RingRate ("Recorridos por segundo", Float) = 1.8
+
         [HideInInspector] _Level ("Nivel", Float) = 0
     }
     SubShader
@@ -26,49 +43,96 @@ Shader "NavesShooter/FuegoMotor"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            #define RINGS 3
+            // Medio ancho del quad en medios anchos de tobera: igual a EngineFlames.QuadWidth.
+            #define QUAD_WIDTH 2
+
             CBUFFER_START(UnityPerMaterial)
-                half4 _CoreColor, _MidColor, _TipColor;
-                float _Flicker, _Speed, _Level;
+                half4 _BoltColorA, _BoltColorB, _BoltColorC, _RingColorA, _RingColorB, _RingColorC;
+                float _BoltWidth, _BoltReach, _BoltSway, _BoltDensity, _BoltRate;
+                float _RingWidth, _RingFlatten, _RingSize, _RingEndSize, _RingRate;
+                float _Level;
             CBUFFER_END
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float2 uv : TEXCOORD0;
-                float2 data : TEXCOORD1;
+                float3 data : TEXCOORD1;
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float3 uv : TEXCOORD0; // ancho, largo, semilla
+                float2 p : TEXCOORD0; // unidades desde la boca (y hacia la punta)
+                nointerpolation float3 data : TEXCOORD1; // largo actual, semilla, medio ancho
             };
 
             Varyings Vert(Attributes v)
             {
                 Varyings o;
-                float t = _Time.y * _Speed;
-                float seed = v.data.y;
-                float flick = 1 + _Flicker * (sin(t * 5.1 + seed * 7) * 0.6 + sin(t * 8.7 + seed * 13) * 0.4);
+                float reach = v.data.x * _Level;
+                float halfWidth = v.data.z;
+                // Margen detrás de la boca para la mitad trasera de la arandela recién salida.
+                float margin = halfWidth * _RingSize * _RingFlatten + _RingWidth * 2;
+                float y = lerp(-margin, reach + margin, v.uv.y);
                 float3 p = v.positionOS.xyz;
-                p.y -= v.uv.y * v.data.x * _Level * flick;
+                p.y -= y;
                 o.positionCS = TransformObjectToHClip(p);
-                o.uv = float3(v.uv, seed);
+                o.p = float2(v.uv.x * halfWidth * QUAD_WIDTH, y);
+                o.data = float3(reach, v.data.y, halfWidth);
                 return o;
+            }
+
+            float Hash(float2 p)
+            {
+                float3 q = frac(p.xyx * 0.1031);
+                q += dot(q, q.yzx + 33.33);
+                return frac((q.x + q.y) * q.z);
+            }
+
+            // Línea quebrada que cambia de forma `_BoltRate` veces por segundo; nace en el centro de la boca.
+            half Bolt(float2 p, float reach, float halfWidth, float seed)
+            {
+                float v = saturate(p.y / (reach * _BoltReach));
+                float cell = p.y * _BoltDensity;
+                float k = floor(cell);
+                float shape = fmod(floor(_Time.y * _BoltRate + seed * 3.7), 512) + seed * 31;
+                float bend = lerp(Hash(float2(k + 7, shape)), Hash(float2(k + 8, shape)), cell - k) * 2 - 1;
+                float x = p.x - bend * halfWidth * _BoltSway * saturate(v * 5);
+                float glow = saturate(1 - abs(x) / (_BoltWidth * lerp(1.6, 0.8, v)));
+                // Cada forma llega hasta un largo distinto y con distinto brillo.
+                float end = lerp(0.55, 1, Hash(float2(shape, 3)));
+                float power = lerp(0.6, 1.2, Hash(float2(shape, 5)));
+                return glow * power * step(0, p.y) * smoothstep(end, end - 0.25, v);
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
-                float t = _Time.y * _Speed;
-                float v = i.uv.y;
-                // La llama ondula cada vez más hacia la punta.
-                float x = i.uv.x + (sin(v * 9 - t * 2.3 + i.uv.z * 5) + sin(v * 17 - t * 3.7 + i.uv.z * 11) * 0.5) * 0.12 * v;
-                float width = 0.62 * sqrt(saturate(1 - v)) + 0.02;
-                float body = saturate(1 - abs(x) / width);
-                float heat = body * (1 - v * 0.75);
-                half3 c = lerp(_TipColor.rgb, _MidColor.rgb, smoothstep(0.1, 0.45, heat));
-                c = lerp(c, _CoreColor.rgb, smoothstep(0.45, 0.85, heat));
-                return half4(c * smoothstep(0, 0.35, body) * saturate((1 - v) * 1.6) * saturate(_Level * 2), 1);
+                float reach = max(i.data.x, 0.001);
+                float seed = i.data.y;
+                float halfWidth = i.data.z;
+
+                half3 c = _BoltColorA.rgb * Bolt(i.p, reach, halfWidth, seed + 1)
+                        + _BoltColorB.rgb * Bolt(i.p, reach, halfWidth, seed + 2)
+                        + _BoltColorC.rgb * Bolt(i.p, reach, halfWidth, seed + 3);
+
+                float travel = _Time.y * _RingRate + seed;
+                for (int r = 0; r < RINGS; r++)
+                {
+                    float turn = travel + r / (float)RINGS;
+                    float age = frac(turn);
+                    // Número de salida de la arandela: las pares son violetas y las impares celestes.
+                    float odd = fmod(floor(turn) * RINGS + r, 2);
+                    float radius = halfWidth * lerp(_RingSize, _RingEndSize, age);
+                    float2 d = float2(i.p.x, (i.p.y - age * reach) / _RingFlatten);
+                    float ring = saturate(1 - abs(length(d) - radius) / (_RingWidth * lerp(1, 0.6, age)));
+                    float fade = saturate(age * 12) * (1 - age * age);
+                    half3 color = lerp(lerp(_RingColorA.rgb, _RingColorB.rgb, age), _RingColorC.rgb, odd);
+                    c += color * (ring * fade);
+                }
+
+                return half4(c * saturate(_Level * 2), 1);
             }
             ENDHLSL
         }

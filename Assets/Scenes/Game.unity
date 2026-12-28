@@ -1609,8 +1609,8 @@ RectTransform:
   - {fileID: 1529956530}
   m_Father: {fileID: 2041033564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 192, y: 56}
   m_Pivot: {x: 0, y: 1}
@@ -4445,7 +4445,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -80, y: 190}
+  m_AnchoredPosition: {x: -80, y: 212}
   m_SizeDelta: {x: 220, y: 600}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &683347626
@@ -5699,9 +5699,9 @@ RectTransform:
   - {fileID: 867063527}
   m_Father: {fileID: 2041033564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -64}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 192, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1137015726
@@ -6058,7 +6058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c45545727177ac479cc1fc402dabc01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.FloatingJoystick
-  mode: 0
+  mode: 1
   joystickBase: {fileID: 1874305289}
   stick: {fileID: 2060152269}
   feedback: {fileID: 1874305290}
@@ -8903,9 +8903,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 582395115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 164, y: -28}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 56, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1529956531
@@ -8975,9 +8975,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 582395115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 28, y: -28}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 56, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1554993279
@@ -9541,9 +9541,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 582395115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 96, y: -28}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 56, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1836564549
@@ -11914,9 +11914,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1874305289}
   - component: {fileID: 1874305293}
-  - component: {fileID: 1874305292}
   - component: {fileID: 1874305291}
   - component: {fileID: 1874305290}
+  - component: {fileID: 1874305294}
   m_Layer: 5
   m_Name: Base
   m_TagString: Untagged
@@ -11956,10 +11956,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 895057fef8ee1d64cb2bfffc3596f8f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.TouchControlFeedback
-  idleAlpha: 0.28
-  pressedAlpha: 0.7
+  idleAlpha: 1
+  pressedAlpha: 1
   disabledAlpha: 0.1
-  pressedScale: 1.1
+  pressedScale: 1
   transitionTime: 0.08
   perceptualAlpha: 1
 --- !u!225 &1874305291
@@ -11974,33 +11974,6 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!114 &1874305292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1874305288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c815c76b73ef6544691868b9bb01062e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.NeonShapeGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  shape: 0
-  thickness: 6
-  glow: 6
-  segments: 64
-  stretch: 0
-  shoulder: 0.45
-  circularHitArea: 1
 --- !u!222 &1874305293
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12009,6 +11982,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874305288}
   m_CullTransparentMesh: 1
+--- !u!114 &1874305294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874305288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 3669e026bf3e6904080652f863c19565, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1907834678
 GameObject:
   m_ObjectHideFlags: 0
@@ -12075,7 +12078,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1950104225}
   - component: {fileID: 1950104227}
-  - component: {fileID: 1950104226}
+  - component: {fileID: 1950104228}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -12099,36 +12102,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -4}
-  m_SizeDelta: {x: 96, y: 96}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 176, y: 176}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1950104226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1950104224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c815c76b73ef6544691868b9bb01062e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.NeonShapeGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.2, b: 0.85, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  shape: 1
-  thickness: 6
-  glow: 4
-  segments: 64
-  stretch: 0
-  shoulder: 0.45
-  circularHitArea: 1
 --- !u!222 &1950104227
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12137,6 +12113,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1950104224}
   m_CullTransparentMesh: 1
+--- !u!114 &1950104228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950104224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: b32d221498b135c429529fd7aaed8659, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1950239060
 GameObject:
   m_ObjectHideFlags: 0
@@ -12205,11 +12211,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1973071584}
   - component: {fileID: 1973071589}
-  - component: {fileID: 1973071588}
   - component: {fileID: 1973071587}
   - component: {fileID: 1973071586}
   - component: {fileID: 1973071585}
   - component: {fileID: 1973071590}
+  - component: {fileID: 1973071591}
   m_Layer: 5
   m_Name: FireButton
   m_TagString: Untagged
@@ -12232,10 +12238,10 @@ RectTransform:
   - {fileID: 1950104225}
   m_Father: {fileID: 683347625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 110, y: -490}
-  m_SizeDelta: {x: 220, y: 220}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 176, y: 176}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1973071585
 MonoBehaviour:
@@ -12262,10 +12268,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 895057fef8ee1d64cb2bfffc3596f8f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.TouchControlFeedback
-  idleAlpha: 0.28
-  pressedAlpha: 0.7
-  disabledAlpha: 0.1
-  pressedScale: 1.1
+  idleAlpha: 0.85
+  pressedAlpha: 1
+  disabledAlpha: 0.35
+  pressedScale: 1
   transitionTime: 0.08
   perceptualAlpha: 1
 --- !u!225 &1973071587
@@ -12280,33 +12286,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &1973071588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1973071583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c815c76b73ef6544691868b9bb01062e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.NeonShapeGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.2, b: 0.85, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  shape: 0
-  thickness: 7
-  glow: 8
-  segments: 64
-  stretch: 0
-  shoulder: 0.45
-  circularHitArea: 1
 --- !u!222 &1973071589
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12331,6 +12310,36 @@ MonoBehaviour:
   feedback: {fileID: 0}
   graphics: []
   emptyColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+--- !u!114 &1973071591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973071583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 44f328ec06bb9dc4882f8475edc17ee7, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1987061304
 GameObject:
   m_ObjectHideFlags: 0
@@ -12521,8 +12530,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2060152268}
   - component: {fileID: 2060152271}
-  - component: {fileID: 2060152270}
   - component: {fileID: 2060152269}
+  - component: {fileID: 2060152272}
   m_Layer: 5
   m_Name: Stick
   m_TagString: Untagged
@@ -12547,7 +12556,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 120, y: 120}
+  m_SizeDelta: {x: 145, y: 145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2060152269
 MonoBehaviour:
@@ -12586,33 +12595,6 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
---- !u!114 &2060152270
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060152267}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c815c76b73ef6544691868b9bb01062e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.UI.NeonShapeGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  shape: 0
-  thickness: 6
-  glow: 5
-  segments: 64
-  stretch: 0
-  shoulder: 0.45
-  circularHitArea: 1
 --- !u!222 &2060152271
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12621,6 +12603,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2060152267}
   m_CullTransparentMesh: 1
+--- !u!114 &2060152272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060152267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9157b33df748b6141963543e0539d6cf, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2086421771
 GameObject:
   m_ObjectHideFlags: 0
