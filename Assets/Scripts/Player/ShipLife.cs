@@ -19,7 +19,7 @@ namespace NavesShooter.Player
         [SerializeField] private GameManager gameManager;
         [SerializeField, Tooltip("Vida, invulnerabilidad y empuje (sección Ship).")] private GameConfig config;
         [SerializeField] private ExplosionEffect explosion;
-        [SerializeField, Tooltip("Renderer que parpadea durante la invulnerabilidad (el contorno del hijo Visual).")]
+        [SerializeField, Tooltip("Renderer que parpadea durante la invulnerabilidad (el modelo 3D del hijo Visual).")]
         private Renderer visual;
 
         [Header("Daño")]

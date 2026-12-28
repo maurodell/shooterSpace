@@ -15,20 +15,18 @@ namespace NavesShooter.Player
     {
         [Header("Referencias")]
         [SerializeField] private PlayerInputReader input;
-        [SerializeField, Tooltip("Contorno de la nave, en un hijo para que el banking no escale el collider.")]
-        private LineRenderer outline;
+        [SerializeField, Tooltip("Hijo con el modelo 3D: se inclina al girar sin afectar al collider.")]
+        private Transform visual;
         [SerializeField, Tooltip("Velocidades, giro, zona muerta, banking y empuje (sección Ship).")] private GameConfig config;
 
         [Header("Forma")]
-        [SerializeField, Tooltip("Vértices locales del contorno y del collider. La punta mira a +Y.")]
+        [SerializeField, Tooltip("Vértices locales del collider. La punta mira a +Y.")]
         private Vector2[] shape =
         {
             new Vector2(0f, 0.45f),
             new Vector2(0.32f, -0.35f),
             new Vector2(-0.32f, -0.35f),
         };
-        [SerializeField] private float lineWidth = 0.06f;
-        [SerializeField] private Color neonColor = new Color(0.2f, 1f, 1f);
 
         private const float ReverseHysteresis = 20f; // grados
 
@@ -42,6 +40,9 @@ namespace NavesShooter.Player
         private float autopilotAngle;
 
         public bool Autopilot => autopilot;
+        // Propulsión pedida (0 a 1) y fracción de la velocidad máxima ya alcanzada, para el fuego de los motores.
+        public float Thrust { get; private set; }
+        public float SpeedFraction => settings != null && settings.thrustSpeed > 0f ? Mathf.Clamp01(speed / settings.thrustSpeed) : 0f;
 
         private void Reset()
         {
@@ -75,6 +76,7 @@ namespace NavesShooter.Player
             angularSpeed = 0f;
             knockback = Vector2.zero;
             autopilot = false;
+            Thrust = 0f;
         }
 
         // Toma el control: va a `point` y gira hasta `angle` (grados, convención de Rigidbody2D.rotation). Se suelta al
@@ -107,6 +109,7 @@ namespace NavesShooter.Player
             // Dentro de la zona muerta no hay avance ni giro: el objetivo angular vuelve a 0 y la desaceleración lo frena suave.
             bool thrust = direction.sqrMagnitude > settings.deadZone * settings.deadZone;
 
+            Thrust = thrust ? 1f : 0f;
             float targetLinear = thrust ? settings.thrustSpeed : settings.idleSpeed;
             float linearRate = targetLinear > speed ? settings.linearAcceleration : settings.linearDeceleration;
             speed = Mathf.MoveTowards(speed, targetLinear, linearRate * Time.fixedDeltaTime);
@@ -130,6 +133,7 @@ namespace NavesShooter.Player
             Vector2 desired = Vector2.ClampMagnitude((autopilotPoint - body.position) * settings.autopilotGain, settings.thrustSpeed);
             body.linearVelocity = Vector2.MoveTowards(body.linearVelocity, desired, settings.linearAcceleration * Time.fixedDeltaTime);
             speed = Mathf.Min(body.linearVelocity.magnitude, settings.thrustSpeed);
+            Thrust = desired.magnitude / settings.thrustSpeed; // se apaga al ir llegando
 
             float radians = autopilotAngle * Mathf.Deg2Rad;
             float targetSpeed = TurnSpeedTowards(new Vector2(-Mathf.Sin(radians), Mathf.Cos(radians)));
@@ -159,29 +163,20 @@ namespace NavesShooter.Player
 
         private void Update()
         {
-            if (outline == null) return;
-            float bank = settings.maxTurnSpeed > 0f ? Mathf.Abs(angularSpeed) / settings.maxTurnSpeed : 0f;
-            outline.transform.localScale = new Vector3(1f - settings.bankAmount * bank, 1f, 1f);
+            if (visual == null) return;
+            // Rolido hacia el lado del giro. A giro máximo, visto desde arriba, el ancho se reduce en `bankAmount`.
+            float bank = settings.maxTurnSpeed > 0f ? angularSpeed / settings.maxTurnSpeed : 0f;
+            float maxRoll = Mathf.Acos(1f - Mathf.Clamp01(settings.bankAmount)) * Mathf.Rad2Deg;
+            visual.localRotation = Quaternion.Euler(0f, maxRoll * bank, 0f);
         }
 
-        // Copia `shape` al collider y al LineRenderer. Se llama en Awake; desde el menú contextual para previsualizar en el Editor.
+        // Copia `shape` al collider. Se llama en Awake; desde el menú contextual para previsualizar en el Editor.
         [ContextMenu("Aplicar forma")]
         public void ApplyShape()
         {
             var polygon = GetComponent<PolygonCollider2D>();
             polygon.pathCount = 1;
             polygon.SetPath(0, shape);
-
-            if (outline == null) return;
-            outline.useWorldSpace = false;
-            outline.loop = true;
-            outline.positionCount = shape.Length;
-            for (int i = 0; i < shape.Length; i++) outline.SetPosition(i, shape[i]);
-            outline.widthMultiplier = lineWidth;
-            outline.startColor = neonColor;
-            outline.endColor = neonColor;
-            outline.numCornerVertices = 2;
-            outline.alignment = LineAlignment.View;
         }
     }
 }
