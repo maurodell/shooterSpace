@@ -16,6 +16,8 @@ namespace NavesShooter.UI
 
         [SerializeField, Tooltip("Puntos por cometa chico (sección Asteroids).")] private GameConfig config;
 
+        [SerializeField, Tooltip("Para anotar en el ranking en qué planeta se jugó.")] private LevelManager levelManager;
+
         public int Score { get; private set; }
 
         private void Start() => Refresh();
@@ -24,14 +26,29 @@ namespace NavesShooter.UI
         {
             Asteroid.Destroyed += OnAsteroidDestroyed;
             EnemyShip.Destroyed += OnEnemyDestroyed;
-            if (gameManager != null) gameManager.Restarted += ResetScore;
+            if (gameManager != null)
+            {
+                gameManager.Restarted += ResetScore;
+                gameManager.StateChanged += OnStateChanged;
+            }
         }
 
         private void OnDisable()
         {
             Asteroid.Destroyed -= OnAsteroidDestroyed;
             EnemyShip.Destroyed -= OnEnemyDestroyed;
-            if (gameManager != null) gameManager.Restarted -= ResetScore;
+            if (gameManager != null)
+            {
+                gameManager.Restarted -= ResetScore;
+                gameManager.StateChanged -= OnStateChanged;
+            }
+        }
+
+        // El intento termina al morir o al acoplarse (Jumping).
+        private void OnStateChanged(GameState state)
+        {
+            if (levelManager != null && (state == GameState.GameOver || state == GameState.Jumping))
+                PlayerProgress.RecordRun(levelManager.LevelIndex, levelManager.Cycle, Score);
         }
 
         private void OnAsteroidDestroyed(AsteroidDestroyed destroyed) => Add(config != null ? config.Asteroids.points : 0);

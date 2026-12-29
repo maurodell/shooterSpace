@@ -29,6 +29,8 @@ namespace NavesShooter.UI.Menu
         private float elapsed = -1000f; // hasta que el HUB arranca no se ve nada
         private float warning;
 
+        public event System.Action Refreshed;
+
         private void Awake()
         {
             material = new Material(gridMaterial) { hideFlags = HideFlags.DontSave };
@@ -74,6 +76,7 @@ namespace NavesShooter.UI.Menu
             }
             title.text = "SISTEMA " + (PlayerProgress.Cycle + 1) + " <space=0.6em><color=#39FF88>" + PlayerProgress.Completed + "/" + playable + "</color>";
             ShowMission();
+            Refreshed?.Invoke();
         }
 
         private void ShowMission()

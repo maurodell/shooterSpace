@@ -1,19 +1,27 @@
 using NavesShooter.Core;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace NavesShooter.UI.Menu
 {
-    // Une los HUB: START sale a la partida y, al borrar el progreso, se vuelve a dibujar lo que depende de él.
-    // El botón START es provisorio hasta la fase 4 del plan.
+    // Une los HUB: START sale a la partida y, al cambiar el progreso o la misión, se vuelve a dibujar lo que depende
+    // de eso.
     public class MainMenuController : MonoBehaviour
     {
         [SerializeField] private MissionMap missionMap;
-        [SerializeField] private Button startButton;
+        [SerializeField] private StartButton startButton;
         [SerializeField] private MenuIntro intro;
 
-        private void Awake() => startButton.onClick.AddListener(() => intro.Launch(SceneFlow.LoadGame));
+        private void Awake() => startButton.Button.onClick.AddListener(Launch);
 
         public void Refresh() => missionMap.Refresh();
+
+        // La partida se carga mientras se cierran los HUB y se activa con la pantalla en negro.
+        private void Launch()
+        {
+            if (intro.Launching || HoloPopup.AnyOpen) return;
+            startButton.SetLaunching();
+            AsyncOperation load = SceneFlow.PreloadGame();
+            intro.Launch(() => load.allowSceneActivation = true);
+        }
     }
 }

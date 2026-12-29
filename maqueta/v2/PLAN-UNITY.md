@@ -12,7 +12,7 @@ Cada fase termina en algo que se puede jugar y revisar. Las fases 1 a 5 dan el m
 
 El plan usa la columna "Por defecto" salvo que el usuario diga otra cosa. Confirmado el 2026-12-29: la nave holograma queda toda celeste y el fondo es el hangar actual.
 
-**Estado (2026-12-29):** fases 0 y 1 cerradas, probadas en el Editor y en un Android (Galaxy A12). La prueba en iPhone queda para la fase 7. Fase 2 hecha y probada en el Editor. Fase 3 (HUB de misión) hecha y comparada con la maqueta en el Editor. El usuario probó las fases 2 y 3 en el teléfono. START sigue provisorio. Sigue la fase 4.
+**Estado (2026-12-29):** fases 0 y 1 cerradas, probadas en el Editor y en un Android (Galaxy A12). La prueba en iPhone queda para la fase 7. Fase 2 hecha y probada en el Editor. Fase 3 (HUB de misión) hecha y comparada con la maqueta en el Editor. El usuario probó las fases 2 y 3 en el teléfono. Fase 4 (HUB 3: START, salida, íconos con destello, ranking y misión temporal) hecha y probada en el Editor; falta probarla en el teléfono y comparar capturas en 1170×2532 y 1536×2048. El ranking ya guarda las mejores partidas (punto 5 de la fase 6). Sigue la fase 5.
 
 | # | Tema | Por defecto | Motivo |
 |---|---|---|---|
@@ -142,7 +142,7 @@ Los planetas necesarios para una mejora se cuentan en total (`vuelta × 3 + comp
 2. `ShipStats`: valores finales = `GameConfig` / `AmmoConfig` × nave y mejoras, calculados al leer. Nunca se escribe en esos assets.
 3. Conectar los siete efectos: velocidad (`ShipController`), cadencia (`ShipWeapon`), munición máxima y recarga (`Ammo`), vida y protección tras golpe (`ShipLife`), alcance del imán (`AmmoPickup`).
 4. HUD: hoy tiene 3 corazones fijos y BLINDAJE llega a 6 en la Fragata (8 en el Acorazado). Hay que rehacer esa fila.
-5. Guardar las mejores partidas.
+5. Guardar las mejores partidas. (Hecho en la fase 4: `PlayerProgress.RecordRun`, desde `ScoreCounter` al morir o al acoplarse.)
 
 **Listo cuando:** cada mejora se nota y se puede medir en partida, y con todo en nivel 0 la Fragata juega exactamente como hoy.
 

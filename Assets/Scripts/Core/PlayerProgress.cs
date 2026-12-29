@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NavesShooter.Core
@@ -21,7 +22,19 @@ namespace NavesShooter.Core
             public int cycle;
             public int completed; // planetas completados en esta vuelta
             public int planet;    // planeta elegido
+            public List<Run> best = new List<Run>(); // de mayor a menor puntaje
+            public Run last;
         }
+
+        [Serializable]
+        public struct Run
+        {
+            public int planet;
+            public int cycle;
+            public int score;
+        }
+
+        private const int BestCount = 5;
 
         private static Data data;
 
@@ -30,6 +43,22 @@ namespace NavesShooter.Core
         public static int Cycle => Current.cycle;
         public static int Completed => Current.completed;
         public static int Planet => Current.planet;
+
+        public static IReadOnlyList<Run> BestRuns => Current.best;
+        public static Run LastRun => Current.last;
+
+        // Un intento terminado (muerte o nivel completado), para el ranking. Sin puntos no cuenta.
+        public static void RecordRun(int planet, int cycle, int score)
+        {
+            if (score <= 0) return;
+            var run = new Run { planet = planet, cycle = cycle, score = score };
+            Current.last = run;
+            int at = 0;
+            while (at < Current.best.Count && Current.best[at].score >= score) at++;
+            Current.best.Insert(at, run);
+            if (Current.best.Count > BestCount) Current.best.RemoveAt(BestCount);
+            Save();
+        }
 
         public static void SelectPlanet(int index)
         {

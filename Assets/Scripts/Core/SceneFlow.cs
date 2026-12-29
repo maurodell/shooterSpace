@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace NavesShooter.Core
@@ -10,5 +11,13 @@ namespace NavesShooter.Core
 
         public static void LoadMenu() => SceneManager.LoadScene(MenuScene);
         public static void LoadGame() => SceneManager.LoadScene(GameScene);
+
+        // Carga la partida sin mostrarla: el que llama la activa con `allowSceneActivation`.
+        public static AsyncOperation PreloadGame()
+        {
+            AsyncOperation load = SceneManager.LoadSceneAsync(GameScene);
+            load.allowSceneActivation = false;
+            return load;
+        }
     }
 }

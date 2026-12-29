@@ -16,7 +16,8 @@ namespace NavesShooter.UI.Menu
         private const float LoadedAt = 3.2f;
         private const float CrossFade = 1f;
         private const float CloseStagger = 0.14f;
-        private const float BlackAt = 0.9f;
+        private const float CloseAt = 1f; // antes aceleran los aros de START
+        private const float BlackAt = 1.9f;
         private const float BlackFade = 0.3f;
 
         private float time;
@@ -39,7 +40,7 @@ namespace NavesShooter.UI.Menu
             time = 0f;
             blackout.blocksRaycasts = true;
             loadingBackground.alpha = 0f;
-            for (int i = 0; i < hubs.Length; i++) hubs[i].Close(i * CloseStagger);
+            for (int i = 0; i < hubs.Length; i++) hubs[i].Close(CloseAt + i * CloseStagger);
             enabled = true;
         }
 

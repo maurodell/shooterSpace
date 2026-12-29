@@ -373,6 +373,7 @@ MonoBehaviour:
   gameManager: {fileID: 1447734612}
   label: {fileID: 89902088}
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
+  levelManager: {fileID: 1690848701}
 --- !u!114 &89902088
 MonoBehaviour:
   m_ObjectHideFlags: 0
