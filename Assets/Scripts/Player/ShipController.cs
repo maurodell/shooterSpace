@@ -11,7 +11,7 @@ namespace NavesShooter.Player
     // disipa a `knockbackDecay`, encima de la velocidad de avance. Con piloto automático (`StartAutopilot`, en el
     // acople con la nave nodriza) ignora el input y va sola a un punto y un ángulo, frenando al llegar.
     [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D))]
-    public class ShipController : MonoBehaviour
+    public class ShipController : MonoBehaviour, IThrustSource
     {
         [Header("Referencias")]
         [SerializeField] private PlayerInputReader input;

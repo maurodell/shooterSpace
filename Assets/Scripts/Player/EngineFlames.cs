@@ -5,7 +5,7 @@ using UnityEngine;
 namespace NavesShooter.Player
 {
     // Estela de los propulsores de una nave: rayos violeta, celeste y rojo con arandelas de luz que se achican. Va en un hijo del prefab de la nave, con sus propias toberas; el nivel sale
-    // de ShipController.Thrust: crece al acelerar (con un empujón extra mientras gana velocidad) y se apaga al soltar.
+    // del IThrustSource del padre (nave del jugador o enemiga): crece al acelerar (con un empujón extra mientras gana velocidad) y se apaga al soltar.
     // En el salto a la luz acompaña el brillo de NeonGlow. Todas las estelas son una sola malla (un quad por tobera) y
     // el shader FuegoMotor las dibuja y las estira con `_Level`. Se oculta junto con el modelo (parpadeo de la invulnerabilidad).
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
@@ -30,7 +30,7 @@ namespace NavesShooter.Player
         private const float QuadWidth = 2f;
 
         private static readonly int LevelId = Shader.PropertyToID("_Level");
-        private ShipController ship;
+        private IThrustSource ship;
         private NeonGlow glow;
         private MeshRenderer flames;
         private MaterialPropertyBlock block;
@@ -41,7 +41,7 @@ namespace NavesShooter.Player
 
         private void Awake()
         {
-            ship = GetComponentInParent<ShipController>(true);
+            ship = GetComponentInParent<IThrustSource>(true);
             glow = GetComponentInParent<NeonGlow>(true);
             flames = GetComponent<MeshRenderer>();
             block = new MaterialPropertyBlock();

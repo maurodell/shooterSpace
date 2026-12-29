@@ -6246,7 +6246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ffb024e47ba5ac419dfeb388b1c5262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Enemies.EnemySpawner
-  enemyPrefab: {fileID: 8839102294615044940, guid: e9f3580ec5914b841b0899283189d729, type: 3}
+  enemyPrefab: {fileID: 5915222039163530216, guid: c31c5634ef78a7f438114852918c2075, type: 3}
   projectilePrefab: {fileID: 1958287052753098305, guid: 6cebe0fa18beb3348aaefe6f7c2e435e, type: 3}
   targetCamera: {fileID: 661843592}
   player: {fileID: 422487598}

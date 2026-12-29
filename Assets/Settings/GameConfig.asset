@@ -74,7 +74,7 @@ MonoBehaviour:
     projectileSpeed: 6
     projectileLifetime: 2.5
     lookAhead: 4
-    avoidRadius: 0.6
+    avoidRadius: 0.75
     maxHealth: 3
     points: 250
   enemySpawner:
@@ -92,3 +92,32 @@ MonoBehaviour:
     aggressionPerCycle: 0.15
     densityPerCycle: 0.08
     maxCycles: 4
+  pickups:
+    ammoAmount: 8
+    driftSpeedRange: {x: 0.15, y: 0.4}
+    spinRange: {x: 25, y: 60}
+    lifetime: 20
+    blinkDuration: 3
+    magnetRadius: 2.5
+    magnetSpeed: 9
+    magnetAcceleration: 35
+    driftDeceleration: 3
+    routeDensity: 1
+    groupSpacing: 40
+    groupSize: {x: 2, y: 3}
+    groupSpread: 1.4
+    lateralSpread: 10
+    startOffset: 12
+    wanderRadius: 1
+    cometClearance: 1
+    smallCometDropChance: 0.35
+    smallCometDropCount: 1
+    enemyDropChance: 1
+    enemyDropCount: 2
+    dropSpeed: 1.6
+    dropInheritVelocity: 0.3
+  economy:
+    levelReward: 60
+    perEnemy: 5
+    perSmallComet: 1
+    timedMultiplier: 2

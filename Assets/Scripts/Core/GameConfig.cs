@@ -121,7 +121,7 @@ namespace NavesShooter.Core
 
             [Header("Esquive")]
             [Min(0f), Tooltip("Largo del circle cast hacia adelante.")] public float lookAhead = 4f;
-            [Min(0.01f), Tooltip("Radio del circle cast (un poco más que la nave).")] public float avoidRadius = 0.6f;
+            [Min(0.01f), Tooltip("Radio del circle cast (un poco más que la nave).")] public float avoidRadius = 0.75f;
 
             [Header("Vida y puntaje")]
             [Min(1)] public int maxHealth = 3;

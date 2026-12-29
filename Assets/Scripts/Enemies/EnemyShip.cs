@@ -24,18 +24,18 @@ namespace NavesShooter.Enemies
         }
     }
 
-    // Enemigo básico "Cazador": flecha neón roja que, como el jugador, avanza siempre hacia donde apunta y gira con
+    // Enemigo básico "Cazador": caza 3D (lo visual está en EnemyVisual y EngineFlames) que, como el jugador, avanza siempre hacia donde apunta y gira con
     // velocidad angular limitada (con aceleración), así se lo puede esquivar cortándole el giro.
     // Estados: Approach (vuela hacia el jugador), Attack (dentro de `attackRange`, más lento, dispara ráfagas cortas
     // hacia donde apunta con algo de imprecisión, solo si el jugador está dentro de `fireCone`) y Reposition (si quedó a
     // menos de `tooClose`, se abre en diagonal alejándose y vuelve a entrar). Esquiva los obstáculos inmóviles (cometas
     // grandes, casco de la nave nodriza) con un circle cast hacia adelante; los cuerpos dinámicos (cometas chicos) no
-    // cuentan como obstáculo. Vida en Health: parpadea al recibir un impacto y al morir vuelve al pool y avisa por
+    // cuentan como obstáculo. Vida en Health: destella al recibir un impacto y al morir vuelve al pool y avisa por
     // `Destroyed` (explosión, puntaje). Sale del pool con `Launch`, que resetea todo su estado y le da los valores de
     // balance (sección Enemies del GameConfig, la pasa el spawner).
-    [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D), typeof(LineRenderer))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D))]
     [RequireComponent(typeof(Health))]
-    public class EnemyShip : MonoBehaviour
+    public class EnemyShip : MonoBehaviour, IThrustSource
     {
         public enum State { Approach, Attack, Reposition }
 
@@ -43,18 +43,15 @@ namespace NavesShooter.Enemies
         public static event Action<EnemyDestroyed> Destroyed;
 
         [Header("Disparo")]
-        [SerializeField, Tooltip("Punto de salida en coordenadas locales (la punta).")] private Vector2 muzzleOffset = new Vector2(0f, 0.55f);
+        [SerializeField, Tooltip("Bocas en coordenadas locales; los disparos de la ráfaga se alternan entre ellas.")]
+        private Vector2[] muzzles = { new Vector2(0f, 0.55f) };
 
         [Header("Esquive")]
         [SerializeField, Tooltip("Layers con obstáculos a esquivar. Solo cuentan los cuerpos que no son dinámicos.")]
         private LayerMask avoidLayers;
 
-        [Header("Daño")]
-        [SerializeField, Min(0f), Tooltip("Segundos de parpadeo al recibir un impacto.")] private float flashDuration = 0.25f;
-        [SerializeField, Min(0.1f), Tooltip("Parpadeos por segundo.")] private float blinkRate = 20f;
-
         [Header("Forma")]
-        [SerializeField, Tooltip("Vértices locales del contorno y del collider. La punta mira a +Y.")]
+        [SerializeField, Tooltip("Vértices locales del collider. La punta mira a +Y.")]
         private Vector2[] shape =
         {
             new Vector2(0f, 0.55f),
@@ -62,14 +59,12 @@ namespace NavesShooter.Enemies
             new Vector2(0f, -0.12f),
             new Vector2(-0.45f, -0.4f),
         };
-        [SerializeField] private float lineWidth = 0.07f;
-        [SerializeField] private Color neonColor = new Color(1f, 0.32f, 0.12f);
 
         private static readonly RaycastHit2D[] Hits = new RaycastHit2D[8];
 
         private Rigidbody2D body;
         private Health health;
-        private LineRenderer outline;
+        private EnemyVisual visual;
         private GameConfig.EnemySettings settings;
         private ObjectPool<EnemyShip> pool;
         private ObjectPool<Projectile> projectiles;
@@ -80,13 +75,22 @@ namespace NavesShooter.Enemies
         private float angularSpeed;
         private int burstLeft;
         private float fireTimer;
-        private float flashTime;
+        private int nextMuzzle;
+        private float cruiseSpeed;
         private Vector2 repositionDirection;
         private bool pendingFirstStep;
         private float fireRateScale = 1f;
         private float inaccuracyScale = 1f;
 
         public State CurrentState { get; private set; }
+        // Velocidad de giro (grados/s, positivo = antihorario).
+        public float TurnRate => angularSpeed;
+        public bool IsBraking => speed - cruiseSpeed > BrakeMargin;
+        public float Thrust => IsBraking ? BrakingThrust : 1f;
+        public float SpeedFraction => cruiseSpeed > 0f ? Mathf.Clamp01(speed / cruiseSpeed) : 1f;
+
+        private const float BrakeMargin = 0.15f;   // unidades/s por encima de la buscada
+        private const float BrakingThrust = 0.25f;
 
         private void Reset()
         {
@@ -100,7 +104,7 @@ namespace NavesShooter.Enemies
         {
             body = GetComponent<Rigidbody2D>();
             health = GetComponent<Health>();
-            outline = GetComponent<LineRenderer>();
+            visual = GetComponent<EnemyVisual>();
             body.bodyType = RigidbodyType2D.Dynamic;
             body.gravityScale = 0f;
             body.linearDamping = 0f;
@@ -133,12 +137,12 @@ namespace NavesShooter.Enemies
             health.Restore();
             CurrentState = State.Approach;
             stateTime = 0f;
-            speed = settings.approachSpeed;
+            speed = cruiseSpeed = settings.approachSpeed;
             angularSpeed = 0f;
             burstLeft = 0;
             fireTimer = settings.firstBurstDelay;
-            flashTime = 0f;
-            outline.enabled = true;
+            nextMuzzle = 0;
+            if (visual != null) visual.ResetState();
 
             // Mismo caso que Asteroid: sin interpolar hasta el primer paso, para no dibujarse entre la pose vieja y la nueva.
             body.interpolation = RigidbodyInterpolation2D.None;
@@ -177,6 +181,7 @@ namespace NavesShooter.Enemies
 
             desired = Avoid(position, forward, desired, ref targetSpeed);
 
+            cruiseSpeed = targetSpeed;
             speed = Mathf.MoveTowards(speed, targetSpeed, settings.linearAcceleration * Time.fixedDeltaTime);
             angularSpeed = Mathf.MoveTowards(angularSpeed, TurnSpeedTowards(desired), settings.angularAcceleration * Time.fixedDeltaTime);
             body.angularVelocity = angularSpeed;
@@ -270,12 +275,6 @@ namespace NavesShooter.Enemies
 
         private void Update()
         {
-            if (flashTime > 0f)
-            {
-                flashTime -= Time.deltaTime;
-                outline.enabled = flashTime <= 0f || Mathf.Repeat(flashTime * blinkRate, 1f) >= 0.5f;
-            }
-
             if (gameManager != null && gameManager.State != GameState.Playing) return;
             if (CurrentState != State.Attack || !HasTarget || projectiles == null) return;
 
@@ -304,7 +303,8 @@ namespace NavesShooter.Enemies
             // Pose interpolada del transform (la que se ve), así el proyectil sale de la punta dibujada.
             float spread = settings.inaccuracy * inaccuracyScale;
             Vector2 direction = Rotate(transform.up, Random.Range(-spread, spread));
-            Vector2 origin = transform.TransformPoint(muzzleOffset);
+            Vector2 origin = transform.TransformPoint(muzzles[nextMuzzle]);
+            nextMuzzle = (nextMuzzle + 1) % muzzles.Length;
             Vector2 velocity = direction * settings.projectileSpeed + body.linearVelocity;
 
             float angle = Mathf.Atan2(-velocity.x, velocity.y) * Mathf.Rad2Deg;
@@ -314,7 +314,7 @@ namespace NavesShooter.Enemies
 
         private void OnDamaged(Health _)
         {
-            if (!health.IsDead) flashTime = flashDuration;
+            if (!health.IsDead && visual != null) visual.Flash();
         }
 
         private void OnDied(Health _) => Explode();
@@ -347,24 +347,13 @@ namespace NavesShooter.Enemies
 
         private static Vector2 Rotate(Vector2 v, float degrees) => (Vector2)(Quaternion.Euler(0f, 0f, degrees) * v);
 
-        // Copia `shape` al collider y al LineRenderer. Se llama en Awake; desde el menú contextual para previsualizar en el Editor.
+        // Copia `shape` al collider. Se llama en Awake; desde el menú contextual para previsualizar en el Editor.
         [ContextMenu("Aplicar forma")]
         public void ApplyShape()
         {
             var polygon = GetComponent<PolygonCollider2D>();
             polygon.pathCount = 1;
             polygon.SetPath(0, shape);
-
-            var line = GetComponent<LineRenderer>();
-            line.useWorldSpace = false;
-            line.loop = true;
-            line.positionCount = shape.Length;
-            for (int i = 0; i < shape.Length; i++) line.SetPosition(i, shape[i]);
-            line.widthMultiplier = lineWidth;
-            line.startColor = neonColor;
-            line.endColor = neonColor;
-            line.numCornerVertices = 2;
-            line.alignment = LineAlignment.View;
         }
 
         private void OnDrawGizmosSelected()
