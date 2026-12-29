@@ -206,6 +206,16 @@ namespace NavesShooter.Core
             [Range(0f, 1f), Tooltip("Fracción de la velocidad de lo destruido que heredan.")] public float dropInheritVelocity = 0.3f;
         }
 
+        [Serializable]
+        public class EconomySettings
+        {
+            [Header("Minerales al completar un nivel")]
+            [Min(0)] public int levelReward = 60;
+            [Min(0), Tooltip("Extra por nave enemiga destruida.")] public int perEnemy = 5;
+            [Min(0), Tooltip("Extra por cometa chico destruido.")] public int perSmallComet = 1;
+            [Min(1), Tooltip("Multiplicador de la misión temporal, una vez por ventana.")] public int timedMultiplier = 2;
+        }
+
         [SerializeField] private ShipSettings ship = new ShipSettings();
         [SerializeField] private WeaponSettings weapon = new WeaponSettings();
         [SerializeField] private AsteroidSettings asteroids = new AsteroidSettings();
@@ -216,7 +226,10 @@ namespace NavesShooter.Core
         [SerializeField] private ThreatSettings threat = new ThreatSettings();
         [SerializeField] private PickupSettings pickups = new PickupSettings();
 
+        [SerializeField] private EconomySettings economy = new EconomySettings();
+
         public ShipSettings Ship => ship;
+        public EconomySettings Economy => economy;
         public WeaponSettings Weapon => weapon;
         public AsteroidSettings Asteroids => asteroids;
         public AsteroidSpawnerSettings AsteroidSpawner => asteroidSpawner;

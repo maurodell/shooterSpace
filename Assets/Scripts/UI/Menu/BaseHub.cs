@@ -52,7 +52,7 @@ namespace NavesShooter.UI.Menu
                 cards[i].Group.alpha = 0f;
             }
             balanceTap.Clicked += AddDebugMinerals;
-            stage.Init(SelectedShip());
+            stage.Init(catalog.SelectedShipIndex());
             stage.Changed += OnShipChanged;
         }
 
@@ -60,16 +60,6 @@ namespace NavesShooter.UI.Menu
         {
             Say(null);
             Refresh();
-        }
-
-        // La elegida, o la primera con modelo.
-        private int SelectedShip()
-        {
-            for (int i = 0; i < catalog.ships.Length; i++)
-                if (catalog.ships[i].id == PlayerProgress.Ship && catalog.ships[i].menuPrefab != null) return i;
-            for (int i = 0; i < catalog.ships.Length; i++)
-                if (catalog.ships[i].menuPrefab != null) return i;
-            return 0;
         }
 
         private void OnShipChanged(int index)
@@ -85,7 +75,7 @@ namespace NavesShooter.UI.Menu
         {
             ShipDefinition ship = ShownShip;
             bool built = ship.menuPrefab != null;
-            int completed = PlayerProgress.TotalCompleted(PlayableCount());
+            int completed = PlayerProgress.TotalCompleted(catalog.PlayableCount());
             float speed = ship.speed, armor = ship.armor, attack = ship.attack;
             float topSpeed = speed, topArmor = armor, topAttack = attack;
             int owned = 0, total = 0;
@@ -93,8 +83,8 @@ namespace NavesShooter.UI.Menu
             for (int i = 0; i < cards.Length; i++)
             {
                 UpgradeDefinition upgrade = catalog.upgrades[i];
-                int cap = Cap(ship, upgrade);
-                int level = Level(ship, upgrade);
+                int cap = ship.Cap(upgrade);
+                int level = ship.Level(upgrade);
                 owned += level;
                 total += cap;
                 speed += upgrade.barSpeed * level;
@@ -129,24 +119,6 @@ namespace NavesShooter.UI.Menu
             baseBars[index].anchorMax = new Vector2(Mathf.Clamp01(factory / 10f), 1f);
         }
 
-        private int PlayableCount()
-        {
-            int count = 0;
-            foreach (PlanetDefinition planet in catalog.planets)
-                if (planet.level != null) count++;
-            return count;
-        }
-
-        private static int Cap(ShipDefinition ship, UpgradeDefinition upgrade)
-        {
-            foreach (ShipDefinition.UpgradeCap cap in ship.caps)
-                if (cap.upgrade == upgrade) return cap.maxLevel;
-            return 0;
-        }
-
-        private static int Level(ShipDefinition ship, UpgradeDefinition upgrade) =>
-            Mathf.Min(Cap(ship, upgrade), PlayerProgress.UpgradeLevel(ship.id, upgrade.id));
-
         private static int Cost(UpgradeDefinition upgrade, int level) => upgrade.cost * (level + 1);
 
         private string RequiredPlanet(UpgradeDefinition upgrade) =>
@@ -157,15 +129,15 @@ namespace NavesShooter.UI.Menu
             if (HoloPopup.AnyOpen) return;
             ShipDefinition ship = ShownShip;
             UpgradeDefinition upgrade = catalog.upgrades[index];
-            int level = Level(ship, upgrade);
+            int level = ship.Level(upgrade);
 
-            if (PlayerProgress.TotalCompleted(PlayableCount()) < upgrade.planetsRequired)
+            if (PlayerProgress.TotalCompleted(catalog.PlayableCount()) < upgrade.planetsRequired)
             {
                 cards[index].Shake();
                 Say("COMPLETÁ " + RequiredPlanet(upgrade) + " PARA HABILITAR");
             }
             else if (ship.menuPrefab == null) Say(ship.displayName + " EN CONSTRUCCIÓN");
-            else if (level >= Cap(ship, upgrade)) Say(upgrade.displayName + " AL MÁXIMO EN ESTA NAVE");
+            else if (level >= ship.Cap(upgrade)) Say(upgrade.displayName + " AL MÁXIMO EN ESTA NAVE");
             else
             {
                 int cost = Cost(upgrade, level);
@@ -218,7 +190,7 @@ namespace NavesShooter.UI.Menu
                 UpgradeDefinition upgrade = catalog.upgrades[bought];
                 cards[bought].Flash();
                 stage.Flash();
-                Say(upgrade.displayName + " NIVEL " + Level(ShownShip, upgrade) + " INSTALADO");
+                Say(upgrade.displayName + " NIVEL " + ShownShip.Level(upgrade) + " INSTALADO");
                 bought = -1;
             }
 

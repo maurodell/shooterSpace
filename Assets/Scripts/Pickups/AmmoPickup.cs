@@ -69,6 +69,7 @@ namespace NavesShooter.Pickups
         private ObjectPool<AmmoPickup> pool;
         private GameConfig.PickupSettings settings;
         private Ammo ammo;
+        private float magnetScale = 1f;
         private Vector2 drift;
         private Vector2 anchor;
         private float age;
@@ -101,11 +102,12 @@ namespace NavesShooter.Pickups
         // Activación desde el pool, después de pool.Get (que ya lo ubicó). `velocity` es la inicial (los soltados salen
         // despedidos); después tiende a la deriva. `routeIndex` -1 = soltado: expira.
         public void Launch(ObjectPool<AmmoPickup> owner, GameConfig.PickupSettings pickupSettings, Ammo playerAmmo,
-            Vector2 velocity, int routeIndex = -1)
+            Vector2 velocity, float magnetRadiusScale = 1f, int routeIndex = -1)
         {
             pool = owner;
             settings = pickupSettings;
             ammo = playerAmmo;
+            magnetScale = magnetRadiusScale;
             RouteIndex = routeIndex;
             anchor = transform.position;
             age = 0f;
@@ -152,7 +154,7 @@ namespace NavesShooter.Pickups
             {
                 Vector2 toShip = (Vector2)ammo.transform.position - position;
                 float distance = toShip.magnitude;
-                if (distance < settings.magnetRadius && distance > 0.0001f)
+                if (distance < settings.magnetRadius * magnetScale && distance > 0.0001f)
                 {
                     body.linearVelocity = Vector2.MoveTowards(velocity, toShip / distance * settings.magnetSpeed, settings.magnetAcceleration * dt);
                     return;

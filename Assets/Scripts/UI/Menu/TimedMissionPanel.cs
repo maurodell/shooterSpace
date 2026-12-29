@@ -1,4 +1,3 @@
-using System;
 using NavesShooter.Core;
 using TMPro;
 using UnityEngine;
@@ -6,8 +5,7 @@ using UnityEngine.UI;
 
 namespace NavesShooter.UI.Menu
 {
-    // Misión temporal: ventanas fijas de 4 h en hora UTC (la misma cuenta para todos, sin servidor). Cada ventana
-    // apunta a un planeta que se pueda jugar.
+    // Panel de la misión temporal (reglas en TimedMission): cuenta regresiva y planeta de la ventana.
     public class TimedMissionPanel : MonoBehaviour
     {
         [SerializeField] private MenuCatalog catalog;
@@ -23,11 +21,11 @@ namespace NavesShooter.UI.Menu
         [SerializeField] private CanvasGroup chooseGroup;
         [SerializeField] private TMP_Text chooseLabel;
 
-        private const int Window = 4 * 3600;
         private const string Clock = "<mspace=0.62em>{0:00}</mspace>:<mspace=0.62em>{1:00}</mspace>:<mspace=0.62em>{2:00}</mspace>";
 
         private int shownSecond = -1;
         private int target = -1;
+        private bool shownClaimed;
 
         private void Awake()
         {
@@ -51,35 +49,28 @@ namespace NavesShooter.UI.Menu
 
         private void Tick()
         {
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            int elapsed = (int)(now % Window);
-            ring.Show(elapsed * 60 / Window, Mathf.PingPong(Time.unscaledTime, 1f));
+            long now = TimedMission.Now;
+            int elapsed = (int)(now % TimedMission.WindowSeconds);
+            ring.Show(elapsed * 60 / TimedMission.WindowSeconds, Mathf.PingPong(Time.unscaledTime, 1f));
             if (elapsed == shownSecond) return;
             shownSecond = elapsed;
-            SetClock(left, Window - elapsed);
+            SetClock(left, TimedMission.WindowSeconds - elapsed);
             SetClock(elapsedLabel, elapsed);
-            ShowTarget((int)(now / Window % Unlocked()));
+            ShowTarget(TimedMission.Target(now, catalog.PlayableCount()), PlayerProgress.TimedClaimed(TimedMission.Window(now)));
         }
 
         private static void SetClock(TMP_Text text, int seconds) =>
             text.SetText(Clock, seconds / 3600, seconds % 3600 / 60, seconds % 60);
 
-        private int Unlocked()
+        private void ShowTarget(int planet, bool claimed)
         {
-            int playable = 0;
-            foreach (PlanetDefinition planet in catalog.planets)
-                if (planet.level != null) playable++;
-            return Mathf.Max(1, Mathf.Min(PlayerProgress.Completed + 1, playable));
-        }
-
-        private void ShowTarget(int planet)
-        {
-            if (planet == target) return;
+            if (planet == target && claimed == shownClaimed) return;
             target = planet;
+            shownClaimed = claimed;
             string name = catalog.planets[planet].displayName;
             bool chosen = PlayerProgress.Planet == planet;
             planetName.text = name;
-            chooseLabel.text = chosen ? name + " YA ES TU MISIÓN" : "ELEGIR " + name;
+            chooseLabel.text = claimed ? "×2 YA COBRADO" : chosen ? name + " YA ES TU MISIÓN" : "ELEGIR " + name;
             chooseButton.interactable = !chosen;
             chooseGroup.alpha = chosen ? UiMotion.Light(0.55f) : 1f;
         }

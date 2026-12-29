@@ -25,5 +25,16 @@ namespace NavesShooter.Core
         public float attack;
 
         public UpgradeCap[] caps = Array.Empty<UpgradeCap>();
+
+        // Nivel máximo de `upgrade` en esta nave.
+        public int Cap(UpgradeDefinition upgrade)
+        {
+            foreach (UpgradeCap cap in caps)
+                if (cap.upgrade == upgrade) return cap.maxLevel;
+            return 0;
+        }
+
+        // Nivel comprado, con el tope de la nave.
+        public int Level(UpgradeDefinition upgrade) => Mathf.Min(Cap(upgrade), PlayerProgress.UpgradeLevel(id, upgrade.id));
     }
 }

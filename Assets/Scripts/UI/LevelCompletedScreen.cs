@@ -16,6 +16,7 @@ namespace NavesShooter.UI
         [SerializeField] private LevelManager levelManager;
         [SerializeField] private ScoreCounter score;
         [SerializeField] private LevelStats stats;
+        [SerializeField] private MineralReward reward;
         [SerializeField, Tooltip("Raíz del resumen y del área de toque. Se activa solo en LevelCompleted.")]
         private GameObject panel;
         [SerializeField, Tooltip("\"NIVEL n COMPLETADO\".")] private TMP_Text title;
@@ -81,6 +82,11 @@ namespace NavesShooter.UI
             text.Append("PUNTAJE\n<size=160%><color=#FFFFFF>").Append(score != null ? score.Score : 0).Append("</color></size>\n\n");
             text.Append("ENEMIGOS ELIMINADOS\n<size=160%><color=#FFFFFF>").Append(stats != null ? stats.EnemiesDestroyed : 0).Append("</color></size>\n\n");
             text.Append("TIEMPO\n<size=160%><color=#FFFFFF>").Append(seconds / 60).Append(':').Append((seconds % 60).ToString("00")).Append("</color></size>");
+            if (reward != null && reward.Last > 0)
+            {
+                text.Append("\n\nMINERALES\n<size=160%><color=#FFC84A>+").Append(reward.Last).Append("</color></size>");
+                if (reward.LastTimedBonus) text.Append("\n<color=#FFC84A>×2 MISIÓN TEMPORAL</color>");
+            }
             statsLabel.SetText(text);
         }
 

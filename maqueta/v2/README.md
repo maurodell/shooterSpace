@@ -1,6 +1,6 @@
 # Maqueta del menú principal · v2
 
-Versión en curso. Abrir `index.html` con doble click; en el celular, igual que v1 (ver `../v1/README.md`) pero con `/v2/`.
+Versión en curso. **Ya está construida en Unity** (escena `MainMenu`; ver `PLAN-UNITY.md` y `CLAUDE.md`): la maqueta sigue siendo la fuente de verdad visual y `exportar/exportar.py` genera desde ella íconos, fondos y `layout.json`. Lo marcado como "provisorio" más abajo describe la maqueta; en Unity los valores salen de `Assets/Settings/`. Abrir `index.html` con doble click; en el celular, igual que v1 (ver `../v1/README.md`) pero con `/v2/`.
 
 - **Fondo:** se ve solo durante la carga; cuando terminan de abrirse los 3 HUB se funde con `img/fondo2.jpg`, el mismo paisaje sin planetas ni órbitas (`LOADED` en `js/app.js`). `img/fondo.jpg`, copia JPEG (0,8 MB) de `../referencia/fondo.png` (7 MB) a la misma resolución, 1440×3200. Cubre toda la pantalla centrado, recortando lo que sobra. En Unity: `Image` + `AspectRatioFitter` (Envelope Parent), importando el PNG original.
 - **3 HUB encima del fondo**, con el mismo tamaño que las franjas de v1: 40 / 35 / 25% del área segura. El contenido de cada uno va en su `.hub-body`.

@@ -355,8 +355,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 682.8701, y: -119.41354}
-  m_SizeDelta: {x: 664.29004, y: 130}
+  m_AnchoredPosition: {x: 603.2, y: -119.41354}
+  m_SizeDelta: {x: 505, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &89902087
 MonoBehaviour:
@@ -1454,6 +1454,7 @@ GameObject:
   - component: {fileID: 422487602}
   - component: {fileID: 422487603}
   - component: {fileID: 422487604}
+  - component: {fileID: 422487605}
   m_Layer: 8
   m_Name: PlayerShip
   m_TagString: Untagged
@@ -1476,6 +1477,7 @@ MonoBehaviour:
   input: {fileID: 1987061305}
   visual: {fileID: 880905763}
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
+  stats: {fileID: 422487605}
   shape:
   - {x: 0, y: 0.55}
   - {x: 0.385, y: -0.42}
@@ -1590,6 +1592,7 @@ MonoBehaviour:
   gameManager: {fileID: 1447734612}
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
   ammo: {fileID: 422487603}
+  stats: {fileID: 422487605}
   muzzleOffset: {x: 0, y: 0.65}
   autoFire: 0
   audioSource: {fileID: 422487604}
@@ -1611,6 +1614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Player.ShipLife
   gameManager: {fileID: 1447734612}
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
+  stats: {fileID: 422487605}
   explosion: {fileID: 649260333}
   visual: {fileID: 540534499}
   hazardLayers:
@@ -1676,6 +1680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.Ammo
   config: {fileID: 11400000, guid: a89796f3914389641af31078401bd3ba, type: 2}
+  stats: {fileID: 422487605}
   debugKeys: 1
 --- !u!82 &422487604
 AudioSource:
@@ -1774,6 +1779,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &422487605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422487594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152dadc53c36b94409d361a210f14774, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.ShipStats
+  catalog: {fileID: 11400000, guid: 6ef52afc391d6314c85c5c1ae8ec3317, type: 2}
 --- !u!1 &451469974
 GameObject:
   m_ObjectHideFlags: 0
@@ -2160,8 +2178,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1150.2948, y: -111.48048}
-  m_SizeDelta: {x: 242.16733, y: 73.067726}
+  m_AnchoredPosition: {x: 1071.4, y: -111.48048}
+  m_SizeDelta: {x: 400, y: 73.067726}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &582395116
 MonoBehaviour:
@@ -5304,6 +5322,7 @@ MonoBehaviour:
   levelManager: {fileID: 1690848701}
   score: {fileID: 89902087}
   stats: {fileID: 1447734614}
+  reward: {fileID: 1447734615}
   panel: {fileID: 2086421771}
   title: {fileID: 1524581011}
   statsLabel: {fileID: 1384584114}
@@ -7038,6 +7057,7 @@ GameObject:
   - component: {fileID: 1447734613}
   - component: {fileID: 1447734612}
   - component: {fileID: 1447734614}
+  - component: {fileID: 1447734615}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -7086,6 +7106,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.LevelStats
   gameManager: {fileID: 1447734612}
+--- !u!114 &1447734615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447734611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f1fbacc6d4c7c4a895d64ac61f8176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.MineralReward
+  levelManager: {fileID: 1690848701}
+  stats: {fileID: 1447734614}
+  config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
+  catalog: {fileID: 11400000, guid: 6ef52afc391d6314c85c5c1ae8ec3317, type: 2}
 --- !u!1 &1457729904
 GameObject:
   m_ObjectHideFlags: 0
@@ -9655,7 +9691,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 200.41434, y: 0}
+  m_AnchoredPosition: {x: 358.25, y: 0}
   m_SizeDelta: {x: 83.505974, y: 73.067726}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1529956532
@@ -9730,7 +9766,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 41.752987, y: 0}
+  m_AnchoredPosition: {x: 199.59, y: 0}
   m_SizeDelta: {x: 83.505974, y: 73.067726}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1554993280
@@ -10358,7 +10394,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 121.083664, y: 0}
+  m_AnchoredPosition: {x: 278.91998, y: 0}
   m_SizeDelta: {x: 83.505974, y: 73.067726}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1836564550
@@ -13172,6 +13208,7 @@ MonoBehaviour:
   gameManager: {fileID: 1447734612}
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
   playerAmmo: {fileID: 422487603}
+  stats: {fileID: 422487605}
   pickupPrefab: {fileID: 6813072564180732021, guid: 46ecbabd73726fa46be237e21fcd60c1, type: 3}
   targetCamera: {fileID: 661843592}
   activationRadius: 20

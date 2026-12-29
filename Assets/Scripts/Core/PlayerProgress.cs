@@ -25,6 +25,7 @@ namespace NavesShooter.Core
             public List<Run> best = new List<Run>(); // de mayor a menor puntaje
             public Run last;
             public int minerals;
+            public long timedWindow; // última ventana de misión temporal cobrada
             public string ship = "";  // id de la nave elegida; vacío = la primera disponible
             public List<Upgrade> upgrades = new List<Upgrade>();
         }
@@ -75,6 +76,17 @@ namespace NavesShooter.Core
         {
             Current.minerals = Mathf.Max(0, Current.minerals + amount);
             Save();
+        }
+
+        public static bool TimedClaimed(long window) => Current.timedWindow == window;
+
+        // Marca la ventana como cobrada; false si ya lo estaba. Se guarda con los minerales (AddMinerals).
+        public static bool TryClaimTimedWindow(long window)
+        {
+            if (TimedClaimed(window)) return false;
+            Current.timedWindow = window;
+            Save();
+            return true;
         }
 
         public static int UpgradeLevel(string ship, string upgrade)

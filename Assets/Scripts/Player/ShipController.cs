@@ -18,6 +18,7 @@ namespace NavesShooter.Player
         [SerializeField, Tooltip("Hijo con el modelo 3D: se inclina al girar sin afectar al collider.")]
         private Transform visual;
         [SerializeField, Tooltip("Velocidades, giro, zona muerta, banking y empuje (sección Ship).")] private GameConfig config;
+        [SerializeField, Tooltip("Mejoras de la nave (motor). Vacío = sin mejoras.")] private ShipStats stats;
 
         [Header("Forma")]
         [SerializeField, Tooltip("Vértices locales del collider. La punta mira a +Y.")]
@@ -42,7 +43,9 @@ namespace NavesShooter.Player
         public bool Autopilot => autopilot;
         // Propulsión pedida (0 a 1) y fracción de la velocidad máxima ya alcanzada, para el fuego de los motores.
         public float Thrust { get; private set; }
-        public float SpeedFraction => settings != null && settings.thrustSpeed > 0f ? Mathf.Clamp01(speed / settings.thrustSpeed) : 0f;
+        public float SpeedFraction => settings != null && ThrustSpeed > 0f ? Mathf.Clamp01(speed / ThrustSpeed) : 0f;
+
+        private float ThrustSpeed => settings.thrustSpeed * (stats != null ? stats.SpeedScale : 1f);
 
         private void Reset()
         {
@@ -110,7 +113,7 @@ namespace NavesShooter.Player
             bool thrust = direction.sqrMagnitude > settings.deadZone * settings.deadZone;
 
             Thrust = thrust ? 1f : 0f;
-            float targetLinear = thrust ? settings.thrustSpeed : settings.idleSpeed;
+            float targetLinear = thrust ? ThrustSpeed : settings.idleSpeed;
             float linearRate = targetLinear > speed ? settings.linearAcceleration : settings.linearDeceleration;
             speed = Mathf.MoveTowards(speed, targetLinear, linearRate * Time.fixedDeltaTime);
 
@@ -130,10 +133,10 @@ namespace NavesShooter.Player
         // giro con frenado que con el joystick, hacia el ángulo fijo.
         private void AutopilotStep()
         {
-            Vector2 desired = Vector2.ClampMagnitude((autopilotPoint - body.position) * settings.autopilotGain, settings.thrustSpeed);
+            Vector2 desired = Vector2.ClampMagnitude((autopilotPoint - body.position) * settings.autopilotGain, ThrustSpeed);
             body.linearVelocity = Vector2.MoveTowards(body.linearVelocity, desired, settings.linearAcceleration * Time.fixedDeltaTime);
-            speed = Mathf.Min(body.linearVelocity.magnitude, settings.thrustSpeed);
-            Thrust = desired.magnitude / settings.thrustSpeed; // se apaga al ir llegando
+            speed = Mathf.Min(body.linearVelocity.magnitude, ThrustSpeed);
+            Thrust = desired.magnitude / ThrustSpeed; // se apaga al ir llegando
 
             float radians = autopilotAngle * Mathf.Deg2Rad;
             float targetSpeed = TurnSpeedTowards(new Vector2(-Mathf.Sin(radians), Mathf.Cos(radians)));

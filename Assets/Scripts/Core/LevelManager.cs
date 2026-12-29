@@ -28,6 +28,8 @@ namespace NavesShooter.Core
 
         // Después de cambiar de nivel (nave nodriza y punto A ya ubicados) y antes del reinicio del GameManager.
         public event Action LevelLoaded;
+        // Al acoplarse, antes de registrar el planeta como completado. Solo si se usa el progreso guardado.
+        public event Action Completing;
 
         private bool advancePending;
         private int nextIndex;
@@ -86,6 +88,7 @@ namespace NavesShooter.Core
 
             if (loadSavedProgress)
             {
+                Completing?.Invoke();
                 PlayerProgress.CompletePlanet(LevelIndex, levels.Length);
                 nextIndex = Mathf.Clamp(PlayerProgress.Planet, 0, levels.Length - 1);
                 nextCycle = PlayerProgress.Cycle;
