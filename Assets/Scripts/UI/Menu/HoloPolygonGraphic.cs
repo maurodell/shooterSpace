@@ -9,6 +9,7 @@ namespace NavesShooter.UI.Menu
     // Polígonos rectos de la maqueta (marcos, esquinas, adornos): relleno en degradé vertical y contorno, con los
     // mismos puntos del SVG. `path` admite M, L, H, V y Z en coordenadas absolutas del viewBox (Y hacia abajo), que
     // se estira al rect; los puntos pueden quedar fuera. El degradé va del borde superior al inferior del viewBox.
+    [RequireComponent(typeof(CanvasRenderer))]
     public class HoloPolygonGraphic : MaskableGraphic
     {
         [SerializeField, TextArea] private string path = "M0,0H100V100H0Z";

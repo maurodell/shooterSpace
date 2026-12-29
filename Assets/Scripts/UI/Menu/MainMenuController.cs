@@ -10,10 +10,15 @@ namespace NavesShooter.UI.Menu
         [SerializeField] private MissionMap missionMap;
         [SerializeField] private StartButton startButton;
         [SerializeField] private MenuIntro intro;
+        [SerializeField] private BaseHub baseHub;
 
         private void Awake() => startButton.Button.onClick.AddListener(Launch);
 
-        public void Refresh() => missionMap.Refresh();
+        public void Refresh()
+        {
+            missionMap.Refresh();
+            baseHub.Refresh();
+        }
 
         // La partida se carga mientras se cierran los HUB y se activa con la pantalla en negro.
         private void Launch()
