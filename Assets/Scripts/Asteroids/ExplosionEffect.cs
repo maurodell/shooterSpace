@@ -40,6 +40,10 @@ namespace NavesShooter.Asteroids
         {
             count = 28, spread = 0.3f, speedRange = new Vector2(2f, 7f), sizeRange = new Vector2(0.04f, 0.08f), lifetimeRange = new Vector2(0.35f, 0.75f),
         };
+        [SerializeField] private BurstSettings heavyEnemy = new BurstSettings
+        {
+            count = 56, spread = 0.6f, speedRange = new Vector2(2f, 8f), sizeRange = new Vector2(0.05f, 0.1f), lifetimeRange = new Vector2(0.45f, 1f),
+        };
         [SerializeField] private Color enemyColorA = new Color(1f, 0.2f, 0.08f);
         [SerializeField] private Color enemyColorB = new Color(1f, 0.75f, 0.3f);
 
@@ -121,7 +125,7 @@ namespace NavesShooter.Asteroids
 
         private void OnEnemyDestroyed(EnemyDestroyed destroyed)
         {
-            Explode(destroyed.Position, destroyed.Velocity, enemy, enemyColorA, enemyColorB);
+            Explode(destroyed.Position, destroyed.Velocity, destroyed.Heavy ? heavyEnemy : enemy, enemyColorA, enemyColorB);
         }
 
         private void OnProjectileBlocked(Vector2 position, Vector2 velocity)

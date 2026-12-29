@@ -2,15 +2,16 @@ using UnityEngine;
 
 namespace NavesShooter.Core
 {
-    public enum ThreatKind { SmallComet, Enemy }
+    public enum ThreatKind { SmallComet, Enemy, HeavyEnemy }
 
     // Traduce el progreso hacia la nave nodriza (LevelManager.Progress) en los parámetros de dificultad, con las curvas
     // de la LevelDefinition: cantidad y velocidad de cometas chicos, tamaño de oleada, intervalos y agresividad enemiga,
     // y la densidad de cometas grandes a lo largo del recorrido (esa se lee por posición, no por progreso actual).
-    // Además lleva el presupuesto de amenaza: cada amenaza activa cerca del jugador cuesta (`smallCometCost`, `enemyCost`, GameConfig)
+    // Además lleva el presupuesto de amenaza: cada amenaza activa cerca del jugador cuesta (`smallCometCost`, `enemyCost`, `heavyEnemyCost`, GameConfig)
     // y los spawners solo crean algo si entra en `Budget`. Los spawners informan cuántas tienen activas (todas están cerca:
     // las lejanas vuelven al pool) y cuántas tienen comprometidas sin crear todavía (los enemigos que faltan de la oleada
-    // en curso): lo comprometido de un tipo no lo puede gastar otro, así los cometas no le quitan lugar a la oleada.
+    // en curso): los cometas no pueden gastar lo comprometido por la oleada. Las naves livianas y pesadas son una sola oleada: lo
+    // reservado por unas no bloquea a las otras (si no, podrían trabarse entre sí).
     // Cada vuelta completa a la lista de niveles (LevelManager.Cycle) endurece las curvas: más amenazas y presupuesto,
     // más velocidad y agresividad, menos espera y más cometas grandes; el efecto se acota a `maxCycles` vueltas.
     // Lee siempre el nivel actual del LevelManager (cambia al pasar de nivel, sin recargar la escena).
@@ -21,8 +22,9 @@ namespace NavesShooter.Core
         [SerializeField] private LevelManager levelManager;
         [SerializeField, Tooltip("Costos de amenaza e incremento por vuelta (sección Threat).")] private GameConfig config;
 
-        private readonly int[] activeCounts = new int[2];
-        private readonly int[] reservedCounts = new int[2];
+        private const int KindCount = 3;
+        private readonly int[] activeCounts = new int[KindCount];
+        private readonly int[] reservedCounts = new int[KindCount];
         private LevelDefinition CurrentLevel => levelManager.Level;
         private GameConfig.ThreatSettings Threat => config.Threat;
 
@@ -30,6 +32,8 @@ namespace NavesShooter.Core
         public int SmallCometCount { get; private set; }
         public float SmallCometSpeed { get; private set; } = 1f;
         public int MaxEnemies { get; private set; }
+        // Cuántas naves de la oleada son pesadas (cada una ocupa el lugar de una liviana).
+        public int HeavyEnemies { get; private set; }
         public float EnemySpawnInterval { get; private set; } = 1f;
         public float WaveBreak { get; private set; }
         public float EnemyFireRate { get; private set; } = 1f;
@@ -42,12 +46,28 @@ namespace NavesShooter.Core
         public int Cycle => Mathf.Min(levelManager.Cycle, Threat.maxCycles);
 
         // Costo de todo lo activo.
-        public int UsedBudget => activeCounts[0] * Cost(ThreatKind.SmallComet) + activeCounts[1] * Cost(ThreatKind.Enemy);
+        public int UsedBudget
+        {
+            get
+            {
+                int used = 0;
+                for (int i = 0; i < KindCount; i++) used += activeCounts[i] * Cost((ThreatKind)i);
+                return used;
+            }
+        }
 
         public int ActiveCount(ThreatKind kind) => activeCounts[(int)kind];
         public int ReservedCount(ThreatKind kind) => reservedCounts[(int)kind];
 
-        public int Cost(ThreatKind kind) => kind == ThreatKind.SmallComet ? Threat.smallCometCost : Threat.enemyCost;
+        public int Cost(ThreatKind kind)
+        {
+            switch (kind)
+            {
+                case ThreatKind.SmallComet: return Threat.smallCometCost;
+                case ThreatKind.Enemy: return Threat.enemyCost;
+                default: return Threat.heavyEnemyCost;
+            }
+        }
 
         private void Awake()
         {
@@ -71,6 +91,7 @@ namespace NavesShooter.Core
             SmallCometCount = Mathf.Max(0, Mathf.RoundToInt(CurrentLevel.SmallCometCount.Evaluate(t) * count));
             SmallCometSpeed = Mathf.Max(0.05f, CurrentLevel.SmallCometSpeed.Evaluate(t) * aggression);
             MaxEnemies = Mathf.Max(0, Mathf.RoundToInt(CurrentLevel.MaxEnemies.Evaluate(t) * count));
+            HeavyEnemies = Mathf.Clamp(Mathf.RoundToInt(CurrentLevel.HeavyEnemies.Evaluate(t) * count), 0, MaxEnemies);
             EnemySpawnInterval = Mathf.Max(0.1f, CurrentLevel.EnemySpawnInterval.Evaluate(t) / aggression);
             WaveBreak = Mathf.Max(0f, CurrentLevel.WaveBreak.Evaluate(t) / aggression);
             EnemyFireRate = Mathf.Max(0.05f, CurrentLevel.EnemyFireRate.Evaluate(t) * aggression);
@@ -93,11 +114,15 @@ namespace NavesShooter.Core
         public bool CanAfford(ThreatKind kind)
         {
             int reservedByOthers = 0;
-            for (int i = 0; i < reservedCounts.Length; i++)
+            for (int i = 0; i < KindCount; i++)
             {
-                if (i != (int)kind) reservedByOthers += reservedCounts[i] * Cost((ThreatKind)i);
+                var other = (ThreatKind)i;
+                if (other == kind || (IsEnemy(kind) && IsEnemy(other))) continue;
+                reservedByOthers += reservedCounts[i] * Cost(other);
             }
             return UsedBudget + reservedByOthers + Cost(kind) <= Budget;
         }
+
+        private static bool IsEnemy(ThreatKind kind) => kind != ThreatKind.SmallComet;
     }
 }

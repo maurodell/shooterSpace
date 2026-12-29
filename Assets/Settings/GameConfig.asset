@@ -77,6 +77,31 @@ MonoBehaviour:
     avoidRadius: 0.75
     maxHealth: 3
     points: 250
+  heavyEnemies:
+    approachSpeed: 2.2
+    attackSpeed: 1.2
+    repositionSpeed: 2.8
+    linearAcceleration: 4
+    maxTurnSpeed: 60
+    angularAcceleration: 160
+    attackRange: 7.5
+    disengageRange: 10
+    tooClose: 3
+    repositionDistance: 8
+    repositionMaxTime: 2.5
+    repositionAngle: 50
+    burstCount: 4
+    burstInterval: 0.15
+    burstCooldown: 3
+    firstBurstDelay: 0.8
+    fireCone: 20
+    inaccuracy: 6
+    projectileSpeed: 6
+    projectileLifetime: 2.5
+    lookAhead: 4
+    avoidRadius: 0.95
+    maxHealth: 8
+    points: 600
   enemySpawner:
     initialDelay: 4
     spawnRadius: 12.5
@@ -88,6 +113,7 @@ MonoBehaviour:
   threat:
     smallCometCost: 1
     enemyCost: 3
+    heavyEnemyCost: 6
     countPerCycle: 0.25
     aggressionPerCycle: 0.15
     densityPerCycle: 0.08
@@ -114,6 +140,7 @@ MonoBehaviour:
     smallCometDropCount: 1
     enemyDropChance: 1
     enemyDropCount: 2
+    heavyEnemyDropCount: 3
     dropSpeed: 1.6
     dropInheritVelocity: 0.3
   economy:

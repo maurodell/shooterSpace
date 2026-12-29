@@ -229,7 +229,8 @@ namespace NavesShooter.Pickups
 
         private void OnEnemyDestroyed(EnemyDestroyed destroyed)
         {
-            if (!destroyed.Rammed) Drop(destroyed.Position, destroyed.Velocity, Settings.enemyDropChance, Settings.enemyDropCount);
+            if (!destroyed.Rammed) Drop(destroyed.Position, destroyed.Velocity, Settings.enemyDropChance,
+                destroyed.Heavy ? Settings.heavyEnemyDropCount : Settings.enemyDropCount);
         }
 
         private void Drop(Vector2 position, Vector2 velocity, float chance, int count)

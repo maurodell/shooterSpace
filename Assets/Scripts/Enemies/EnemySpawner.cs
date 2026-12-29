@@ -10,7 +10,8 @@ namespace NavesShooter.Enemies
     // tiene `MaxEnemies` naves (las simultáneas como máximo), que aparecen de a una cada `EnemySpawnInterval` segundos y
     // solo si entran en el presupuesto de amenaza (las que faltan quedan reservadas: los cometas chicos no les ocupan
     // el lugar). Cuando ya no queda ninguna de la oleada (destruidas o perdidas de vista) hay `WaveBreak` segundos de
-    // calma antes de la siguiente. Con `MaxEnemies` en 0 (arranque del nivel) no empieza ninguna oleada. Aparecen
+    // calma antes de la siguiente. De cada oleada, `HeavyEnemies` naves son bombarderos pesados (se fija al empezarla y
+    // salen primero). Con `MaxEnemies` en 0 (arranque del nivel) no empieza ninguna oleada. Aparecen
     // en el mismo anillo fuera de la vista que los cometas chicos, preferentemente por delante del jugador en la
     // dirección de la nave nodriza (`forwardChance`, dentro de ±`forwardSpread`), mirando hacia él. Nunca encima de un
     // cometa (los grandes cercanos a la cámara siempre tienen collider), de la nave nodriza ni de otro enemigo.
@@ -20,6 +21,7 @@ namespace NavesShooter.Enemies
     {
         [Header("Referencias")]
         [SerializeField] private EnemyShip enemyPrefab;
+        [SerializeField, Tooltip("Bombardero pesado.")] private EnemyShip heavyPrefab;
         [SerializeField] private Projectile projectilePrefab;
         [SerializeField, Tooltip("Centro del anillo de spawn y del despawn. Si está vacío usa Camera.main.")]
         private Camera targetCamera;
@@ -28,7 +30,7 @@ namespace NavesShooter.Enemies
         [SerializeField] private GameManager gameManager;
         [SerializeField, Tooltip("Tamaño de oleada, intervalos, agresividad y presupuesto de amenaza.")]
         private DifficultyDirector director;
-        [SerializeField, Tooltip("Naves (sección Enemies) y oleadas y ubicación (sección EnemySpawner).")] private GameConfig config;
+        [SerializeField, Tooltip("Naves (secciones Enemies y HeavyEnemies) y oleadas y ubicación (sección EnemySpawner).")] private GameConfig config;
 
         [Header("Ubicación")]
         [SerializeField, Tooltip("Layers sobre las que no se puede aparecer (cometas, nave nodriza, otros enemigos).")]
@@ -37,6 +39,7 @@ namespace NavesShooter.Enemies
         [Header("Pool")]
         [SerializeField, Min(0), FormerlySerializedAs("maxEnemies"), Tooltip("Naves precreadas. El pool crece si se agotan.")]
         private int initialPoolSize = 4;
+        [SerializeField, Min(0), Tooltip("Naves pesadas precreadas.")] private int heavyPoolSize = 2;
         [SerializeField, Min(0), Tooltip("Proyectiles enemigos precreados. El pool crece si se agotan.")]
         private int projectilePoolSize = 24;
 
@@ -46,10 +49,12 @@ namespace NavesShooter.Enemies
 
         private readonly List<EnemyShip> active = new List<EnemyShip>();
         private ObjectPool<EnemyShip> pool;
+        private ObjectPool<EnemyShip> heavyPool;
         private ObjectPool<Projectile> projectilePool;
         private float timer;
         private bool inWave;
         private int waveRemaining;
+        private int heavyRemaining;
 
         public int ActiveCount => active.Count;
         public bool InWave => inWave;
@@ -61,7 +66,7 @@ namespace NavesShooter.Enemies
 
         private void Awake()
         {
-            if (enemyPrefab == null || projectilePrefab == null || player == null || director == null || config == null)
+            if (enemyPrefab == null || heavyPrefab == null || projectilePrefab == null || player == null || director == null || config == null)
             {
                 Debug.LogError($"{nameof(EnemySpawner)}: faltan referencias (prefabs, jugador, director o GameConfig).", this);
                 enabled = false;
@@ -69,7 +74,9 @@ namespace NavesShooter.Enemies
             }
 
             if (targetCamera == null) targetCamera = Camera.main;
-            pool = new ObjectPool<EnemyShip>(enemyPrefab, initialPoolSize, new GameObject("Enemies").transform);
+            Transform root = new GameObject("Enemies").transform;
+            pool = new ObjectPool<EnemyShip>(enemyPrefab, initialPoolSize, root);
+            heavyPool = new ObjectPool<EnemyShip>(heavyPrefab, heavyPoolSize, root);
             projectilePool = new ObjectPool<Projectile>(projectilePrefab, projectilePoolSize, new GameObject("EnemyProjectiles").transform);
             timer = config.EnemySpawner.initialDelay;
         }
@@ -88,14 +95,16 @@ namespace NavesShooter.Enemies
         private void DespawnAll()
         {
             pool.ReleaseAll();
+            heavyPool.ReleaseAll();
             projectilePool.ReleaseAll();
             active.Clear();
             timer = config.EnemySpawner.initialDelay;
             inWave = false;
             waveRemaining = 0;
+            heavyRemaining = 0;
             WaveSize = 0;
-            director.ReportActive(ThreatKind.Enemy, 0);
-            director.ReportReserved(ThreatKind.Enemy, 0);
+            ReportActive();
+            ReportReserved();
         }
 
         // Final del nivel (acople): las naves activas explotan (emiten `Destroyed`; fuera de Playing no suman puntaje),
@@ -119,7 +128,7 @@ namespace NavesShooter.Enemies
                     enemy.Despawn();
             }
             RemoveInactive();
-            director.ReportActive(ThreatKind.Enemy, active.Count);
+            ReportActive();
 
             timer = Mathf.Max(timer - Time.deltaTime, 0f);
             if (!inWave)
@@ -128,16 +137,22 @@ namespace NavesShooter.Enemies
                 if (timer > 0f || director.MaxEnemies == 0) return;
                 inWave = true;
                 WaveSize = waveRemaining = director.MaxEnemies;
+                heavyRemaining = director.HeavyEnemies;
             }
 
             if (waveRemaining > 0)
             {
                 // Sin presupuesto o sin lugar libre espera, con la nave reservada, y reintenta el frame siguiente.
-                if (timer <= 0f && director.CanAfford(ThreatKind.Enemy) && TrySpawn(center))
+                // Si el presupuesto bajó (el jugador volvió atrás) y ni con la escena vacía entraría una pesada, sale una
+                // liviana en su lugar: la oleada no puede quedar trabada.
+                if (heavyRemaining > 0 && director.Budget < director.Cost(ThreatKind.HeavyEnemy)) heavyRemaining = 0;
+                bool heavy = heavyRemaining > 0;
+                if (timer <= 0f && director.CanAfford(heavy ? ThreatKind.HeavyEnemy : ThreatKind.Enemy) && TrySpawn(center, heavy))
                 {
                     waveRemaining--;
+                    if (heavy) heavyRemaining--;
                     timer = director.EnemySpawnInterval;
-                    director.ReportActive(ThreatKind.Enemy, active.Count);
+                    ReportActive();
                 }
             }
             else if (active.Count == 0)
@@ -146,7 +161,22 @@ namespace NavesShooter.Enemies
                 timer = director.WaveBreak;
             }
 
-            director.ReportReserved(ThreatKind.Enemy, waveRemaining);
+            ReportReserved();
+        }
+
+        private void ReportActive()
+        {
+            int heavies = 0;
+            foreach (EnemyShip enemy in active)
+                if (enemy.Heavy) heavies++;
+            director.ReportActive(ThreatKind.Enemy, active.Count - heavies);
+            director.ReportActive(ThreatKind.HeavyEnemy, heavies);
+        }
+
+        private void ReportReserved()
+        {
+            director.ReportReserved(ThreatKind.Enemy, waveRemaining - heavyRemaining);
+            director.ReportReserved(ThreatKind.HeavyEnemy, heavyRemaining);
         }
 
         // Saca de la lista las que volvieron al pool (destruidas o por distancia). El orden no importa: swap-remove.
@@ -162,7 +192,7 @@ namespace NavesShooter.Enemies
         }
 
         // Si ningún intento encuentra lugar libre, reintenta el frame siguiente.
-        private bool TrySpawn(Vector2 center)
+        private bool TrySpawn(Vector2 center, bool heavy)
         {
             float inner = InnerSpawnRadius(targetCamera);
             Vector2 forward = ForwardDirection();
@@ -179,8 +209,10 @@ namespace NavesShooter.Enemies
 
                 Vector2 toPlayer = (Vector2)player.position - position;
                 float angle = Mathf.Atan2(-toPlayer.x, toPlayer.y) * Mathf.Rad2Deg;
-                EnemyShip enemy = pool.Get(position, Quaternion.Euler(0f, 0f, angle));
-                enemy.Launch(pool, projectilePool, player, gameManager, config.Enemies, director.EnemyFireRate, director.EnemyInaccuracy);
+                ObjectPool<EnemyShip> owner = heavy ? heavyPool : pool;
+                EnemyShip enemy = owner.Get(position, Quaternion.Euler(0f, 0f, angle));
+                enemy.Launch(owner, projectilePool, player, gameManager, heavy ? config.HeavyEnemies : config.Enemies,
+                    director.EnemyFireRate, director.EnemyInaccuracy);
                 active.Add(enemy);
                 return true;
             }

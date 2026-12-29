@@ -149,6 +149,7 @@ namespace NavesShooter.Core
             [Header("Costo de cada amenaza")]
             [Min(0)] public int smallCometCost = 1;
             [Min(0)] public int enemyCost = 3;
+            [Min(0), Tooltip("Costo de una nave enemiga pesada.")] public int heavyEnemyCost = 6;
 
             [Header("Incremento por vuelta a los niveles")]
             [Min(0f), Tooltip("Fracción extra por vuelta de cometas chicos, tamaño de oleada y presupuesto.")]
@@ -201,6 +202,7 @@ namespace NavesShooter.Core
             [Range(0f, 1f), Tooltip("Probabilidad de que una nave enemiga destruida suelte cristales.")]
             public float enemyDropChance = 1f;
             [Min(0)] public int enemyDropCount = 2;
+            [Min(0), Tooltip("Cristales que suelta una pesada (misma probabilidad que las otras).")] public int heavyEnemyDropCount = 3;
             [Min(0f), Tooltip("Velocidad con que salen despedidos los cristales soltados (después frenan hasta la deriva).")]
             public float dropSpeed = 1.6f;
             [Range(0f, 1f), Tooltip("Fracción de la velocidad de lo destruido que heredan.")] public float dropInheritVelocity = 0.3f;
@@ -222,6 +224,12 @@ namespace NavesShooter.Core
         [SerializeField] private AsteroidSpawnerSettings asteroidSpawner = new AsteroidSpawnerSettings();
         [SerializeField] private LargeCometSettings largeComets = new LargeCometSettings();
         [SerializeField] private EnemySettings enemies = new EnemySettings();
+        [SerializeField, Tooltip("Bombardero pesado (nave-2).")]
+        private EnemySettings heavyEnemies = new EnemySettings
+        {
+            approachSpeed = 2.2f, attackSpeed = 1.2f, repositionSpeed = 2.8f, maxTurnSpeed = 60f, angularAcceleration = 160f,
+            burstCount = 4, burstCooldown = 3f, avoidRadius = 0.95f, maxHealth = 8, points = 600,
+        };
         [SerializeField] private EnemySpawnerSettings enemySpawner = new EnemySpawnerSettings();
         [SerializeField] private ThreatSettings threat = new ThreatSettings();
         [SerializeField] private PickupSettings pickups = new PickupSettings();
@@ -235,6 +243,7 @@ namespace NavesShooter.Core
         public AsteroidSpawnerSettings AsteroidSpawner => asteroidSpawner;
         public LargeCometSettings LargeComets => largeComets;
         public EnemySettings Enemies => enemies;
+        public EnemySettings HeavyEnemies => heavyEnemies;
         public EnemySpawnerSettings EnemySpawner => enemySpawner;
         public ThreatSettings Threat => threat;
         public PickupSettings Pickups => pickups;

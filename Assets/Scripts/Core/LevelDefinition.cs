@@ -42,6 +42,8 @@ namespace NavesShooter.Core
         [Header("Dificultad: enemigos")]
         [SerializeField, Tooltip("Tamaño de cada oleada = enemigos simultáneos como máximo (se redondea).")]
         private AnimationCurve maxEnemies = Curve((0f, 0f), (0.12f, 0f), (0.2f, 1f), (0.45f, 2f), (0.75f, 3f), (0.9f, 4f), (1f, 4f));
+        [SerializeField, Tooltip("Cuántas naves de cada oleada son pesadas (se redondea; nunca más que el tamaño de la oleada).")]
+        private AnimationCurve heavyEnemies = Curve((0f, 0f), (0.749f, 0f), (0.75f, 1f), (1f, 1f));
         [SerializeField, Tooltip("Segundos entre apariciones dentro de una oleada.")]
         private AnimationCurve enemySpawnInterval = Curve((0f, 5f), (0.5f, 3f), (1f, 1.5f));
         [SerializeField, Tooltip("Segundos de calma después de eliminar (o perder de vista) a toda una oleada.")]
@@ -63,6 +65,7 @@ namespace NavesShooter.Core
         public AnimationCurve SmallCometCount => smallCometCount;
         public AnimationCurve SmallCometSpeed => smallCometSpeed;
         public AnimationCurve MaxEnemies => maxEnemies;
+        public AnimationCurve HeavyEnemies => heavyEnemies;
         public AnimationCurve EnemySpawnInterval => enemySpawnInterval;
         public AnimationCurve WaveBreak => waveBreak;
         public AnimationCurve EnemyFireRate => enemyFireRate;

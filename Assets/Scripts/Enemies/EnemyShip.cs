@@ -14,13 +14,16 @@ namespace NavesShooter.Enemies
         public readonly int Points;
         // Lo destruyó el choque con la nave (HitSource.Ram), no un disparo: no suelta cristales.
         public readonly bool Rammed;
+        // Bombardero pesado: explosión más grande y más cristales.
+        public readonly bool Heavy;
 
-        public EnemyDestroyed(Vector2 position, Vector2 velocity, int points, bool rammed)
+        public EnemyDestroyed(Vector2 position, Vector2 velocity, int points, bool rammed, bool heavy)
         {
             Position = position;
             Velocity = velocity;
             Points = points;
             Rammed = rammed;
+            Heavy = heavy;
         }
     }
 
@@ -32,7 +35,8 @@ namespace NavesShooter.Enemies
     // grandes, casco de la nave nodriza) con un circle cast hacia adelante; los cuerpos dinámicos (cometas chicos) no
     // cuentan como obstáculo. Vida en Health: destella al recibir un impacto y al morir vuelve al pool y avisa por
     // `Destroyed` (explosión, puntaje). Sale del pool con `Launch`, que resetea todo su estado y le da los valores de
-    // balance (sección Enemies del GameConfig, la pasa el spawner).
+    // balance (sección Enemies o HeavyEnemies del GameConfig, la pasa el spawner). El bombardero pesado es este mismo
+    // componente en otro prefab, con `heavy` marcado.
     [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D))]
     [RequireComponent(typeof(Health))]
     public class EnemyShip : MonoBehaviour, IThrustSource
@@ -41,6 +45,9 @@ namespace NavesShooter.Enemies
 
         // Se invoca después de devolver la nave al pool.
         public static event Action<EnemyDestroyed> Destroyed;
+
+        [Header("Tipo")]
+        [SerializeField, Tooltip("Bombardero pesado.")] private bool heavy;
 
         [Header("Disparo")]
         [SerializeField, Tooltip("Bocas en coordenadas locales; los disparos de la ráfaga se alternan entre ellas.")]
@@ -83,6 +90,7 @@ namespace NavesShooter.Enemies
         private float inaccuracyScale = 1f;
 
         public State CurrentState { get; private set; }
+        public bool Heavy => heavy;
         // Velocidad de giro (grados/s, positivo = antihorario).
         public float TurnRate => angularSpeed;
         public bool IsBraking => speed - cruiseSpeed > BrakeMargin;
@@ -323,7 +331,7 @@ namespace NavesShooter.Enemies
         public void Explode()
         {
             if (!gameObject.activeSelf) return;
-            var info = new EnemyDestroyed(body.position, body.linearVelocity, settings.points, HitSource.Ramming);
+            var info = new EnemyDestroyed(body.position, body.linearVelocity, settings.points, HitSource.Ramming, heavy);
             Despawn();
             Destroyed?.Invoke(info);
         }

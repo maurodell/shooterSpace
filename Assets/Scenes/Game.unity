@@ -2505,6 +2505,12 @@ MonoBehaviour:
     speedRange: {x: 2, y: 7}
     sizeRange: {x: 0.04, y: 0.08}
     lifetimeRange: {x: 0.35, y: 0.75}
+  heavyEnemy:
+    count: 56
+    spread: 0.6
+    speedRange: {x: 2, y: 8}
+    sizeRange: {x: 0.05, y: 0.1}
+    lifetimeRange: {x: 0.45, y: 1}
   enemyColorA: {r: 1, g: 0.2, b: 0.08, a: 1}
   enemyColorB: {r: 1, g: 0.75, b: 0.3, a: 1}
   impact:
@@ -6247,6 +6253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Enemies.EnemySpawner
   enemyPrefab: {fileID: 5915222039163530216, guid: c31c5634ef78a7f438114852918c2075, type: 3}
+  heavyPrefab: {fileID: 2537099514247491804, guid: e6cc83986c8202b4db77d4390054683f, type: 3}
   projectilePrefab: {fileID: 1958287052753098305, guid: 6cebe0fa18beb3348aaefe6f7c2e435e, type: 3}
   targetCamera: {fileID: 661843592}
   player: {fileID: 422487598}
@@ -6258,6 +6265,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 7168
   initialPoolSize: 3
+  heavyPoolSize: 2
   projectilePoolSize: 24
 --- !u!4 &1143429132
 Transform:
