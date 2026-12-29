@@ -86,6 +86,20 @@ namespace NavesShooter.Core
             [Min(0f), Tooltip("Espacio libre mínimo entre un cometa y la zona de acople o el casco de la nave nodriza.")]
             public float targetClearance = 5f;
             [Tooltip("Giro visual mínimo (x) y máximo (y) en valor absoluto, en grados/s.")] public Vector2 spinRange = new Vector2(2f, 7f);
+
+            [Header("Rocas en órbita")]
+            [Range(0f, 1f), Tooltip("Fracción de los cometas grandes con rocas orbitando (si hay lugar).")]
+            public float orbitChance = 0.2f;
+            [Range(0f, 1f), Tooltip("Sin órbitas antes de este progreso del recorrido.")] public float orbitStartProgress = 0.15f;
+            [Tooltip("Rocas por grupo, mínimo (x) y máximo (y).")] public Vector2Int orbitCount = new Vector2Int(3, 6);
+            [Tooltip("Radio de la órbita, en radios del núcleo.")] public Vector2 orbitRadiusFactor = new Vector2(1.3f, 1.7f);
+            [Tooltip("Inclinación de la órbita respecto del plano de juego (grados).")]
+            public Vector2 orbitInclination = new Vector2(40f, 65f);
+            [Tooltip("Velocidad angular en valor absoluto (grados/s).")] public Vector2 orbitSpeed = new Vector2(20f, 60f);
+            [Tooltip("Radio de cada roca, en radios de cometa chico (Asteroids.radius).")]
+            public Vector2 satelliteSize = new Vector2(0.5f, 1f);
+            [Min(0.05f), Tooltip("La roca choca y recibe disparos solo a menos de esta profundidad del plano de juego.")]
+            public float crossDepth = 0.4f;
         }
 
         [Serializable]

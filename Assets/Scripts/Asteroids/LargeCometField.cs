@@ -15,6 +15,8 @@ namespace NavesShooter.Asteroids
     // Todos los cometas son datos; solo los que están a menos de `activationRadius` de la cámara tienen un GameObject
     // del pool. Se buscan con una grilla espacial, y se desactivan recién a `activationRadius + hysteresis` para que no
     // parpadeen en el borde. Al pasar de nivel (LevelManager.LevelLoaded) devuelve todo al pool y genera el campo nuevo.
+    // Con el campo ya generado, una fracción de los cometas recibe rocas en órbita, solo donde la órbita entra sin cerrar
+    // pasillos. Las rocas destruidas no vuelven hasta reiniciar o cambiar de nivel.
     public class LargeCometField : MonoBehaviour
     {
         [Header("Referencias")]
@@ -23,6 +25,9 @@ namespace NavesShooter.Asteroids
         private GameConfig config;
         [SerializeField, Tooltip("Densidad a lo largo del recorrido y zona de llegada.")] private DifficultyDirector director;
         [SerializeField] private LargeComet cometPrefab;
+        [SerializeField, Tooltip("Roca en órbita.")] private OrbitingRock rockPrefab;
+        [SerializeField, Tooltip("Mallas de las rocas en órbita.")] private AsteroidCatalog catalog;
+        [SerializeField, Tooltip("Al reiniciar la partida vuelven las rocas destruidas.")] private GameManager gameManager;
         [SerializeField, Tooltip("Centro de la activación. Si está vacío usa Camera.main.")] private Camera targetCamera;
 
         [Header("Zona")]
@@ -39,16 +44,24 @@ namespace NavesShooter.Asteroids
         private float activationRadius = 24f;
         [SerializeField, Min(0f), Tooltip("Distancia extra antes de desactivar.")] private float hysteresis = 4f;
         [SerializeField, Min(0)] private int initialPoolSize = 48;
+        [SerializeField, Min(0)] private int rockPoolSize = 32;
 
         private const float CellSize = 8f;       // grilla espacial para la activación (unidades)
         private const float ViewMargin = 1f;     // entre el cometa y el borde visible al activarse
         private const int SeedAttempts = 50;
+        private const float OrbitMargin = 0.1f;  // aire entre la roca en órbita y su núcleo
 
         private LargeCometData[] comets = new LargeCometData[0];
         private LargeComet[] instances = new LargeComet[0];
         private readonly List<int> active = new List<int>();
         private readonly Dictionary<Vector2Int, List<int>> cells = new Dictionary<Vector2Int, List<int>>();
         private ObjectPool<LargeComet> pool;
+        private ObjectPool<OrbitingRock> rockPool;
+        private OrbitingRock[] rocks = new OrbitingRock[0]; // `rocksPerComet` casillas por cometa
+        private int[] destroyedRocks = new int[0];          // bits por cometa
+        private int rocksPerComet;
+        private float maxOccupied;
+        private readonly AsteroidShape.ShapeRandom orbitRandom = new AsteroidShape.ShapeRandom(0);
 
         private GameConfig.LargeCometSettings Settings => config.LargeComets;
 
@@ -57,12 +70,15 @@ namespace NavesShooter.Asteroids
 
         public int Count => comets.Length;
         public int ActiveCount => active.Count;
+        public int OrbitCount { get; private set; }
 
-        // Si un círculo de radio `clearance` en `position` no toca ningún cometa (usa el radio máximo de su contorno).
+        private float MaxRockRadius => config.Asteroids.radius * Settings.satelliteSize.y;
+
+        // Si un círculo de radio `clearance` en `position` no toca ningún cometa ni la zona de sus rocas en órbita.
         // Vale para todo el campo, no solo para los activos.
         public bool IsClear(Vector2 position, float clearance)
         {
-            float reach = clearance + Settings.radiusRange.y;
+            float reach = clearance + maxOccupied;
             Vector2Int min = Cell(position - Vector2.one * reach);
             Vector2Int max = Cell(position + Vector2.one * reach);
             for (int x = min.x; x <= max.x; x++)
@@ -72,7 +88,7 @@ namespace NavesShooter.Asteroids
                     if (!cells.TryGetValue(new Vector2Int(x, y), out List<int> cell)) continue;
                     foreach (int index in cell)
                     {
-                        float limit = comets[index].Radius + clearance;
+                        float limit = comets[index].Occupied + clearance;
                         if ((comets[index].Position - position).sqrMagnitude < limit * limit) return false;
                     }
                 }
@@ -82,15 +98,17 @@ namespace NavesShooter.Asteroids
 
         private void Awake()
         {
-            if (levelManager == null || director == null || cometPrefab == null || config == null)
+            if (levelManager == null || director == null || cometPrefab == null || config == null || rockPrefab == null ||
+                catalog == null)
             {
-                Debug.LogError($"{nameof(LargeCometField)}: faltan referencias (LevelManager, director, prefab o GameConfig).", this);
+                Debug.LogError($"{nameof(LargeCometField)}: faltan referencias (LevelManager, director, prefabs, catálogo o GameConfig).", this);
                 enabled = false;
                 return;
             }
 
             if (targetCamera == null) targetCamera = Camera.main;
             pool = new ObjectPool<LargeComet>(cometPrefab, initialPoolSize, new GameObject("LargeComets").transform);
+            rockPool = new ObjectPool<OrbitingRock>(rockPrefab, rockPoolSize, new GameObject("OrbitingRocks").transform);
         }
 
         // En Start: el LevelManager ya ubicó la nave nodriza en su Awake.
@@ -103,19 +121,96 @@ namespace NavesShooter.Asteroids
         private void OnEnable()
         {
             if (levelManager != null) levelManager.LevelLoaded += Regenerate;
+            if (gameManager != null) gameManager.Restarted += OnRestarted;
         }
 
         private void OnDisable()
         {
             if (levelManager != null) levelManager.LevelLoaded -= Regenerate;
+            if (gameManager != null) gameManager.Restarted -= OnRestarted;
         }
 
         // Nivel nuevo: los cometas activos vuelven al pool y se activan los del campo nuevo en el próximo Update.
         private void Regenerate()
         {
-            pool.ReleaseAll();
-            active.Clear();
+            ReleaseAll();
             Generate();
+        }
+
+        // Todo vuelve al pool (se reactiva en el próximo Update) y las rocas destruidas reaparecen.
+        private void OnRestarted()
+        {
+            ReleaseAll();
+            System.Array.Clear(destroyedRocks, 0, destroyedRocks.Length);
+        }
+
+        private void ReleaseAll()
+        {
+            pool.ReleaseAll();
+            rockPool.ReleaseAll();
+            active.Clear();
+            System.Array.Clear(instances, 0, instances.Length);
+            System.Array.Clear(rocks, 0, rocks.Length);
+        }
+
+        internal void DestroyRock(int comet, int slot)
+        {
+            destroyedRocks[comet] |= 1 << slot;
+            int i = comet * rocksPerComet + slot;
+            rockPool.Release(rocks[i]);
+            rocks[i] = null;
+        }
+
+        private void ReleaseRocks(int comet)
+        {
+            if (comets[comet].OrbitRadius <= 0f) return;
+            for (int i = comet * rocksPerComet; i < (comet + 1) * rocksPerComet; i++)
+            {
+                if (rocks[i] == null) continue;
+                rockPool.Release(rocks[i]);
+                rocks[i] = null;
+            }
+        }
+
+        // Todo el grupo sale de `OrbitSeed`: mismo plano y velocidad (así no se chocan entre ellas) y fases repartidas.
+        private void ActivateRocks(int comet)
+        {
+            LargeCometData data = comets[comet];
+            if (data.OrbitRadius <= 0f) return;
+
+            orbitRandom.Reset(data.OrbitSeed);
+            int count = orbitRandom.Next(Settings.orbitCount.x, Settings.orbitCount.y + 1);
+            float inclination = AsteroidShape.Range(orbitRandom, Settings.orbitInclination.x, Settings.orbitInclination.y) * Mathf.Deg2Rad;
+            float axis = AsteroidShape.Range(orbitRandom, 0f, 2f * Mathf.PI);
+            float speed = AsteroidShape.Range(orbitRandom, Settings.orbitSpeed.x, Settings.orbitSpeed.y) * Mathf.Deg2Rad;
+            if (orbitRandom.NextFloat() < 0.5f) speed = -speed;
+            float phase = AsteroidShape.Range(orbitRandom, 0f, 2f * Mathf.PI);
+            float minRadius = Mathf.Min(data.OrbitRadius, data.Radius + MaxRockRadius + OrbitMargin);
+
+            for (int slot = 0; slot < count && slot < rocksPerComet; slot++)
+            {
+                float radius = config.Asteroids.radius * AsteroidShape.Range(orbitRandom, Settings.satelliteSize.x, Settings.satelliteSize.y);
+                var orbit = new RockOrbit
+                {
+                    Center = data.Position,
+                    Radius = AsteroidShape.Range(orbitRandom, Mathf.Max(minRadius, data.OrbitRadius * 0.85f), data.OrbitRadius),
+                    Inclination = inclination,
+                    Axis = axis,
+                    Phase = phase + 2f * Mathf.PI * (slot + AsteroidShape.Range(orbitRandom, -0.2f, 0.2f)) / count,
+                    Speed = speed,
+                    CrossDepth = Settings.crossDepth,
+                };
+                // Las más chicas usan los guijarros.
+                AsteroidClass kind = radius < config.Asteroids.radius * 0.7f ? AsteroidClass.Pebble : AsteroidClass.Small;
+                AsteroidCatalog.Rock rock = catalog.Get(kind, orbitRandom.Next(0, catalog.Count(kind)));
+                float spin = AsteroidShape.Range(orbitRandom, config.Asteroids.spinRange.x, config.Asteroids.spinRange.y);
+
+                if ((destroyedRocks[comet] & (1 << slot)) != 0) continue;
+
+                OrbitingRock instance = rockPool.Get(data.Position, Quaternion.identity);
+                instance.Launch(this, comet, slot, orbit, rock, radius, spin);
+                rocks[comet * rocksPerComet + slot] = instance;
+            }
         }
 
         private void Update()
@@ -131,6 +226,7 @@ namespace NavesShooter.Asteroids
                 if ((comets[index].Position - center).sqrMagnitude <= deactivateSqr) continue;
                 pool.Release(instances[index]);
                 instances[index] = null;
+                ReleaseRocks(index);
                 active[i] = active[active.Count - 1];
                 active.RemoveAt(active.Count - 1);
             }
@@ -150,6 +246,7 @@ namespace NavesShooter.Asteroids
                         comet.Activate(comets[index]);
                         instances[index] = comet;
                         active.Add(index);
+                        ActivateRocks(index);
                     }
                 }
             }
@@ -268,6 +365,7 @@ namespace NavesShooter.Asteroids
                     BaseAngle = AsteroidShape.Range(random, 0f, 360f),
                     Spin = random.NextDouble() < 0.5 ? spin : -spin,
                     ShapeSeed = random.Next(),
+                    Occupied = radii[i],
                 };
 
                 Vector2Int key = Cell(comets[i].Position);
@@ -275,7 +373,56 @@ namespace NavesShooter.Asteroids
                 cell.Add(i);
             }
 
+            AssignOrbits(level, positions, exclusions);
             Generated?.Invoke();
+        }
+
+        // Después de generar, con su propio azar: el campo de cada nivel no cambia. La órbita (más su roca) tiene que
+        // respetar `minGap` con los vecinos y las mismas exclusiones que los cometas.
+        private void AssignOrbits(LevelDefinition level, List<Vector2> positions, List<Vector3> exclusions)
+        {
+            rocksPerComet = Mathf.Clamp(Settings.orbitCount.y, 0, 31);
+            rocks = new OrbitingRock[comets.Length * rocksPerComet];
+            destroyedRocks = new int[comets.Length];
+            maxOccupied = Settings.radiusRange.y;
+            OrbitCount = 0;
+
+            System.Random random = level.CreateRandom(RandomStream.Orbits);
+            var candidates = new List<int>();
+            for (int i = 0; i < positions.Count; i++)
+            {
+                if (positions[i].y >= Settings.orbitStartProgress * level.Distance) candidates.Add(i);
+            }
+            int target = Mathf.RoundToInt(candidates.Count * Settings.orbitChance);
+
+            while (OrbitCount < target && candidates.Count > 0)
+            {
+                int pick = random.Next(candidates.Count);
+                int i = candidates[pick];
+                candidates[pick] = candidates[candidates.Count - 1];
+                candidates.RemoveAt(candidates.Count - 1);
+
+                float available = float.MaxValue;
+                foreach (Vector3 exclusion in exclusions)
+                    available = Mathf.Min(available, Vector2.Distance(positions[i], exclusion) - exclusion.z);
+                for (int other = 0; other < positions.Count; other++)
+                {
+                    if (other == i) continue;
+                    float gap = Vector2.Distance(positions[i], positions[other]) - comets[other].Occupied - Settings.minGap;
+                    available = Mathf.Min(available, gap);
+                }
+
+                float core = comets[i].Radius;
+                float min = Mathf.Max(core * Settings.orbitRadiusFactor.x, core + MaxRockRadius + OrbitMargin);
+                if (available < min + MaxRockRadius) continue;
+
+                float max = Mathf.Max(min, core * Settings.orbitRadiusFactor.y);
+                comets[i].OrbitRadius = Mathf.Min(AsteroidShape.Range(random, min, max), available - MaxRockRadius);
+                comets[i].OrbitSeed = random.Next();
+                comets[i].Occupied = comets[i].OrbitRadius + MaxRockRadius;
+                maxOccupied = Mathf.Max(maxOccupied, comets[i].Occupied);
+                OrbitCount++;
+            }
         }
 
         // (x local, y local, radio libre).
@@ -296,7 +443,11 @@ namespace NavesShooter.Asteroids
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = new Color(0.55f, 0.45f, 1f, 0.6f);
-            foreach (LargeCometData comet in comets) Gizmos.DrawWireSphere(comet.Position, comet.Radius);
+            foreach (LargeCometData comet in comets)
+            {
+                Gizmos.DrawWireSphere(comet.Position, comet.Radius);
+                if (comet.OrbitRadius > 0f) Gizmos.DrawWireSphere(comet.Position, comet.Occupied);
+            }
 
             Camera cam = targetCamera != null ? targetCamera : Camera.main;
             if (cam == null || config == null) return;

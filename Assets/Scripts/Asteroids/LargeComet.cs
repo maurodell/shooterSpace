@@ -12,6 +12,9 @@ namespace NavesShooter.Asteroids
         public float BaseAngle;   // rotación en t = 0 (grados)
         public float Spin;        // giro visual (grados/s, con signo)
         public int ShapeSeed;     // elige la roca del catálogo
+        public float OrbitRadius; // 0 = sin rocas en órbita
+        public int OrbitSeed;
+        public float Occupied;    // radio que reserva: el del cometa, o la órbita más la roca
     }
 
     // Cometa grande: obstáculo fijo e indestructible. Rigidbody2D kinematic que solo gira despacio en el plano de la

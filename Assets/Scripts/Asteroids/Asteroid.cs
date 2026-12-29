@@ -135,6 +135,9 @@ namespace NavesShooter.Asteroids
             Destroyed?.Invoke(info);
         }
 
+        // Para las rocas en órbita (OrbitingRock): valen lo mismo que un cometa chico destruido.
+        internal static void NotifyDestroyed(AsteroidDestroyed info) => Destroyed?.Invoke(info);
+
         // Sin recarga de dominio al entrar en Play, los estáticos sobreviven entre sesiones.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Destroyed = null;

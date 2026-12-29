@@ -53,6 +53,14 @@ MonoBehaviour:
     startClearance: 8
     targetClearance: 5
     spinRange: {x: 2, y: 7}
+    orbitChance: 0.2
+    orbitStartProgress: 0.15
+    orbitCount: {x: 3, y: 6}
+    orbitRadiusFactor: {x: 1.3, y: 1.7}
+    orbitInclination: {x: 40, y: 65}
+    orbitSpeed: {x: 20, y: 60}
+    satelliteSize: {x: 0.5, y: 1}
+    crossDepth: 0.4
   enemies:
     approachSpeed: 3.2
     attackSpeed: 1.8

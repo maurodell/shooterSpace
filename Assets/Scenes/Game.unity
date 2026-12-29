@@ -6756,6 +6756,9 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
   director: {fileID: 777824602}
   cometPrefab: {fileID: 7776660665151924139, guid: aa94649203ce0fc4ca14fd4a15b4bb8d, type: 3}
+  rockPrefab: {fileID: 8181321813004584515, guid: 2b1110c322cf42f449914c6cb4a33473, type: 3}
+  catalog: {fileID: 11400000, guid: 05a4eed40c969d441950e9c6e84019a1, type: 2}
+  gameManager: {fileID: 1447734612}
   targetCamera: {fileID: 661843592}
   behindStart: 12
   beyondTarget: 20
@@ -6763,6 +6766,7 @@ MonoBehaviour:
   activationRadius: 24
   hysteresis: 4
   initialPoolSize: 48
+  rockPoolSize: 32
 --- !u!4 &1372197002
 Transform:
   m_ObjectHideFlags: 0

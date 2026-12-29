@@ -99,5 +99,5 @@ namespace NavesShooter.Core
         }
     }
 
-    public enum RandomStream { Direction, LargeComets, Pickups }
+    public enum RandomStream { Direction, LargeComets, Pickups, Orbits }
 }
