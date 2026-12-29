@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using NavesShooter.Core;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -22,26 +21,21 @@ namespace NavesShooter.Asteroids
         }
     }
 
-    // Cometa chico en movimiento, con contorno neón: polígono irregular que se regenera cada vez que sale del pool, así
-    // no hay dos iguales. Rigidbody2D dinámico sin gravedad ni amortiguación: conserva la velocidad y el giro con que se
-    // lanza y rebota sin perder energía (también contra los cometas grandes, que son kinematic). Un impacto lo devuelve
-    // al pool y avisa por `Destroyed` (explosión, puntaje); no se divide. Radio, velocidad y giro salen de la sección
-    // Asteroids del GameConfig, que le pasa el spawner en `Launch`.
-    [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D), typeof(LineRenderer))]
+    // Cometa chico en movimiento: roca 3D con malla, tamaño, orientación y eje de giro al azar en cada salida del pool.
+    // El collider es un círculo, porque la silueta cambia al girar en 3D; ese giro es solo visual (hijo `Visual`).
+    // Rigidbody2D dinámico sin gravedad ni amortiguación: conserva la velocidad con que se lanza y rebota sin perder
+    // energía (también contra los cometas grandes, que son kinematic). Un impacto lo devuelve al pool y avisa por
+    // `Destroyed` (explosión, puntaje); no se divide. Radio, velocidad y giro salen de la sección Asteroids del
+    // GameConfig, que le pasa el spawner en `Launch`.
+    [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class Asteroid : MonoBehaviour, IDamageable
     {
         // Se invoca después de devolver el cometa al pool.
         public static event Action<AsteroidDestroyed> Destroyed;
 
-        [Header("Forma")]
-        [SerializeField, Range(3, 32)] private int minVertices = 8;
-        [SerializeField, Range(3, 32)] private int maxVertices = 12;
-        [SerializeField, Range(0.1f, 1f), Tooltip("Radio mínimo de cada vértice, como fracción de `radius`.")]
-        private float minRadiusFactor = 0.7f;
-        [SerializeField, Range(0f, 0.45f), Tooltip("Desvío angular máximo de cada vértice, como fracción de la separación entre vértices.")]
-        private float angleJitter = 0.3f;
-        [SerializeField] private float lineWidth = 0.06f;
-        [SerializeField] private Color neonColor = new Color(1f, 0.2f, 0.85f);
+        [Header("Aspecto")]
+        [SerializeField] private AsteroidCatalog catalog;
+        [SerializeField, Tooltip("Hijo con la malla: es lo único que gira en 3D.")] private MeshFilter visual;
 
         // Compartido por los cometas chicos y los grandes: sin fricción y rebote total, para que los choques no los frenen.
         private static PhysicsMaterial2D bounceMaterial;
@@ -56,13 +50,12 @@ namespace NavesShooter.Asteroids
             }
         }
 
-        private readonly List<Vector2> points = new List<Vector2>(32);
-        private AsteroidShape.ShapeRandom shapeRandom;
         private Rigidbody2D body;
-        private PolygonCollider2D polygon;
-        private LineRenderer outline;
+        private CircleCollider2D circle;
         private ObjectPool<Asteroid> pool;
         private bool pendingFirstStep;
+        private Vector3 tumbleAxis;
+        private float tumbleSpeed;
 
         private void Reset()
         {
@@ -72,24 +65,17 @@ namespace NavesShooter.Asteroids
             rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         }
 
-        private void OnValidate()
-        {
-            maxVertices = Mathf.Max(maxVertices, minVertices);
-        }
-
         private void Awake()
         {
-            CacheComponents();
-            shapeRandom = new AsteroidShape.ShapeRandom(Random.Range(int.MinValue, int.MaxValue));
+            body = GetComponent<Rigidbody2D>();
+            circle = GetComponent<CircleCollider2D>();
 
             body.bodyType = RigidbodyType2D.Dynamic;
             body.gravityScale = 0f;
             body.linearDamping = 0f;
             body.angularDamping = 0f;
             body.useAutoMass = true;
-            polygon.sharedMaterial = BounceMaterial;
-
-            ApplyOutlineStyle();
+            circle.sharedMaterial = BounceMaterial;
         }
 
         // Activación desde el pool: resetea todo el estado de la instancia reutilizada. Llamar después de pool.Get, que
@@ -98,7 +84,7 @@ namespace NavesShooter.Asteroids
         public void Launch(ObjectPool<Asteroid> owner, Vector2 direction, GameConfig.AsteroidSettings settings, float speedScale = 1f)
         {
             pool = owner;
-            BuildShape(shapeRandom, settings.radius);
+            ApplyRock(settings);
 
             // La instancia suele venir de un Release en el mismo frame: con interpolación, el transform se dibujaría
             // entre la pose vieja (lejos, del otro lado de la cámara) y la nueva, cruzando la pantalla. Sin interpolar
@@ -110,6 +96,25 @@ namespace NavesShooter.Asteroids
             body.linearVelocity = direction.normalized * (Random.Range(settings.speedRange.x, settings.speedRange.y) * speedScale);
             float spin = Random.Range(settings.spinRange.x, settings.spinRange.y);
             body.angularVelocity = Random.value < 0.5f ? spin : -spin;
+        }
+
+        private void ApplyRock(GameConfig.AsteroidSettings settings)
+        {
+            AsteroidCatalog.Rock rock = catalog.Get(AsteroidClass.Small, Random.Range(0, catalog.Count(AsteroidClass.Small)));
+            float radius = settings.radius * Random.Range(settings.sizeRange.x, settings.sizeRange.y);
+            circle.radius = radius;
+
+            visual.sharedMesh = rock.mesh;
+            Transform model = visual.transform;
+            model.localScale = Vector3.one * (radius / rock.areaRadius);
+            model.localRotation = Random.rotationUniform;
+            tumbleAxis = Random.onUnitSphere;
+            tumbleSpeed = Random.Range(settings.spinRange.x, settings.spinRange.y);
+        }
+
+        private void Update()
+        {
+            visual.transform.Rotate(tumbleAxis, tumbleSpeed * Time.deltaTime, Space.Self);
         }
 
         private void FixedUpdate()
@@ -138,40 +143,6 @@ namespace NavesShooter.Asteroids
         {
             if (pool != null) pool.Release(this);
             else gameObject.SetActive(false);
-        }
-
-        private void BuildShape(AsteroidShape.ShapeRandom random, float radius)
-        {
-            AsteroidShape.Build(points, random, radius, minVertices, maxVertices, minRadiusFactor, angleJitter);
-            AsteroidShape.Apply(points, polygon, outline);
-        }
-
-        private void CacheComponents()
-        {
-            body = GetComponent<Rigidbody2D>();
-            polygon = GetComponent<PolygonCollider2D>();
-            outline = GetComponent<LineRenderer>();
-        }
-
-        private void ApplyOutlineStyle()
-        {
-            outline.useWorldSpace = false;
-            outline.loop = true;
-            outline.widthMultiplier = lineWidth;
-            outline.startColor = neonColor;
-            outline.endColor = neonColor;
-            outline.numCornerVertices = 2;
-            outline.alignment = LineAlignment.View;
-        }
-
-        // Genera una forma de muestra (con el radio por defecto del GameConfig) para previsualizar en el Editor. En
-        // juego la forma la crea Launch.
-        [ContextMenu("Generar forma de muestra")]
-        public void PreviewShape()
-        {
-            CacheComponents();
-            ApplyOutlineStyle();
-            BuildShape(new AsteroidShape.ShapeRandom(Random.Range(int.MinValue, int.MaxValue)), new GameConfig.AsteroidSettings().radius);
         }
     }
 }

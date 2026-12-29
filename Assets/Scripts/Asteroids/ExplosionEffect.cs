@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace NavesShooter.Asteroids
 {
-    // Explosión de los cometas chicos destruidos: chispas neón que salen del punto de ruptura, se frenan y se desvanecen
+    // Explosión de los cometas chicos destruidos: esquirlas de roca que salen del punto de ruptura, se frenan y se desvanecen
     // rápido. Cada chispa es un quad estirado según su velocidad (stretched billboard): a toda velocidad se ve como una
     // línea y, frenada, como un cuadradito. Un solo ParticleSystem para todas las explosiones: cada una emite con `Emit`
     // sobre el mismo sistema, así no hay instancias que crear ni pool que mantener, y todas se dibujan juntas.
@@ -75,8 +75,8 @@ namespace NavesShooter.Asteroids
         [SerializeField, Tooltip("Material de las chispas (Neon.mat). Vacío: deja el que tenga el renderer.")]
         private Material material;
         [SerializeField, Tooltip("Cada chispa toma un color al azar entre estos dos.")]
-        private Color colorA = new Color(1f, 0.2f, 0.85f);
-        [SerializeField] private Color colorB = new Color(1f, 0.85f, 1f);
+        private Color colorA = new Color(0.45f, 0.38f, 0.4f);
+        [SerializeField] private Color colorB = new Color(0.8f, 0.73f, 0.75f);
         [SerializeField, Min(0f), Tooltip("Largo de la chispa quieta, en múltiplos de su ancho.")]
         private float lengthScale = 1f;
         [SerializeField, Min(0f), Tooltip("Largo extra por unidad/s de velocidad.")]

@@ -51,7 +51,9 @@ namespace NavesShooter.Core
         [Serializable]
         public class AsteroidSettings
         {
-            [Min(0.05f), Tooltip("Radio máximo del contorno de un cometa chico (unidades).")] public float radius = 0.4f;
+            [Min(0.05f), Tooltip("Radio base de un cometa chico (unidades).")] public float radius = 0.4f;
+            [Tooltip("Multiplicador de `radius` mínimo (x) y máximo (y): cada cometa chico sale con un tamaño al azar.")]
+            public Vector2 sizeRange = new Vector2(0.75f, 1.15f);
             [Tooltip("Velocidad lineal mínima (x) y máxima (y), en unidades/s, antes del multiplicador de dificultad.")]
             public Vector2 speedRange = new Vector2(1.8f, 2.8f);
             [Tooltip("Giro mínimo (x) y máximo (y) en valor absoluto, en grados/s. El sentido es aleatorio.")]

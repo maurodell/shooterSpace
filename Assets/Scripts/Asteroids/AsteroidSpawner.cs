@@ -45,6 +45,8 @@ namespace NavesShooter.Asteroids
 
         public int ActiveCount => active.Count;
 
+        private float MaxAsteroidRadius => config.Asteroids.radius * config.Asteroids.sizeRange.y;
+
         private void Awake()
         {
             if (asteroidPrefab == null || director == null || config == null)
@@ -125,7 +127,7 @@ namespace NavesShooter.Asteroids
 
         private bool TrySpawn(Vector2 center)
         {
-            float radius = config.Asteroids.radius;
+            float radius = MaxAsteroidRadius;
             float inner = InnerSpawnRadius(targetCamera, radius);
 
             for (int attempt = 0; attempt < SpawnAttempts; attempt++)
@@ -166,7 +168,7 @@ namespace NavesShooter.Asteroids
         // Si fuera menor que el borde exterior del anillo, un asteroide podría volver al pool en el mismo frame en que aparece.
         private float EffectiveDespawnDistance(Camera cam)
         {
-            float outer = InnerSpawnRadius(cam, config.Asteroids.radius) + config.AsteroidSpawner.spawnRingWidth;
+            float outer = InnerSpawnRadius(cam, MaxAsteroidRadius) + config.AsteroidSpawner.spawnRingWidth;
             return Mathf.Max(config.AsteroidSpawner.despawnDistance, outer + DespawnMargin);
         }
 
@@ -183,7 +185,7 @@ namespace NavesShooter.Asteroids
 
             Vector3 center = cam.transform.position;
             center.z = 0f;
-            float inner = InnerSpawnRadius(cam, config.Asteroids.radius);
+            float inner = InnerSpawnRadius(cam, MaxAsteroidRadius);
 
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(center, inner);

@@ -34,6 +34,7 @@ MonoBehaviour:
     projectileLifetime: 1.2
   asteroids:
     radius: 0.4
+    sizeRange: {x: 0.75, y: 1.15}
     speedRange: {x: 1.8, y: 2.8}
     spinRange: {x: 50, y: 120}
     points: 100
