@@ -1,0 +1,2186 @@
+[
+ {
+  "path": "menu/safe/MissionStrip",
+  "rt": {
+   "min": [
+    0,
+    0.6
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/t b head",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    34,
+    -26
+   ],
+   "size": [
+    420,
+    48
+   ],
+   "fit": 0
+  },
+  "fontSize": 38,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/mission-info",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -34,
+    -26
+   ],
+   "size": [
+    600,
+    48
+   ],
+   "fit": 0
+  },
+  "fontSize": 30,
+  "text": "MISIÓN: TALOS"
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/planet completado",
+  "rt": {
+   "min": [
+    0.3689,
+    0.3797
+   ],
+   "max": [
+    0.3689,
+    0.3797
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    96,
+    96
+   ],
+   "fit": 0.125
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/planet disponible selected",
+  "rt": {
+   "min": [
+    0.6807,
+    0.6384
+   ],
+   "max": [
+    0.6807,
+    0.6384
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    128,
+    128
+   ],
+   "fit": 0.165
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/planet bloqueado",
+  "rt": {
+   "min": [
+    0.1796,
+    0.625
+   ],
+   "max": [
+    0.1796,
+    0.625
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    144,
+    144
+   ],
+   "fit": 0.185
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/MissionStrip/hub-body/planet bloqueado",
+  "rt": {
+   "min": [
+    0.8774,
+    0.2421
+   ],
+   "max": [
+    0.8774,
+    0.2421
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    112,
+    112
+   ],
+   "fit": 0.145
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip",
+  "rt": {
+   "min": [
+    0,
+    0.25
+   ],
+   "max": [
+    1,
+    0.6
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/TechCarousel",
+  "rt": {
+   "min": [
+    0.012,
+    0.71
+   ],
+   "max": [
+    0.988,
+    0.98
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/tech-message",
+  "rt": {
+   "min": [
+    0,
+    0.68
+   ],
+   "max": [
+    0,
+    0.68
+   ],
+   "p": [
+    0,
+    0.5
+   ],
+   "pos": [
+    24,
+    0
+   ],
+   "size": [
+    760,
+    36
+   ],
+   "fit": 0
+  },
+  "fontSize": 26,
+  "text": "TECNOLOGÍAS"
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/tech-balance",
+  "rt": {
+   "min": [
+    1,
+    0.68
+   ],
+   "max": [
+    1,
+    0.68
+   ],
+   "p": [
+    1,
+    0.5
+   ],
+   "pos": [
+    -24,
+    0
+   ],
+   "size": [
+    240,
+    36
+   ],
+   "fit": 0
+  },
+  "fontSize": 30,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain",
+  "rt": {
+   "min": [
+    0.012,
+    0.03
+   ],
+   "max": [
+    0.988,
+    0.65
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain/ShipZone (RaycastZone + arrastre)",
+  "rt": {
+   "min": [
+    0,
+    0.17
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain/ShipZone (RaycastZone + arrastre)/ShipView",
+  "rt": {
+   "min": [
+    0,
+    0
+   ],
+   "max": [
+    1,
+    0.92
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain/ship-name",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    22,
+    -14
+   ],
+   "size": [
+    560,
+    44
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain/ship-upgrades",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -22,
+    -14
+   ],
+   "size": [
+    400,
+    44
+   ],
+   "fit": 0
+  },
+  "fontSize": 26,
+  "text": "MEJORAS 1/21"
+ },
+ {
+  "path": "menu/safe/BaseStrip/hub-body/BaseMain/ship-stats",
+  "rt": {
+   "min": [
+    0.02,
+    0.03
+   ],
+   "max": [
+    0.98,
+    0.17
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/QuickStartStrip",
+  "rt": {
+   "min": [
+    0,
+    0
+   ],
+   "max": [
+    1,
+    0.25
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/QuickStartStrip/hub-body/StartButton",
+  "rt": {
+   "min": [
+    0.5,
+    0.5
+   ],
+   "max": [
+    0.5,
+    0.5
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    460,
+    460
+   ],
+   "fit": 0.9
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/QuickStartStrip/hub-body/SettingsButton",
+  "rt": {
+   "min": [
+    0.085,
+    0.17
+   ],
+   "max": [
+    0.085,
+    0.17
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    84,
+    84
+   ],
+   "fit": 0.23
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/QuickStartStrip/hub-body/RankingButton",
+  "rt": {
+   "min": [
+    0.915,
+    0.17
+   ],
+   "max": [
+    0.915,
+    0.17
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    84,
+    84
+   ],
+   "fit": 0.23
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "menu/safe/QuickStartStrip/hub-body/TimedMissionButton",
+  "rt": {
+   "min": [
+    0.085,
+    0.83
+   ],
+   "max": [
+    0.085,
+    0.83
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    84,
+    84
+   ],
+   "fit": 0.23
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box",
+  "rt": {
+   "min": [
+    0.5,
+    0.5
+   ],
+   "max": [
+    0.5,
+    0.5
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    880,
+    840
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-icon",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -76
+   ],
+   "size": [
+    170,
+    170
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-name",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -276
+   ],
+   "size": [
+    800,
+    70
+   ],
+   "fit": 0
+  },
+  "fontSize": 56,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-level",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -360
+   ],
+   "size": [
+    800,
+    50
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-effect",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -440
+   ],
+   "size": [
+    720,
+    110
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": ""
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-cancel",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    1,
+    0
+   ],
+   "pos": [
+    -20,
+    90
+   ],
+   "size": [
+    350,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "CANCELAR"
+ },
+ {
+  "path": "BuyPanel/safe/pop-box/pop-clip/pop-body/buy-ok",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    0,
+    0
+   ],
+   "pos": [
+    20,
+    90
+   ],
+   "size": [
+    350,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box",
+  "rt": {
+   "min": [
+    0.5,
+    0.5
+   ],
+   "max": [
+    0.5,
+    0.5
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    920,
+    940
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-title",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -62
+   ],
+   "size": [
+    600,
+    76
+   ],
+   "fit": 0
+  },
+  "fontSize": 60,
+  "text": "AJUSTES"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-close",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -50,
+    -54
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/pop-rule",
+  "rt": {
+   "min": [
+    0.07,
+    1
+   ],
+   "max": [
+    0.93,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -176
+   ],
+   "size": [
+    0,
+    3
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main",
+  "rt": {
+   "min": [
+    0,
+    0
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/lbl-vibration",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    0.5
+   ],
+   "pos": [
+    70,
+    -290
+   ],
+   "size": [
+    380,
+    50
+   ],
+   "fit": 0
+  },
+  "fontSize": 38,
+  "text": "VIBRACIÓN"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/set-vibration",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    0.5
+   ],
+   "pos": [
+    -70,
+    -290
+   ],
+   "size": [
+    190,
+    88
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/t b",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    0.5
+   ],
+   "pos": [
+    70,
+    -450
+   ],
+   "size": [
+    300,
+    50
+   ],
+   "fit": 0
+  },
+  "fontSize": 38,
+  "text": "JOYSTICK"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/t b",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    0.5
+   ],
+   "pos": [
+    -306,
+    -450
+   ],
+   "size": [
+    220,
+    96
+   ],
+   "fit": 0
+  },
+  "fontSize": 32,
+  "text": "FIJO"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/t b",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    0.5
+   ],
+   "pos": [
+    -70,
+    -450
+   ],
+   "size": [
+    224,
+    96
+   ],
+   "fit": 0
+  },
+  "fontSize": 32,
+  "text": "FLOTANTE"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-main/btn-wipe",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    0.5,
+    0
+   ],
+   "pos": [
+    0,
+    110
+   ],
+   "size": [
+    640,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "BORRAR PROGRESO"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-confirm",
+  "rt": {
+   "min": [
+    0,
+    0
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    0,
+    0
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-confirm/t b center",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    -320
+   ],
+   "size": [
+    800,
+    60
+   ],
+   "fit": 0
+  },
+  "fontSize": 42,
+  "text": "¿BORRAR TODO EL PROGRESO?"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-confirm/t center wrap",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    -450
+   ],
+   "size": [
+    720,
+    140
+   ],
+   "fit": 0
+  },
+  "fontSize": 34,
+  "text": "Se pierden los planetas completados y las mejoras de las naves. Los ajustes se conservan."
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-confirm/wipe-cancel",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    1,
+    0
+   ],
+   "pos": [
+    -20,
+    110
+   ],
+   "size": [
+    350,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "CANCELAR"
+ },
+ {
+  "path": "SettingsPanel/safe/pop-box/pop-clip/pop-body/set-confirm/wipe-ok",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    0,
+    0
+   ],
+   "pos": [
+    20,
+    110
+   ],
+   "size": [
+    350,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "BORRAR"
+ },
+ {
+  "path": "RankingPanel/safe/pop-box",
+  "rt": {
+   "min": [
+    0.5,
+    0.5
+   ],
+   "max": [
+    0.5,
+    0.5
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    920,
+    940
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "RankingPanel/safe/pop-box/pop-clip/pop-body/rank-title",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -62
+   ],
+   "size": [
+    600,
+    76
+   ],
+   "fit": 0
+  },
+  "fontSize": 60,
+  "text": "RANKING"
+ },
+ {
+  "path": "RankingPanel/safe/pop-box/pop-clip/pop-body/rank-close",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -50,
+    -54
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "RankingPanel/safe/pop-box/pop-clip/pop-body/pop-rule",
+  "rt": {
+   "min": [
+    0.07,
+    1
+   ],
+   "max": [
+    0.93,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -176
+   ],
+   "size": [
+    0,
+    3
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "RankingPanel/safe/pop-box/pop-clip/pop-body/rank-list",
+  "rt": {
+   "min": [
+    0.07,
+    1
+   ],
+   "max": [
+    0.93,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -200
+   ],
+   "size": [
+    0,
+    500
+   ],
+   "fit": 0
+  },
+  "fontSize": 38,
+  "text": ""
+ },
+ {
+  "path": "RankingPanel/safe/pop-box/pop-clip/pop-body/rank-player",
+  "rt": {
+   "min": [
+    0.07,
+    0
+   ],
+   "max": [
+    0.93,
+    0
+   ],
+   "p": [
+    0.5,
+    0
+   ],
+   "pos": [
+    0,
+    72
+   ],
+   "size": [
+    0,
+    110
+   ],
+   "fit": 0
+  },
+  "fontSize": 38,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box",
+  "rt": {
+   "min": [
+    0.5,
+    0.5
+   ],
+   "max": [
+    0.5,
+    0.5
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    920,
+    1040
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-title",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -62
+   ],
+   "size": [
+    700,
+    76
+   ],
+   "fit": 0
+  },
+  "fontSize": 54,
+  "text": "MISIÓN TEMPORAL"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-close",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -50,
+    -54
+   ],
+   "size": [
+    92,
+    92
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/pop-rule",
+  "rt": {
+   "min": [
+    0.07,
+    1
+   ],
+   "max": [
+    0.93,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -176
+   ],
+   "size": [
+    0,
+    3
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b timed-label",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    66,
+    -226
+   ],
+   "size": [
+    430,
+    36
+   ],
+   "fit": 0
+  },
+  "fontSize": 30,
+  "text": "TIEMPO RESTANTE"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-left",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    62,
+    -276
+   ],
+   "size": [
+    450,
+    104
+   ],
+   "fit": 0
+  },
+  "fontSize": 100,
+  "text": "00:29:38"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/pop-rule",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    66,
+    -398
+   ],
+   "size": [
+    410,
+    3
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b c-violet",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    66,
+    -424
+   ],
+   "size": [
+    430,
+    34
+   ],
+   "fit": 0
+  },
+  "fontSize": 28,
+  "text": "TRANSCURRIDO"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-elapsed",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    66,
+    -464
+   ],
+   "size": [
+    430,
+    54
+   ],
+   "fit": 0
+  },
+  "fontSize": 48,
+  "text": "03:30:22"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-ring",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    1,
+    1
+   ],
+   "pos": [
+    -62,
+    -204
+   ],
+   "size": [
+    340,
+    340
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/pop-rule",
+  "rt": {
+   "min": [
+    0.07,
+    1
+   ],
+   "max": [
+    0.93,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -574
+   ],
+   "size": [
+    0,
+    3
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-route",
+  "rt": {
+   "min": [
+    0,
+    1
+   ],
+   "max": [
+    0,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    62,
+    -604
+   ],
+   "size": [
+    430,
+    240
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b timed-label",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -606
+   ],
+   "size": [
+    260,
+    28
+   ],
+   "fit": 0
+  },
+  "fontSize": 24,
+  "text": "OBJETIVO"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-planet",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -635
+   ],
+   "size": [
+    260,
+    46
+   ],
+   "fit": 0
+  },
+  "fontSize": 40,
+  "text": "TALOS"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b timed-label",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -692
+   ],
+   "size": [
+    260,
+    28
+   ],
+   "fit": 0
+  },
+  "fontSize": 24,
+  "text": "MINERALES"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b c-violet",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -721
+   ],
+   "size": [
+    260,
+    46
+   ],
+   "fit": 0
+  },
+  "fontSize": 40,
+  "text": "×2"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b timed-label",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -778
+   ],
+   "size": [
+    260,
+    28
+   ],
+   "fit": 0
+  },
+  "fontSize": 24,
+  "text": "RECOMPENSA"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/t b",
+  "rt": {
+   "min": [
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1
+   ],
+   "p": [
+    0,
+    1
+   ],
+   "pos": [
+    -330,
+    -807
+   ],
+   "size": [
+    260,
+    46
+   ],
+   "fit": 0
+  },
+  "fontSize": 40,
+  "text": "513 ★"
+ },
+ {
+  "path": "TimedMissionPanel/safe/pop-box/pop-clip/pop-body/timed-choose",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    0.5,
+    0
+   ],
+   "pos": [
+    0,
+    58
+   ],
+   "size": [
+    660,
+    108
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "TALOS YA ES TU MISIÓN"
+ },
+ {
+  "path": "(partida, solo maqueta)/safe/t b center",
+  "rt": {
+   "min": [
+    0.5,
+    0.64
+   ],
+   "max": [
+    0.5,
+    0.64
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    900,
+    50
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "MISIÓN"
+ },
+ {
+  "path": "(partida, solo maqueta)/safe/game-planet",
+  "rt": {
+   "min": [
+    0.5,
+    0.58
+   ],
+   "max": [
+    0.5,
+    0.58
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    1000,
+    130
+   ],
+   "fit": 0
+  },
+  "fontSize": 120,
+  "text": ""
+ },
+ {
+  "path": "(partida, solo maqueta)/safe/game-ship",
+  "rt": {
+   "min": [
+    0.5,
+    0.515
+   ],
+   "max": [
+    0.5,
+    0.515
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    900,
+    50
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": ""
+ },
+ {
+  "path": "(partida, solo maqueta)/safe/game-note",
+  "rt": {
+   "min": [
+    0.5,
+    0.4
+   ],
+   "max": [
+    0.5,
+    0.4
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    820,
+    150
+   ],
+   "fit": 0
+  },
+  "fontSize": 34,
+  "text": ""
+ },
+ {
+  "path": "(partida, solo maqueta)/safe/game-back",
+  "rt": {
+   "min": [
+    0.5,
+    0.27
+   ],
+   "max": [
+    0.5,
+    0.27
+   ],
+   "p": [
+    0.5,
+    0.5
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    560,
+    116
+   ],
+   "fit": 0
+  },
+  "fontSize": 36,
+  "text": "VOLVER AL MENÚ"
+ },
+ {
+  "path": "decor island",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -34
+   ],
+   "size": [
+    330,
+    96
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "decor hole",
+  "rt": {
+   "min": [
+    0.5,
+    1
+   ],
+   "max": [
+    0.5,
+    1
+   ],
+   "p": [
+    0.5,
+    1
+   ],
+   "pos": [
+    0,
+    -22
+   ],
+   "size": [
+    34,
+    34
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ },
+ {
+  "path": "decor homebar",
+  "rt": {
+   "min": [
+    0.5,
+    0
+   ],
+   "max": [
+    0.5,
+    0
+   ],
+   "p": [
+    0.5,
+    0
+   ],
+   "pos": [
+    0,
+    24
+   ],
+   "size": [
+    380,
+    14
+   ],
+   "fit": 0
+  },
+  "fontSize": 0,
+  "text": ""
+ }
+]

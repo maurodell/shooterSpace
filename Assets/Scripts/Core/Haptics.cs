@@ -15,6 +15,7 @@ namespace NavesShooter.Core
         // estilo Heavy), de duración fija.
         public static void Vibrate(long milliseconds)
         {
+            if (!GameSettings.Vibration) return;
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {

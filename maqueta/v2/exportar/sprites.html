@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<pre id="out"></pre>
+<script>
+// Dibuja los sprites del menú a partir de los mismos SVG que la maqueta y los deja en <pre id="out"> como JSON.
+// Lo ejecuta exportar.py con un navegador sin ventana. El alfa sale elevado a 2.2: la UI de Unity mezcla en lineal.
+(function () {
+  'use strict';
+  const W = '#FFFFFF', ICE = '#C4D6E4', ICE2 = '#B2CEE4', STEEL = '#80A4C4', BLANCO = '#E8F2FA', NARANJA = '#E0922F';
+  const point = (r, deg) => { const a = deg * Math.PI / 180; return (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2); };
+  const arcs = (r, list) => list.map(a => 'M' + point(r, a[0]) + 'A' + r + ',' + r + ' 0 ' + (a[1] - a[0] > 180 ? 1 : 0) + ' 1 ' + point(r, a[1])).join('');
+  const ticks = (r1, r2, n) => { let d = ''; for (let i = 0; i < n; i++) d += 'M' + point(i % 6 ? r1 : r1 - 3, i * 360 / n) + 'L' + point(r2, i * 360 / n); return d; };
+  const path = (d, color, width, extra) => '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" ' + (extra || '') + '/>';
+  const glow = (d, color, width) => [[4, 0.08], [2.4, 0.16], [1, 1]].map(p => path(d, color, width * p[0], 'opacity="' + p[1] + '"')).join('');
+
+  let gear = '';
+  for (let i = 0; i < 160; i++) gear += (i ? 'L' : 'M') + point(76 + 13 * Math.tanh(2.2 * Math.cos(i * 8 * Math.PI / 80)), i * 360 / 160);
+  gear += 'Z';
+
+  const sprites = {};
+  // nombre: [ancho en unidades, alto en unidades, viewBox, contenido, escala en píxeles]
+  const add = (name, w, h, box, body, scale) => { sprites[name] = [w, h, box, body, scale || 2]; };
+
+  // START: una capa por anillo y el núcleo (460 unidades).
+  const B = '-100 -100 200 200';
+  add('Start_AnilloA', 460, 460, B, path(arcs(97, [[8, 62], [68, 84], [100, 170], [186, 236], [242, 250], [262, 345]]), ICE2, 1.3), 1.5);
+  add('Start_AnilloB', 460, 460, B, glow(arcs(87, [[52, 128], [232, 308]]), BLANCO, 3) + path(arcs(87, [[-44, 44], [136, 224]]), STEEL, 1), 1.5);
+  add('Start_AnilloC', 460, 460, B, path(ticks(69, 74, 72), STEEL, 1.4) + path(arcs(79, [[-12, 12], [168, 192]]), NARANJA, 2), 1.5);
+  add('Start_Nucleo', 460, 460, B,
+    '<defs><radialGradient id="f"><stop offset="0" stop-color="#1E242A"/><stop offset=".62" stop-color="#2D353F"/><stop offset=".8" stop-color="#7092B2"/><stop offset="1" stop-color="#111418"/></radialGradient></defs>' +
+    '<circle r="55" fill="url(#f)" opacity=".92"/>' + glow(arcs(55, [[0, 179.9], [180, 359.9]]), BLANCO, 1.6), 1.5);
+
+  // Íconos con destello (engranaje, podio, cronómetro): contorno, halo y trazo exterior para el destello. Blancos: los tiñe Unity.
+  // El viewBox es 1.2 veces el de la maqueta para que entre el halo: en Unity el rect mide 1.2 veces el botón.
+  const G = '-120 -120 240 240';
+  const icons = {
+    Ajustes: [gear, '<circle r="30" fill="none" stroke="#fff" stroke-width="11"/>'],
+    Ranking: ['M-84,68V10H-29V-62H29V-18H84V68Z', path('M-29,10V68M29,-18V68', W, 11, 'stroke-linejoin="round"')],
+    Mision: ['M0,-46A62,62 0 1 1 -.01,-46Z', path('M-20,-86H20M0,-86V-46M52,-44L66,-58M0,16V-20', W, 11, 'stroke-linejoin="round"')],
+  };
+  Object.keys(icons).forEach(k => {
+    const d = icons[k][0];
+    add('Icono_' + k, 100.8, 100.8, G, path(d, W, 11, 'stroke-linejoin="round"') + icons[k][1]);
+    add('Icono_' + k + '_Halo', 100.8, 100.8, G, path(d, W, 44, 'opacity=".1" stroke-linejoin="round"') + path(d, W, 26, 'opacity=".18" stroke-linejoin="round"'));
+    add('Icono_' + k + '_Destello', 100.8, 100.8, G, path(d, W, 30, 'opacity=".35" stroke-linejoin="round"') + path(d, W, 13, 'stroke-linejoin="round"'));
+  });
+
+  // Íconos de las mejoras (mismos trazos que js/hub-base.js).
+  const tech = {
+    motor: 'M8 4h8l2 8H6zM9 12l-1 4h8l-1-4M10 19v2M14 19v2M12 18.5v4',
+    canon: 'M10 3h4v9h-4zM7 12h10v5H7zM5 17h14v4H5zM12 5v4',
+    cargador: 'M7 3l3 3v10l-3 4-3-4V6zM17 3l3 3v10l-3 4-3-4V6zM4 11h6M14 11h6',
+    blindaje: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM12 7v9M8 11.5h8',
+    iman: 'M5 4h4v9a3 3 0 0 0 6 0V4h4v9a7 7 0 0 1-14 0zM5 8h4M15 8h4',
+    escudo: 'M12 7l4 9-4-2-4 2zM3.5 15A9 9 0 1 1 20.5 15M7 20.5a9 9 0 0 0 10 0',
+    reciclador: 'M4 10a8 8 0 0 1 14-3l2 2M20 4v5h-5M20 14a8 8 0 0 1-14 3l-2-2M4 20v-5h5M12 8l2 2v4l-2 2-2-2v-4z',
+  };
+  const round = 'stroke-linecap="round" stroke-linejoin="round"';
+  Object.keys(tech).forEach(k => add('Mejora_' + k, 128, 128, '0 0 24 24', path(tech[k], W, 1.5, round)));
+
+  add('Candado', 128, 128, '-12 -12 24 24', '<rect x="-7" y="-1" width="14" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/>' + path('M-4.2-1v-3.6a4.2 4.2 0 0 1 8.4 0v3.6', W, 2.2, round));
+  add('Tilde', 48, 48, '-12 -12 24 24', '<circle r="10.5" fill="#08080A" stroke="#fff" stroke-width="2.6"/>' + path('M-5 .4-1.4 4 5.2-3.6', W, 2.6, round));
+  add('Cristal', 40, 64, '0 0 10 16', '<path d="M5 1 9 4.6v6.8L5 15 1 11.4V4.6Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.6"/>');
+  add('Cerrar', 64, 64, '-12 -12 24 24', path('M-6-6 6 6M6-6-6 6', W, 2, round));
+
+  // Halos radiales de planeta y estrella, y mira de selección (radio de referencia 72, como en hub-mission.js).
+  add('Halo_Planeta', 216, 216, '-108 -108 216 216',
+    '<defs><radialGradient id="h" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="108"><stop offset="0.6" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle r="108" fill="url(#h)"/>', 1);
+  add('Estrella', 116, 116, '-58 -58 116 116',
+    '<defs><radialGradient id="s" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="58"><stop offset="0" stop-color="#E8F2FA"/><stop offset=".22" stop-color="#E8F2FA" stop-opacity=".9"/><stop offset=".4" stop-color="#B0CCE2" stop-opacity=".35"/><stop offset="1" stop-color="#B0CCE2" stop-opacity="0"/></radialGradient></defs><circle r="58" fill="url(#s)"/>');
+  const mira = [0, 90, 180, 270].map(a => arcs(88, [[a + 14.3, a + 75.7]])).join('');
+  add('Mira', 200, 200, '-100 -100 200 200', path(mira, W, 14, 'opacity=".18"') + path(mira, W, 4.5));
+
+  const lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) lut[i] = Math.round(255 * Math.pow(i / 255, 2.2));
+
+  Promise.all(Object.keys(sprites).map(name => new Promise((ok, fail) => {
+    const [w, h, box, body, scale] = sprites[name];
+    const pw = Math.round(w * scale), ph = Math.round(h * scale);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = pw; c.height = ph;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, pw, ph);
+      const d = g.getImageData(0, 0, pw, ph);
+      for (let i = 3; i < d.data.length; i += 4) d.data[i] = lut[d.data[i]];
+      g.putImageData(d, 0, 0);
+      ok([name, { units: [w, h], png: c.toDataURL('image/png').split(',')[1] }]);
+    };
+    img.onerror = () => fail(name);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + pw + '" height="' + ph + '" viewBox="' + box + '">' + body + '</svg>');
+  }))).then(list => { document.getElementById('out').textContent = 'JSON' + JSON.stringify(Object.fromEntries(list)) + 'ENDJSON'; })
+    .catch(e => { document.getElementById('out').textContent = 'FALLO ' + e; });
+})();
+</script>

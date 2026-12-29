@@ -10,22 +10,20 @@ namespace NavesShooter.Core
     // zona de acople empieza el salto (GameManager.BeginJump) y se guarda el nivel siguiente como alcanzado; al
     // terminar el resumen, `AdvanceLevel` lo carga y reinicia la partida. Después del último nivel vuelve al primero
     // con un ciclo más (`Cycle`), que el DifficultyDirector usa para endurecer las curvas.
+    // Arranca en el planeta elegido en el menú y el avance se guarda en PlayerProgress: repetir un nivel ya
+    // completado no hace retroceder lo desbloqueado.
     // Al morir, el GameManager reinicia el nivel actual: ShipLife conserva el punto de spawn (A) que se le fija acá.
-    // El nivel alcanzado (índice y ciclo) se guarda en PlayerPrefs, así al abrir el juego se continúa desde ahí.
     // Corre antes que el resto para que la nave ya esté en A cuando CameraFollow se centra en su Start.
     [DefaultExecutionOrder(-100)]
     public class LevelManager : MonoBehaviour
     {
-        private const string LevelIndexKey = "NavesShooter.LevelIndex";
-        private const string CycleKey = "NavesShooter.LevelCycle";
-
         [SerializeField, Tooltip("Niveles en orden. Después del último se vuelve al primero con la dificultad incrementada.")]
         private LevelDefinition[] levels;
         [SerializeField] private GameManager gameManager;
         [SerializeField] private ShipLife ship;
         [SerializeField] private Mothership mothership;
         [SerializeField, Tooltip("Punto de inicio (A) en el mundo.")] private Vector2 startPoint = Vector2.zero;
-        [SerializeField, Tooltip("Continuar desde el nivel guardado en PlayerPrefs. Apagado: siempre arranca en el primero.")]
+        [SerializeField, Tooltip("Usar el progreso guardado. Apagado (pruebas): arranca en el primer nivel, avanza en orden y no guarda.")]
         private bool loadSavedProgress = true;
 
         // Después de cambiar de nivel (nave nodriza y punto A ya ubicados) y antes del reinicio del GameManager.
@@ -64,8 +62,8 @@ namespace NavesShooter.Core
             int index = 0, cycle = 0;
             if (loadSavedProgress)
             {
-                index = Mathf.Clamp(PlayerPrefs.GetInt(LevelIndexKey, 0), 0, levels.Length - 1);
-                cycle = Mathf.Max(0, PlayerPrefs.GetInt(CycleKey, 0));
+                index = Mathf.Clamp(PlayerProgress.Planet, 0, levels.Length - 1);
+                cycle = PlayerProgress.Cycle;
             }
             Load(index, cycle);
         }
@@ -80,21 +78,24 @@ namespace NavesShooter.Core
             if (mothership != null) mothership.Docked -= OnDocked;
         }
 
-        // Llegó a la zona de acople: el nivel siguiente ya cuenta como alcanzado (si se cierra el juego durante el
-        // salto o el resumen, se continúa desde ahí).
+        // Llegó a la zona de acople: el nivel ya cuenta como completado (si se cierra el juego durante el salto o el
+        // resumen, se continúa desde el siguiente).
         private void OnDocked()
         {
             if (gameManager == null || gameManager.State != GameState.Playing) return;
 
-            nextIndex = LevelIndex + 1;
-            nextCycle = Cycle;
-            if (nextIndex >= levels.Length)
+            if (loadSavedProgress)
             {
-                nextIndex = 0;
-                nextCycle++;
+                PlayerProgress.CompletePlanet(LevelIndex, levels.Length);
+                nextIndex = Mathf.Clamp(PlayerProgress.Planet, 0, levels.Length - 1);
+                nextCycle = PlayerProgress.Cycle;
+            }
+            else
+            {
+                nextIndex = (LevelIndex + 1) % levels.Length;
+                nextCycle = nextIndex == 0 ? Cycle + 1 : Cycle;
             }
             advancePending = true;
-            SaveProgress(nextIndex, nextCycle);
             gameManager.BeginJump();
         }
 
@@ -120,20 +121,8 @@ namespace NavesShooter.Core
             ship.PlaceAtSpawn(startPoint, angle);
         }
 
-        private static void SaveProgress(int index, int cycle)
-        {
-            PlayerPrefs.SetInt(LevelIndexKey, index);
-            PlayerPrefs.SetInt(CycleKey, cycle);
-            PlayerPrefs.Save();
-        }
-
         [ContextMenu("Borrar progreso guardado")]
-        private void ClearSavedProgress()
-        {
-            PlayerPrefs.DeleteKey(LevelIndexKey);
-            PlayerPrefs.DeleteKey(CycleKey);
-            PlayerPrefs.Save();
-        }
+        private void ClearSavedProgress() => PlayerProgress.Clear();
 
         private void OnDrawGizmosSelected()
         {

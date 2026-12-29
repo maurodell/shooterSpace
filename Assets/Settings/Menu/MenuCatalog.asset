@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38c290027a56feb45a70b5279aba8702, type: 3}
+  m_Name: MenuCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.MenuCatalog
+  planets:
+  - {fileID: 11400000, guid: 5cb5170b9d0afca438bdbd6b238b70fb, type: 2}
+  - {fileID: 11400000, guid: 1ec560af5dc19214e9bdbff084d56560, type: 2}
+  - {fileID: 11400000, guid: cce36ab6626559f439c770a77fc9ad28, type: 2}
+  - {fileID: 11400000, guid: fc5a0c1b21d2e4145afdc1794b51f7e2, type: 2}
+  ships:
+  - {fileID: 11400000, guid: 671eb04e67d491d42a149fa616147983, type: 2}
+  - {fileID: 11400000, guid: 5f127af555472de44a072a6099ca78de, type: 2}
+  - {fileID: 11400000, guid: 78fc3b434248dfd459d221bf5917f6a8, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: e8e8900283287f04e9d7e1afa3dac895, type: 2}
+  - {fileID: 11400000, guid: 3ec7330dc158253429d4f00dd4cc969d, type: 2}
+  - {fileID: 11400000, guid: e303cad3c832f274ab750e459a2af5e8, type: 2}
+  - {fileID: 11400000, guid: f157f5db94d9318448b2e82c4cefab24, type: 2}
+  - {fileID: 11400000, guid: 63fb616f3af9d2a4b81269c775170641, type: 2}
+  - {fileID: 11400000, guid: c9a88f415da2eee4592d19cea82bd09c, type: 2}
+  - {fileID: 11400000, guid: c4e086b9238271b43b1db5ee812259dc, type: 2}

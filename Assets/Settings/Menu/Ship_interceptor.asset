@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 685c149247b0ee74f87f539bf5830de6, type: 3}
+  m_Name: Ship_interceptor
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.ShipDefinition
+  id: interceptor
+  displayName: INTERCEPTOR
+  role: "R\xC1PIDA"
+  menuPrefab: {fileID: 0}
+  speed: 6
+  armor: 2
+  attack: 4
+  caps:
+  - upgrade: {fileID: 11400000, guid: e8e8900283287f04e9d7e1afa3dac895, type: 2}
+    maxLevel: 5
+  - upgrade: {fileID: 11400000, guid: 3ec7330dc158253429d4f00dd4cc969d, type: 2}
+    maxLevel: 3
+  - upgrade: {fileID: 11400000, guid: e303cad3c832f274ab750e459a2af5e8, type: 2}
+    maxLevel: 3
+  - upgrade: {fileID: 11400000, guid: f157f5db94d9318448b2e82c4cefab24, type: 2}
+    maxLevel: 1
+  - upgrade: {fileID: 11400000, guid: 63fb616f3af9d2a4b81269c775170641, type: 2}
+    maxLevel: 5
+  - upgrade: {fileID: 11400000, guid: c9a88f415da2eee4592d19cea82bd09c, type: 2}
+    maxLevel: 2
+  - upgrade: {fileID: 11400000, guid: c4e086b9238271b43b1db5ee812259dc, type: 2}
+    maxLevel: 3
