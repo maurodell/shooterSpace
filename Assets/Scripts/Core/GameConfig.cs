@@ -26,7 +26,7 @@ namespace NavesShooter.Core
             [Range(0f, 0.9f), Tooltip("Magnitud mínima del joystick para avanzar y girar. Dentro de ella la nave sigue recta.")]
             public float deadZone = 0.2f;
             [Range(0f, 0.5f), Tooltip("Cuánto se angosta la nave en X al girar a velocidad máxima.")] public float bankAmount = 0.25f;
-            [Min(0f), Tooltip("Piloto automático (acople): velocidad hacia el punto por unidad de distancia (1/s).")]
+            [Min(0f), Tooltip("Piloto automático (final del nivel): velocidad hacia el punto por unidad de distancia (1/s).")]
             public float autopilotGain = 3f;
 
             [Header("Vida y choques")]
@@ -83,8 +83,6 @@ namespace NavesShooter.Core
             [Min(0.1f), Tooltip("Separación mínima entre centros con densidad 1.")] public float denseSpacing = 6.5f;
             [Min(0f), Tooltip("Ancho de la franja con cometas a cada lado de la recta A→B (unidades).")] public float halfWidth = 20f;
             [Min(0f), Tooltip("Radio alrededor de A sin cometas.")] public float startClearance = 8f;
-            [Min(0f), Tooltip("Espacio libre mínimo entre un cometa y la zona de acople o el casco de la nave nodriza.")]
-            public float targetClearance = 5f;
             [Tooltip("Giro visual mínimo (x) y máximo (y) en valor absoluto, en grados/s.")] public Vector2 spinRange = new Vector2(2f, 7f);
 
             [Header("Rocas en órbita")]
@@ -234,6 +232,13 @@ namespace NavesShooter.Core
             [Min(1), Tooltip("Multiplicador de la misión temporal, una vez por ventana.")] public int timedMultiplier = 2;
         }
 
+        [Serializable]
+        public class ReactorSettings
+        {
+            [Min(0.1f), Tooltip("El nivel se completa con el centro de la nave a esta distancia de B.")] public float arriveRadius = 1.3f;
+            [Min(0f), Tooltip("A esta distancia de B se abren las columnas.")] public float openRadius = 6f;
+        }
+
         [SerializeField] private ShipSettings ship = new ShipSettings();
         [SerializeField] private WeaponSettings weapon = new WeaponSettings();
         [SerializeField] private AsteroidSettings asteroids = new AsteroidSettings();
@@ -251,9 +256,11 @@ namespace NavesShooter.Core
         [SerializeField] private PickupSettings pickups = new PickupSettings();
 
         [SerializeField] private EconomySettings economy = new EconomySettings();
+        [SerializeField] private ReactorSettings reactor = new ReactorSettings();
 
         public ShipSettings Ship => ship;
         public EconomySettings Economy => economy;
+        public ReactorSettings Reactor => reactor;
         public WeaponSettings Weapon => weapon;
         public AsteroidSettings Asteroids => asteroids;
         public AsteroidSpawnerSettings AsteroidSpawner => asteroidSpawner;

@@ -5,9 +5,8 @@ using UnityEngine;
 
 namespace NavesShooter.Core
 {
-    // Arma el nivel actual de `levels`: la nave arranca en A (`startPoint`) mirando hacia B, y la nave nodriza queda
-    // con su zona de acople en B, a `Distance` de A en la dirección del nivel, con la proa hacia A. Al entrar en la
-    // zona de acople empieza el salto (GameManager.BeginJump) y se guarda el nivel siguiente como alcanzado; al
+    // Arma el nivel actual de `levels`: la nave arranca en A (`startPoint`) mirando hacia B, y el reactor queda
+    // en B, a `Distance` de A en la dirección del nivel. Al llegar al reactor empieza el salto (GameManager.BeginJump) y se guarda el nivel siguiente como alcanzado; al
     // terminar el resumen, `AdvanceLevel` lo carga y reinicia la partida. Después del último nivel vuelve al primero
     // con un ciclo más (`Cycle`), que el DifficultyDirector usa para endurecer las curvas.
     // Arranca en el planeta elegido en el menú y el avance se guarda en PlayerProgress: repetir un nivel ya
@@ -21,14 +20,14 @@ namespace NavesShooter.Core
         private LevelDefinition[] levels;
         [SerializeField] private GameManager gameManager;
         [SerializeField] private ShipLife ship;
-        [SerializeField] private Mothership mothership;
+        [SerializeField] private Reactor reactor;
         [SerializeField, Tooltip("Punto de inicio (A) en el mundo.")] private Vector2 startPoint = Vector2.zero;
         [SerializeField, Tooltip("Usar el progreso guardado. Apagado (pruebas): arranca en el primer nivel, avanza en orden y no guarda.")]
         private bool loadSavedProgress = true;
 
-        // Después de cambiar de nivel (nave nodriza y punto A ya ubicados) y antes del reinicio del GameManager.
+        // Después de cambiar de nivel (reactor y punto A ya ubicados) y antes del reinicio del GameManager.
         public event Action LevelLoaded;
-        // Al acoplarse, antes de registrar el planeta como completado. Solo si se usa el progreso guardado.
+        // Al llegar al reactor, antes de registrar el planeta como completado. Solo si se usa el progreso guardado.
         public event Action Completing;
 
         private bool advancePending;
@@ -41,7 +40,7 @@ namespace NavesShooter.Core
         public int Cycle { get; private set; }
         // Número de nivel para mostrar (1, 2, 3...), contando los ciclos.
         public int LevelNumber => Cycle * Mathf.Max(1, levels.Length) + LevelIndex + 1;
-        public Mothership Mothership => mothership;
+        public Reactor Reactor => reactor;
         public Vector2 StartPoint => startPoint;
         public Vector2 TargetPoint { get; private set; }
         public float TotalDistance => Level != null ? Level.Distance : 0f;
@@ -54,9 +53,9 @@ namespace NavesShooter.Core
 
         private void Awake()
         {
-            if (levels == null || levels.Length == 0 || Array.IndexOf(levels, null) >= 0 || ship == null || mothership == null)
+            if (levels == null || levels.Length == 0 || Array.IndexOf(levels, null) >= 0 || ship == null || reactor == null)
             {
-                Debug.LogError($"{nameof(LevelManager)}: faltan referencias (niveles, nave o nave nodriza).", this);
+                Debug.LogError($"{nameof(LevelManager)}: faltan referencias (niveles, nave o reactor).", this);
                 enabled = false;
                 return;
             }
@@ -72,17 +71,17 @@ namespace NavesShooter.Core
 
         private void OnEnable()
         {
-            if (mothership != null) mothership.Docked += OnDocked;
+            if (reactor != null) reactor.Reached += OnReached;
         }
 
         private void OnDisable()
         {
-            if (mothership != null) mothership.Docked -= OnDocked;
+            if (reactor != null) reactor.Reached -= OnReached;
         }
 
-        // Llegó a la zona de acople: el nivel ya cuenta como completado (si se cierra el juego durante el salto o el
+        // Llegó al reactor: el nivel ya cuenta como completado (si se cierra el juego durante el salto o el
         // resumen, se continúa desde el siguiente).
-        private void OnDocked()
+        private void OnReached()
         {
             if (gameManager == null || gameManager.State != GameState.Playing) return;
 
@@ -120,9 +119,28 @@ namespace NavesShooter.Core
 
             float angle = Level.DirectionAngle;
             TargetPoint = startPoint + Level.Direction * Level.Distance;
-            mothership.Place(TargetPoint, angle + 180f);
+            reactor.Place(TargetPoint);
             ship.PlaceAtSpawn(startPoint, angle);
         }
+
+#if UNITY_EDITOR
+        private const float TestDistance = 15f;
+
+        // F4, solo en el Editor: lleva la nave cerca de B para probar el final sin volar todo el nivel.
+        private void Update()
+        {
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard == null || !keyboard.f4Key.wasPressedThisFrame) return;
+            if (gameManager == null || gameManager.State != GameState.Playing || !ship.gameObject.activeInHierarchy) return;
+
+            Vector2 position = TargetPoint - Level.Direction * TestDistance;
+            var body = ship.GetComponent<Rigidbody2D>();
+            body.position = position;
+            body.rotation = Level.DirectionAngle;
+            ship.transform.SetPositionAndRotation(new Vector3(position.x, position.y, ship.transform.position.z),
+                Quaternion.Euler(0f, 0f, Level.DirectionAngle));
+        }
+#endif
 
         [ContextMenu("Borrar progreso guardado")]
         private void ClearSavedProgress() => PlayerProgress.Clear();

@@ -36,7 +36,7 @@ namespace NavesShooter.UI
         [SerializeField, Tooltip("Ícono de la nave, apuntando hacia arriba en reposo.")] private RectTransform shipIcon;
         [SerializeField, Tooltip("Marcador inactivo que se clona por contacto (hijo centrado del radar).")]
         private Image markerTemplate;
-        [SerializeField, Min(0), Tooltip("Marcadores precreados en Awake (nave nodriza + oleada completa), para no instanciar en juego.")]
+        [SerializeField, Min(0), Tooltip("Marcadores precreados en Awake (reactor + oleada completa), para no instanciar en juego.")]
         private int initialMarkers = 8;
         [SerializeField, Min(0f), Tooltip("Distancia del borde del círculo a la que quedan los contactos fuera de alcance.")]
         private float edgeInset = 12f;

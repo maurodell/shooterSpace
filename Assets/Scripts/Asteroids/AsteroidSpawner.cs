@@ -30,7 +30,7 @@ namespace NavesShooter.Asteroids
         private int initialPoolSize = 10;
 
         [Header("Spawn")]
-        [SerializeField, Tooltip("Layers, además de la de los cometas, sobre las que no se puede spawnear (p. ej. la nave nodriza).")]
+        [SerializeField, Tooltip("Layers, además de la de los cometas, sobre las que no se puede spawnear (p. ej. Mothership).")]
         private LayerMask extraBlockingLayers;
 
         private const float ViewMargin = 0.5f;   // unidades entre el asteroide y el borde visible al aparecer (cubre el ancho de línea)
@@ -81,7 +81,7 @@ namespace NavesShooter.Asteroids
             resumeFrame = Time.frameCount + 1;
         }
 
-        // Final del nivel (acople): todos los activos explotan (emiten `Destroyed`; fuera de Playing no suman puntaje).
+        // Final del nivel: todos los activos explotan (emiten `Destroyed`; fuera de Playing no suman puntaje).
         public void ExplodeAll()
         {
             foreach (Asteroid asteroid in active) asteroid.TakeHit();

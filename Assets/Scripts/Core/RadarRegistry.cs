@@ -7,7 +7,7 @@ namespace NavesShooter.Core
 
     // Contactos que muestra el radar del HUD. Vive en Core para que los sistemas de juego se registren sin conocer
     // a la UI: el radar lee `Contacts` cada frame. La posición sale del transform más un offset local (p. ej. el
-    // centro de la zona de acople de la nave nodriza). Los objetos de pool se registran en OnEnable y se dan de baja
+    // reactor). Los objetos de pool se registran en OnEnable y se dan de baja
     // en OnDisable (ver RadarContact); los contactos inactivos o destruidos no se dibujan.
     public static class RadarRegistry
     {

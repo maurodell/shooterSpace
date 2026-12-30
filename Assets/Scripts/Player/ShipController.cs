@@ -9,7 +9,8 @@ namespace NavesShooter.Player
     // aceleración y desaceleración angular (nunca de golpe: una dirección opuesta se resuelve con una curva).
     // Dentro de la zona muerta vuelve a `idleSpeed` y sigue recta. Un golpe (`Knockback`) suma un empuje que se
     // disipa a `knockbackDecay`, encima de la velocidad de avance. Con piloto automático (`StartAutopilot`, en el
-    // acople con la nave nodriza) ignora el input y va sola a un punto y un ángulo, frenando al llegar.
+    // final del nivel) ignora el input y va sola a un punto y un ángulo, frenando al llegar. `Launch` es la partida: acelera
+    // en una dirección sin tope de velocidad.
     [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D))]
     public class ShipController : MonoBehaviour, IThrustSource
     {
@@ -39,6 +40,8 @@ namespace NavesShooter.Player
         private bool autopilot;
         private Vector2 autopilotPoint;
         private float autopilotAngle;
+        private bool launched;
+        private Vector2 launchAcceleration;
 
         public bool Autopilot => autopilot;
         // Propulsión pedida (0 a 1) y fracción de la velocidad máxima ya alcanzada, para el fuego de los motores.
@@ -79,6 +82,7 @@ namespace NavesShooter.Player
             angularSpeed = 0f;
             knockback = Vector2.zero;
             autopilot = false;
+            launched = false;
             Thrust = 0f;
         }
 
@@ -87,8 +91,18 @@ namespace NavesShooter.Player
         public void StartAutopilot(Vector2 point, float angle)
         {
             autopilot = true;
+            launched = false;
             autopilotPoint = point;
             autopilotAngle = angle;
+            knockback = Vector2.zero;
+        }
+
+        // Partida del final del nivel: acelera hacia `direction` sin tope, manteniendo el rumbo. Se suelta al reactivarse
+        // la nave, igual que el piloto automático.
+        public void Launch(Vector2 direction, float acceleration)
+        {
+            launched = true;
+            launchAcceleration = direction.normalized * acceleration;
             knockback = Vector2.zero;
         }
 
@@ -102,6 +116,16 @@ namespace NavesShooter.Player
 
         private void FixedUpdate()
         {
+            if (launched)
+            {
+                Thrust = 1f;
+                speed = ThrustSpeed;
+                angularSpeed = 0f;
+                body.angularVelocity = 0f;
+                body.linearVelocity += launchAcceleration * Time.fixedDeltaTime;
+                return;
+            }
+
             if (autopilot)
             {
                 AutopilotStep();
