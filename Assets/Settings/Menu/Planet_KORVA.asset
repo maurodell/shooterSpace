@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.PlanetDefinition
   displayName: KORVA
   level: {fileID: 11400000, guid: eec2fa9616c20f14ca217c31f19d8b14, type: 2}
+  backgroundMesh: {fileID: -7637921583137604416, guid: 2ef2ae93a81dabe4eb1b450501a88502, type: 3}
+  backgroundMaterial: {fileID: 2100000, guid: 3356398b2675ad846b83fea8a0b6fc18, type: 2}
   orbit: {x: 0.16, y: 0.14}
   angle: 215
   size: 96

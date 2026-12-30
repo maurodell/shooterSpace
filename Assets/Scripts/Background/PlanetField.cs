@@ -4,13 +4,12 @@ using UnityEngine;
 
 namespace NavesShooter.Background
 {
-    // Planetas de fondo (esferas 3D lejanas) para la cámara en perspectiva. Cada uno se ubica según el recorrido del
-    // nivel: queda centrado en pantalla, corrido `screenOffset`, cuando la cámara pasa por `progress` del camino A→B.
-    // `screenOffset` está en unidades del plano del gameplay (lo que se ve en z = 0) y se escala con la profundidad; el
-    // radio igual (`apparentRadius`), así el tamaño en pantalla no depende de la z. Por la perspectiva, un planeta a z
-    // 800 se mueve en pantalla ~2% de lo que se mueve la cámara. Se reubican al cargar cada nivel (LevelLoaded).
-    // Giran despacio sobre su eje. El orden de dibujo va de `sortingOrder` (el más lejano) en adelante: con el 2D
-    // Renderer el orden lo dan sorting layer y order, no la profundidad.
+    // Planeta de fondo (modelo 3D lejano) para la cámara en perspectiva. Muestra el del nivel actual: busca en el
+    // catálogo el PlanetDefinition cuyo `level` es ese nivel y toma su malla y su material (sin él, lo oculta).
+    // Se ubica según el recorrido: queda centrado en pantalla, corrido `screenOffset`, cuando la cámara pasa por
+    // `progress` del camino A→B. `screenOffset` está en unidades del plano del gameplay (lo que se ve en z = 0) y se
+    // escala con la profundidad; el radio igual (`apparentRadius`), así el tamaño en pantalla no depende de la z.
+    // Se reubica al cargar cada nivel (LevelLoaded). Gira despacio sobre su eje.
     public class PlanetField : MonoBehaviour
     {
         [Serializable]
@@ -30,24 +29,31 @@ namespace NavesShooter.Background
 
         [SerializeField] private Camera targetCamera;
         [SerializeField] private LevelManager levelManager;
-        [SerializeField] private Planet[] planets = Array.Empty<Planet>();
-        [SerializeField, Tooltip("Orden de dibujo del planeta más lejano; cada uno más cercano suma 1.")]
+        [SerializeField, Tooltip("Para saber qué planeta corresponde a cada nivel.")] private MenuCatalog catalog;
+        [SerializeField] private Planet planet = new Planet();
+        [SerializeField, Tooltip("Orden de dibujo, detrás de las estrellas cercanas.")]
         private int sortingOrder = -115;
 
-        private float[] spinAngles;
+        private MeshFilter meshFilter;
+        private MeshRenderer meshRenderer;
+        private float spinAngle;
 
         private void Start()
         {
             if (targetCamera == null) targetCamera = Camera.main;
-            if (targetCamera == null || levelManager == null)
+            if (planet.transform != null)
             {
-                Debug.LogError("PlanetField: falta asignar la cámara o el LevelManager.", this);
+                meshFilter = planet.transform.GetComponent<MeshFilter>();
+                meshRenderer = planet.transform.GetComponent<MeshRenderer>();
+            }
+            if (targetCamera == null || levelManager == null || catalog == null || meshFilter == null || meshRenderer == null)
+            {
+                Debug.LogError("PlanetField: falta asignar la cámara, el LevelManager, el catálogo o el planeta.", this);
                 enabled = false;
                 return;
             }
-            spinAngles = new float[planets.Length];
+            meshRenderer.sortingOrder = sortingOrder;
             levelManager.LevelLoaded += Place;
-            ApplySortingOrder();
             Place();
         }
 
@@ -58,48 +64,35 @@ namespace NavesShooter.Background
 
         private void Update()
         {
-            for (int i = 0; i < planets.Length; i++)
-            {
-                Planet planet = planets[i];
-                if (planet.transform == null) continue;
-                spinAngles[i] += planet.spin * Time.deltaTime;
-                planet.transform.rotation = Quaternion.Euler(planet.tilt.x, planet.tilt.y, 0f) * Quaternion.Euler(0f, spinAngles[i], 0f);
-            }
+            spinAngle += planet.spin * Time.deltaTime;
+            planet.transform.rotation = Quaternion.Euler(planet.tilt.x, planet.tilt.y, 0f) * Quaternion.Euler(0f, spinAngle, 0f);
         }
 
         private void Place()
         {
-            Vector2 start = levelManager.StartPoint;
-            Vector2 target = levelManager.TargetPoint;
+            PlanetDefinition definition = DefinitionOf(levelManager.Level);
+            bool visible = definition != null && definition.backgroundMesh != null && definition.backgroundMaterial != null;
+            meshRenderer.enabled = visible;
+            if (!visible) return;
+            // Compartidos: no crean copias al cambiar de nivel.
+            meshFilter.sharedMesh = definition.backgroundMesh;
+            meshRenderer.sharedMaterial = definition.backgroundMaterial;
+
             // Distancia de la cámara al plano del gameplay: ahí las medidas son las que se ven.
             float gameplayDistance = Mathf.Max(0.01f, -targetCamera.transform.position.z);
-
-            foreach (Planet planet in planets)
-            {
-                if (planet.transform == null) continue;
-                float scale = (planet.depth - targetCamera.transform.position.z) / gameplayDistance;
-                Vector2 camera = Vector2.Lerp(start, target, planet.progress);
-                Vector2 position = camera + planet.screenOffset * scale;
-                planet.transform.position = new Vector3(position.x, position.y, planet.depth);
-                // La esfera primitiva mide 1 de diámetro.
-                planet.transform.localScale = Vector3.one * (2f * planet.apparentRadius * scale);
-            }
+            float scale = (planet.depth - targetCamera.transform.position.z) / gameplayDistance;
+            Vector2 camera = Vector2.Lerp(levelManager.StartPoint, levelManager.TargetPoint, planet.progress);
+            Vector2 position = camera + planet.screenOffset * scale;
+            planet.transform.position = new Vector3(position.x, position.y, planet.depth);
+            // Las mallas miden 1 de diámetro.
+            planet.transform.localScale = Vector3.one * (2f * planet.apparentRadius * scale);
         }
 
-        // Más lejano, más atrás: cada planeta suma 1 por cada uno que tenga más lejos.
-        private void ApplySortingOrder()
+        private PlanetDefinition DefinitionOf(LevelDefinition level)
         {
-            for (int i = 0; i < planets.Length; i++)
-            {
-                if (planets[i].transform == null) continue;
-                int farther = 0;
-                for (int j = 0; j < planets.Length; j++)
-                {
-                    if (planets[j].depth > planets[i].depth) farther++;
-                }
-                var planetRenderer = planets[i].transform.GetComponent<Renderer>();
-                if (planetRenderer != null) planetRenderer.sortingOrder = sortingOrder + farther;
-            }
+            foreach (PlanetDefinition definition in catalog.planets)
+                if (definition != null && definition.level == level) return definition;
+            return null;
         }
     }
 }

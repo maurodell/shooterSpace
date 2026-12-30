@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.PlanetDefinition
   displayName: NERIS
   level: {fileID: 0}
+  backgroundMesh: {fileID: 5056519209664688202, guid: 2ef2ae93a81dabe4eb1b450501a88502, type: 3}
+  backgroundMaterial: {fileID: 2100000, guid: 8613ac5700fb1824cb42a13ebbb35ce0, type: 2}
   orbit: {x: 0.45, y: 0.4}
   angle: -33
   size: 112
