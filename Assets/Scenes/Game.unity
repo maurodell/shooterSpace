@@ -167,7 +167,7 @@ GameObject:
   - component: {fileID: 12920991}
   - component: {fileID: 12920990}
   m_Layer: 0
-  m_Name: Planet_Violet
+  m_Name: Planet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -213,7 +213,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 36c0b6f4468752b48b3f9daa19f3f99b, type: 2}
+  - {fileID: 2100000, guid: 3356398b2675ad846b83fea8a0b6fc18, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -244,7 +244,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 12920988}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -7637921583137604416, guid: 2ef2ae93a81dabe4eb1b450501a88502, type: 3}
 --- !u!1 &39765661
 GameObject:
   m_ObjectHideFlags: 0
@@ -13079,8 +13079,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Background.PlanetField
   targetCamera: {fileID: 661843592}
   levelManager: {fileID: 1690848701}
-  planets:
-  - transform: {fileID: 12920989}
+  catalog: {fileID: 11400000, guid: 6ef52afc391d6314c85c5c1ae8ec3317, type: 2}
+  planet:
+    transform: {fileID: 12920989}
     depth: 300
     progress: 0.6
     screenOffset: {x: -2.5, y: 1}
@@ -13361,9 +13362,9 @@ RectTransform:
   - {fileID: 1950104225}
   m_Father: {fileID: 683347625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 110, y: -512}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 176, y: 176}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1973071585

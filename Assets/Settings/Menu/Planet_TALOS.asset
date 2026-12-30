@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.PlanetDefinition
   displayName: TALOS
   level: {fileID: 11400000, guid: 64b5e8013188eb94b92d095f134bcb59, type: 2}
+  backgroundMesh: {fileID: -4327317744092415215, guid: 2ef2ae93a81dabe4eb1b450501a88502, type: 3}
+  backgroundMaterial: {fileID: 2100000, guid: 8f2b5a83ba1b913419fdb06f218e2e7f, type: 2}
   orbit: {x: 0.27, y: 0.24}
   angle: 48
   size: 128

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.PlanetDefinition
   displayName: VEYA
   level: {fileID: 11400000, guid: ee326aeb491017a49915ffce46f25b3a, type: 2}
+  backgroundMesh: {fileID: 1319748728964549040, guid: 2ef2ae93a81dabe4eb1b450501a88502, type: 3}
+  backgroundMaterial: {fileID: 2100000, guid: 9d358647ad0a47f48bee1698fa4e6ba5, type: 2}
   orbit: {x: 0.37, y: 0.33}
   angle: 150
   size: 144

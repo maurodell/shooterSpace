@@ -9,6 +9,10 @@ namespace NavesShooter.Core
         public string displayName;
         public LevelDefinition level;
 
+        [Header("Fondo de la partida")]
+        [Tooltip("Malla de 1 unidad de diámetro, polo norte en +Y.")] public Mesh backgroundMesh;
+        public Material backgroundMaterial;
+
         [Header("Mapa (fracciones del HUB)")]
         public Vector2 orbit;
         [Tooltip("Grados, antihorario.")] public float angle;
