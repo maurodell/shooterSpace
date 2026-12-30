@@ -135,7 +135,7 @@ namespace NavesShooter.Core
             Save();
         }
 
-        // Llegada a la nave nodriza del planeta `index`, de `planetCount` jugables. Deja elegido el que sigue.
+        // Llegada al reactor del planeta `index`, de `planetCount` jugables. Deja elegido el que sigue.
         public static void CompletePlanet(int index, int planetCount)
         {
             if (index == Current.completed) Current.completed++;

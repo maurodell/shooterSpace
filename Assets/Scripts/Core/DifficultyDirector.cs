@@ -4,7 +4,7 @@ namespace NavesShooter.Core
 {
     public enum ThreatKind { SmallComet, Enemy, HeavyEnemy }
 
-    // Traduce el progreso hacia la nave nodriza (LevelManager.Progress) en los parámetros de dificultad, con las curvas
+    // Traduce el progreso hacia el reactor (LevelManager.Progress) en los parámetros de dificultad, con las curvas
     // de la LevelDefinition: cantidad y velocidad de cometas chicos, tamaño de oleada, intervalos y agresividad enemiga,
     // y la densidad de cometas grandes a lo largo del recorrido (esa se lee por posición, no por progreso actual).
     // Además lleva el presupuesto de amenaza: cada amenaza activa cerca del jugador cuesta (`smallCometCost`, `enemyCost`, `heavyEnemyCost`, GameConfig)

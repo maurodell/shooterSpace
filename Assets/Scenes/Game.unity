@@ -822,6 +822,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1902507225716379835, guid: 28118982f2130e54a89db27b4ee3d55a, type: 3}
+      propertyPath: ship
+      value: 
+      objectReference: {fileID: 422487598}
     - target: {fileID: 2959723342608978124, guid: 28118982f2130e54a89db27b4ee3d55a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -10361,18 +10365,24 @@ MonoBehaviour:
   jumpText: {fileID: 611606259}
   flash: {fileID: 366507169}
   touchControls: {fileID: 1216566309}
-  alignDuration: 1
-  chargeDuration: 1.5
-  jumpDuration: 1.5
+  arriveDuration: 1
+  takeDuration: 1.1
+  chargeDuration: 1.05
+  departDuration: 1.3
   flashFadeOut: 0.6
   exitDuration: 1.2
   controlsFade: 0.3
   focusOffset: {x: 0, y: -3.04}
   shipOffset: {x: 0, y: -0.81}
+  glowColor: {r: 0.25, g: 1.9, b: 0.7, a: 1}
+  takeGlow: 0.3
+  chargeGlow: 0.8
+  backOff: 0.55
+  launchAcceleration: 52
   zoom: 0.88
   shakeAmplitude: 0.3
   shakeFrequency: 22
-  flashStart: 0.6
+  flashDelay: 0.7
   cruiseWarp: 0.5
   textPulseRate: 2.5
   textPulseScale: 0.06
@@ -13351,9 +13361,9 @@ RectTransform:
   - {fileID: 1950104225}
   m_Father: {fileID: 683347625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 110, y: -512}
   m_SizeDelta: {x: 176, y: 176}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1973071585

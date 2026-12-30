@@ -77,6 +77,7 @@ GameObject:
   - component: {fileID: 2959723342608978124}
   - component: {fileID: 9083673567708347915}
   - component: {fileID: 7335665331531012338}
+  - component: {fileID: 1902507225716379835}
   m_Layer: 14
   m_Name: Reactor
   m_TagString: Untagged
@@ -153,6 +154,35 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   radarColor: {r: 0.3, g: 1, b: 0.45, a: 1}
+--- !u!114 &1902507225716379835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6010348132206450399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27cf4cf5838a89547a0f6c860d0bfe0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Level.ReactorVisual
+  config: {fileID: 11400000, guid: 747fee2bdc2fbd84298426784d2415b3, type: 2}
+  ship: {fileID: 0}
+  openAngle: 38
+  openDuration: 1.6
+  ringSpin: 31.5
+  ringOpenTurn: 143
+  mineralSpin: 51.6
+  shardSpin: -97.4
+  shardTakeTurn: -516
+  floatAmplitude: 0.225
+  floatRate: 0.55
+  openLift: 1.1
+  waveHeight: 1.25
+  departureWaveDepth: 0.4
+  haloIntensity: 2
+  haloOpenBoost: 0.45
+  animateRange: 40
 --- !u!1 &8811372327947851488
 GameObject:
   m_ObjectHideFlags: 0

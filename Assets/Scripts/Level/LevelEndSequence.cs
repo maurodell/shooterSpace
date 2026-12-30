@@ -7,20 +7,23 @@ using UnityEngine;
 
 namespace NavesShooter.Level
 {
-    // Final del nivel, del acople al resumen. Empieza cuando el GameManager pasa a Jumping (LevelManager, al llegar al
-    // reactor):
-    // 1. Llegada (`alignDuration`): los cometas chicos y los enemigos activos explotan, los controles táctiles se
-    //    desvanecen, la nave, con piloto automático, va encima del mineral mirando en la dirección del nivel, y la
-    //    cámara se centra en el reactor.
-    // 2. Carga (`chargeDuration`): la nave brilla cada vez más (NeonGlow) y aparece "SALTO A LA LUZ".
-    // 3. Salto (`jumpDuration`): hiperespacio en el fondo (StarfieldParallax.Warp, en la dirección del nivel), zoom
-    //    hacia adentro con sacudida creciente y, al final, un destello blanco que cubre la pantalla. En el pico la
-    //    nave y el reactor desaparecen y el GameManager pasa a LevelCompleted (resumen, juego congelado).
+    // Final del nivel, de la llegada al resumen. Empieza cuando el GameManager pasa a Jumping (LevelManager, al llegar
+    // al reactor):
+    // 1. Llegada (`arriveDuration`): los cometas chicos y los enemigos activos explotan, los controles táctiles se
+    //    desvanecen, la nave, con piloto automático, va encima del mineral mirando en la dirección del nivel, la cámara
+    //    se centra en el reactor y las columnas terminan de abrirse.
+    // 2. Toma (`takeDuration`): el mineral viaja a la nave, que empieza a brillar en verde; primera onda; el reactor
+    //    empieza a apagarse (ReactorVisual).
+    // 3. Carga (`chargeDuration`): la nave retrocede y brilla más, y aparece "SALTO A LA LUZ".
+    // 4. Partida (`departDuration`): la nave acelera en la dirección del nivel; segunda onda, hiperespacio en el fondo
+    //    (StarfieldParallax.Warp), zoom hacia adentro con sacudida creciente y, al final, un destello blanco que cubre
+    //    la pantalla. En el pico la nave y el reactor desaparecen y el GameManager pasa a LevelCompleted (resumen,
+    //    juego congelado).
     // Durante el resumen el destello se desvanece y el fondo sigue en hiperespacio a `cruiseWarp` (tiempo sin escalar).
     // Al reiniciar (nivel siguiente) todo vuelve a su estado normal y el hiperespacio se frena en `exitDuration`.
     public class LevelEndSequence : MonoBehaviour
     {
-        private enum Phase { None, Align, Charge, Jump, Summary, Exit }
+        private enum Phase { None, Arrive, Take, Charge, Depart, Summary, Exit }
 
         [Header("Referencias")]
         [SerializeField] private GameManager gameManager;
@@ -36,9 +39,10 @@ namespace NavesShooter.Level
         [SerializeField, Tooltip("Controles táctiles: se desvanecen durante el final del nivel.")] private CanvasGroup touchControls;
 
         [Header("Tiempos (s)")]
-        [SerializeField, Min(0.01f)] private float alignDuration = 1f;
-        [SerializeField, Min(0.01f)] private float chargeDuration = 1.5f;
-        [SerializeField, Min(0.01f)] private float jumpDuration = 1.5f;
+        [SerializeField, Min(0.01f)] private float arriveDuration = 1f;
+        [SerializeField, Min(0.01f)] private float takeDuration = 1.1f;
+        [SerializeField, Min(0.01f)] private float chargeDuration = 1.05f;
+        [SerializeField, Min(0.01f)] private float departDuration = 1.3f;
         [SerializeField, Min(0.01f), Tooltip("Desvanecimiento del destello sobre el resumen.")] private float flashFadeOut = 0.6f;
         [SerializeField, Min(0.01f), Tooltip("Frenado del hiperespacio al empezar el nivel siguiente.")] private float exitDuration = 1.2f;
         [SerializeField, Min(0.01f), Tooltip("Fundido de los controles táctiles.")] private float controlsFade = 0.3f;
@@ -49,12 +53,19 @@ namespace NavesShooter.Level
         [SerializeField, Tooltip("Punto al que va la nave: con la cámara en el foco se la ve encima del mineral, que está más lejos.")]
         private Vector2 shipOffset = new Vector2(0f, -0.81f);
 
+        [Header("Nave")]
+        [SerializeField, ColorUsage(false, true)] private Color glowColor = new Color(0.25f, 1.9f, 0.7f);
+        [SerializeField, Range(0f, 1f), Tooltip("Brillo al terminar la toma.")] private float takeGlow = 0.3f;
+        [SerializeField, Range(0f, 1f), Tooltip("Brillo al terminar la carga.")] private float chargeGlow = 0.8f;
+        [SerializeField, Min(0f), Tooltip("Cuánto retrocede al cargar.")] private float backOff = 0.55f;
+        [SerializeField, Min(0f), Tooltip("Aceleración de la partida (u/s²).")] private float launchAcceleration = 52f;
+
         [Header("Salto")]
         [SerializeField, Range(0.5f, 1f), Tooltip("Alto visible al final del salto, en fracción del normal (orthographicSize o fieldOfView).")]
         private float zoom = 0.88f;
         [SerializeField, Min(0f), Tooltip("Amplitud máxima de la sacudida de cámara (unidades).")] private float shakeAmplitude = 0.3f;
         [SerializeField, Min(0f), Tooltip("Frecuencia de la sacudida.")] private float shakeFrequency = 22f;
-        [SerializeField, Range(0f, 1f), Tooltip("Fracción del salto en la que empieza el destello.")] private float flashStart = 0.6f;
+        [SerializeField, Min(0f), Tooltip("Segundos de la partida antes de que empiece el destello.")] private float flashDelay = 0.7f;
         [SerializeField, Range(0f, 1f), Tooltip("Hiperespacio durante el resumen.")] private float cruiseWarp = 0.5f;
 
         [Header("Texto")]
@@ -67,6 +78,7 @@ namespace NavesShooter.Level
         // orthographicSize (ortográfica) o fieldOfView (perspectiva) sin zoom.
         private float baseLens;
         private Camera cam;
+        private ReactorVisual reactorVisual;
 
         private void Awake()
         {
@@ -108,11 +120,14 @@ namespace NavesShooter.Level
             Vector2 target = levelManager.TargetPoint;
             ship.StartAutopilot(target + shipOffset, level.DirectionAngle);
             if (starfield != null) starfield.WarpDirection = level.Direction;
+            if (shipGlow != null) shipGlow.ModelColor = glowColor;
 
             if (cameraFollow != null) cameraFollow.SetFocus(target + focusOffset);
 
-            phase = Phase.Align;
-            time = 0f;
+            reactorVisual = levelManager.Reactor.GetComponent<ReactorVisual>();
+            if (reactorVisual != null) reactorVisual.BeginEnding();
+
+            Next(Phase.Arrive);
         }
 
         private void Update()
@@ -125,28 +140,44 @@ namespace NavesShooter.Level
 
             switch (phase)
             {
-                case Phase.Align:
-                    if (time >= alignDuration) Next(Phase.Charge);
+                case Phase.Arrive:
+                    if (time < arriveDuration) break;
+                    if (reactorVisual != null) reactorVisual.TakeMineral(ship.transform, takeDuration);
+                    Next(Phase.Take);
                     break;
+
+                case Phase.Take:
+                {
+                    float k = Mathf.Clamp01(time / takeDuration);
+                    SetGlow(takeGlow * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.5f, 1f, k)));
+                    if (k < 1f) break;
+                    LevelDefinition level = levelManager.Level;
+                    ship.StartAutopilot(levelManager.TargetPoint + shipOffset - level.Direction * backOff, level.DirectionAngle);
+                    Next(Phase.Charge);
+                    break;
+                }
 
                 case Phase.Charge:
                 {
                     float k = Mathf.Clamp01(time / chargeDuration);
-                    SetGlow(k * k);
+                    SetGlow(Mathf.Lerp(takeGlow, chargeGlow, k * k));
                     SetText(Mathf.Clamp01(time / 0.3f), Pulse());
-                    if (k >= 1f) Next(Phase.Jump);
+                    if (k < 1f) break;
+                    ship.Launch(levelManager.Level.Direction, launchAcceleration);
+                    if (reactorVisual != null) reactorVisual.DepartureWave();
+                    Next(Phase.Depart);
                     break;
                 }
 
-                case Phase.Jump:
+                case Phase.Depart:
                 {
-                    float k = Mathf.Clamp01(time / jumpDuration);
-                    SetGlow(1f);
+                    float k = Mathf.Clamp01(time / departDuration);
+                    SetGlow(chargeGlow);
                     SetText(1f - Mathf.Clamp01(k / 0.4f), Pulse());
                     if (starfield != null) starfield.Warp = k * k;
                     SetZoom(Mathf.Lerp(1f, zoom, Mathf.SmoothStep(0f, 1f, k)));
                     SetShake(shakeAmplitude * k);
-                    SetFlash(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(flashStart, 1f, k)));
+                    SetFlash(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(flashDelay, departDuration, time)));
                     if (k >= 1f) Jumped();
                     break;
                 }
@@ -191,6 +222,9 @@ namespace NavesShooter.Level
             if (!fromSummary && starfield != null) starfield.Warp = 0f;
 
             levelManager.Reactor.gameObject.SetActive(true);
+            var visual = levelManager.Reactor.GetComponent<ReactorVisual>();
+            if (visual != null) visual.ResetState();
+            if (shipGlow != null) shipGlow.ModelColor = null;
             if (cameraFollow != null) cameraFollow.ClearFocus();
             SetGlow(0f);
             SetShake(0f);
@@ -209,7 +243,7 @@ namespace NavesShooter.Level
         private void UpdateControls()
         {
             if (touchControls == null) return;
-            bool hidden = phase == Phase.Align || phase == Phase.Charge || phase == Phase.Jump || phase == Phase.Summary;
+            bool hidden = phase != Phase.None && phase != Phase.Exit;
             touchControls.alpha = Mathf.MoveTowards(touchControls.alpha, hidden ? 0f : 1f, Time.unscaledDeltaTime / controlsFade);
         }
 

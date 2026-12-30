@@ -13,8 +13,8 @@ namespace NavesShooter.Enemies
     // calma antes de la siguiente. De cada oleada, `HeavyEnemies` naves son bombarderos pesados (se fija al empezarla y
     // salen primero). Con `MaxEnemies` en 0 (arranque del nivel) no empieza ninguna oleada. Aparecen
     // en el mismo anillo fuera de la vista que los cometas chicos, preferentemente por delante del jugador en la
-    // dirección de la nave nodriza (`forwardChance`, dentro de ±`forwardSpread`), mirando hacia él. Nunca encima de un
-    // cometa (los grandes cercanos a la cámara siempre tienen collider), de la nave nodriza ni de otro enemigo.
+    // dirección del reactor (`forwardChance`, dentro de ±`forwardSpread`), mirando hacia él. Nunca encima de un
+    // cometa (los grandes cercanos a la cámara siempre tienen collider), ni de otro enemigo.
     // Las que se alejan más de `despawnDistance` vuelven al pool sin explotar. Es dueño de los pools de las naves y
     // de sus proyectiles (compartido por todas). Solo actúa en Playing.
     public class EnemySpawner : MonoBehaviour
@@ -26,14 +26,14 @@ namespace NavesShooter.Enemies
         [SerializeField, Tooltip("Centro del anillo de spawn y del despawn. Si está vacío usa Camera.main.")]
         private Camera targetCamera;
         [SerializeField, Tooltip("A quién persiguen.")] private Transform player;
-        [SerializeField, Tooltip("Da la dirección hacia la nave nodriza (B).")] private LevelManager levelManager;
+        [SerializeField, Tooltip("Da la dirección hacia el reactor (B).")] private LevelManager levelManager;
         [SerializeField] private GameManager gameManager;
         [SerializeField, Tooltip("Tamaño de oleada, intervalos, agresividad y presupuesto de amenaza.")]
         private DifficultyDirector director;
         [SerializeField, Tooltip("Naves (secciones Enemies y HeavyEnemies) y oleadas y ubicación (sección EnemySpawner).")] private GameConfig config;
 
         [Header("Ubicación")]
-        [SerializeField, Tooltip("Layers sobre las que no se puede aparecer (cometas, nave nodriza, otros enemigos).")]
+        [SerializeField, Tooltip("Layers sobre las que no se puede aparecer (cometas, otros enemigos).")]
         private LayerMask blockingLayers;
 
         [Header("Pool")]
@@ -107,7 +107,7 @@ namespace NavesShooter.Enemies
             ReportReserved();
         }
 
-        // Final del nivel (acople): las naves activas explotan (emiten `Destroyed`; fuera de Playing no suman puntaje),
+        // Final del nivel: las naves activas explotan (emiten `Destroyed`; fuera de Playing no suman puntaje),
         // los proyectiles en vuelo desaparecen y se corta la oleada.
         public void ExplodeAll()
         {

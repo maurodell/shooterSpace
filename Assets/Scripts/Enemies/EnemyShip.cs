@@ -32,7 +32,7 @@ namespace NavesShooter.Enemies
     // Estados: Approach (vuela hacia el jugador), Attack (dentro de `attackRange`, más lento, dispara ráfagas cortas
     // hacia donde apunta con algo de imprecisión, solo si el jugador está dentro de `fireCone`) y Reposition (si quedó a
     // menos de `tooClose`, se abre en diagonal alejándose y vuelve a entrar). Esquiva los obstáculos inmóviles (cometas
-    // grandes, casco de la nave nodriza) con un circle cast hacia adelante; los cuerpos dinámicos (cometas chicos) no
+    // grandes) con un circle cast hacia adelante; los cuerpos dinámicos (cometas chicos) no
     // cuentan como obstáculo. Vida en Health: destella al recibir un impacto y al morir vuelve al pool y avisa por
     // `Destroyed` (explosión, puntaje). Sale del pool con `Launch`, que resetea todo su estado y le da los valores de
     // balance (sección Enemies o HeavyEnemies del GameConfig, la pasa el spawner). El bombardero pesado es este mismo

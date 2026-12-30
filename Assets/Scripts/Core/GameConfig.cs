@@ -26,7 +26,7 @@ namespace NavesShooter.Core
             [Range(0f, 0.9f), Tooltip("Magnitud mínima del joystick para avanzar y girar. Dentro de ella la nave sigue recta.")]
             public float deadZone = 0.2f;
             [Range(0f, 0.5f), Tooltip("Cuánto se angosta la nave en X al girar a velocidad máxima.")] public float bankAmount = 0.25f;
-            [Min(0f), Tooltip("Piloto automático (acople): velocidad hacia el punto por unidad de distancia (1/s).")]
+            [Min(0f), Tooltip("Piloto automático (final del nivel): velocidad hacia el punto por unidad de distancia (1/s).")]
             public float autopilotGain = 3f;
 
             [Header("Vida y choques")]
