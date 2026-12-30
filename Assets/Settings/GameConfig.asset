@@ -51,7 +51,6 @@ MonoBehaviour:
     denseSpacing: 6.5
     halfWidth: 20
     startClearance: 8
-    targetClearance: 5
     spinRange: {x: 2, y: 7}
     orbitChance: 0.2
     orbitStartProgress: 0.15
@@ -157,3 +156,6 @@ MonoBehaviour:
     perEnemy: 5
     perSmallComet: 1
     timedMultiplier: 2
+  reactor:
+    arriveRadius: 1.3
+    openRadius: 6

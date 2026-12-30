@@ -10,7 +10,7 @@ namespace NavesShooter.Asteroids
     // Distribución Poisson disk (Bridson) con separación variable: ningún par de centros a menos de `spacing`, que
     // depende de la densidad del DifficultyDirector en ese punto del recorrido (más ralo al principio, más denso hacia el
     // final), y además ningún par de bordes a menos de `minGap`, así siempre quedan pasillos navegables. El radio de cada
-    // cometa se elige después de ver a sus vecinos: cerca de otro cometa, de A o de la nave nodriza sale más chico, o el
+    // cometa se elige después de ver a sus vecinos: cerca de otro cometa, de A o de B sale más chico, o el
     // candidato se descarta. Alrededor de B queda la zona de llegada (LevelDefinition.ArrivalClearRadius) sin cometas.
     // Todos los cometas son datos; solo los que están a menos de `activationRadius` de la cámara tienen un GameObject
     // del pool. Se buscan con una grilla espacial, y se desactivan recién a `activationRadius + hysteresis` para que no
@@ -111,7 +111,7 @@ namespace NavesShooter.Asteroids
             rockPool = new ObjectPool<OrbitingRock>(rockPrefab, rockPoolSize, new GameObject("OrbitingRocks").transform);
         }
 
-        // En Start: el LevelManager ya ubicó la nave nodriza en su Awake.
+        // En Start: el LevelManager ya cargó el nivel y ubicó B en su Awake.
         private void Start()
         {
             if (levelManager.Level == null) return;
@@ -270,15 +270,9 @@ namespace NavesShooter.Asteroids
             float minSpacing = Mathf.Min(Settings.sparseSpacing, Settings.denseSpacing);
             float maxSpacing = Mathf.Max(Settings.sparseSpacing, Settings.denseSpacing);
 
-            // Exclusiones (en locales): A, la zona de llegada alrededor de B, la zona de acople y el casco de la nave nodriza.
+            // Exclusiones (en locales): A y la zona de llegada alrededor de B (donde está el reactor).
             var exclusions = new List<Vector3> { new Vector3(0f, 0f, Settings.startClearance) };
-            var mothership = levelManager.Mothership;
-            if (mothership != null)
-            {
-                exclusions.Add(ToLocal(mothership.DockPosition, origin, right, forward, director.ArrivalClearRadius));
-                exclusions.Add(ToLocal(mothership.DockPosition, origin, right, forward, mothership.DockRadius + Settings.targetClearance));
-                exclusions.Add(ToLocal(mothership.transform.position, origin, right, forward, mothership.HullRadius + Settings.targetClearance));
-            }
+            exclusions.Add(ToLocal(levelManager.TargetPoint, origin, right, forward, director.ArrivalClearRadius));
 
             // Con celdas de lado (separación mínima)/√2 cabe a lo sumo un centro por celda.
             float cellSize = minSpacing / Mathf.Sqrt(2f);

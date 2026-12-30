@@ -7,15 +7,15 @@ using UnityEngine;
 
 namespace NavesShooter.Level
 {
-    // Final del nivel, del acople al resumen. Empieza cuando el GameManager pasa a Jumping (LevelManager, al entrar en la
-    // zona de acople):
-    // 1. Acople (`alignDuration`): los cometas chicos y los enemigos activos explotan, los controles táctiles se
-    //    desvanecen, la nave, con piloto automático, va al centro de la zona de acople mirando a la nave nodriza, y la
-    //    cámara se centra en las dos naves.
-    // 2. Carga (`chargeDuration`): las dos naves brillan cada vez más (NeonGlow) y aparece "SALTO A LA LUZ".
+    // Final del nivel, del acople al resumen. Empieza cuando el GameManager pasa a Jumping (LevelManager, al llegar al
+    // reactor):
+    // 1. Llegada (`alignDuration`): los cometas chicos y los enemigos activos explotan, los controles táctiles se
+    //    desvanecen, la nave, con piloto automático, va encima del mineral mirando en la dirección del nivel, y la
+    //    cámara se centra en el reactor.
+    // 2. Carga (`chargeDuration`): la nave brilla cada vez más (NeonGlow) y aparece "SALTO A LA LUZ".
     // 3. Salto (`jumpDuration`): hiperespacio en el fondo (StarfieldParallax.Warp, en la dirección del nivel), zoom
-    //    hacia adentro con sacudida creciente y, al final, un destello blanco que cubre la pantalla. En el pico las
-    //    dos naves desaparecen y el GameManager pasa a LevelCompleted (resumen, juego congelado).
+    //    hacia adentro con sacudida creciente y, al final, un destello blanco que cubre la pantalla. En el pico la
+    //    nave y el reactor desaparecen y el GameManager pasa a LevelCompleted (resumen, juego congelado).
     // Durante el resumen el destello se desvanece y el fondo sigue en hiperespacio a `cruiseWarp` (tiempo sin escalar).
     // Al reiniciar (nivel siguiente) todo vuelve a su estado normal y el hiperespacio se frena en `exitDuration`.
     public class LevelEndSequence : MonoBehaviour
@@ -27,7 +27,6 @@ namespace NavesShooter.Level
         [SerializeField] private LevelManager levelManager;
         [SerializeField] private ShipController ship;
         [SerializeField, Tooltip("Brillo de la nave del jugador.")] private NeonGlow shipGlow;
-        [SerializeField, Tooltip("Brillo de la nave nodriza.")] private NeonGlow mothershipGlow;
         [SerializeField] private AsteroidSpawner asteroidSpawner;
         [SerializeField] private EnemySpawner enemySpawner;
         [SerializeField] private StarfieldParallax starfield;
@@ -43,6 +42,12 @@ namespace NavesShooter.Level
         [SerializeField, Min(0.01f), Tooltip("Desvanecimiento del destello sobre el resumen.")] private float flashFadeOut = 0.6f;
         [SerializeField, Min(0.01f), Tooltip("Frenado del hiperespacio al empezar el nivel siguiente.")] private float exitDuration = 1.2f;
         [SerializeField, Min(0.01f), Tooltip("Fundido de los controles táctiles.")] private float controlsFade = 0.3f;
+
+        [Header("Encuadre (desde B)")]
+        [SerializeField, Tooltip("Punto que centra la cámara: con él entra el reactor entero.")]
+        private Vector2 focusOffset = new Vector2(0f, -3.04f);
+        [SerializeField, Tooltip("Punto al que va la nave: con la cámara en el foco se la ve encima del mineral, que está más lejos.")]
+        private Vector2 shipOffset = new Vector2(0f, -0.81f);
 
         [Header("Salto")]
         [SerializeField, Range(0.5f, 1f), Tooltip("Alto visible al final del salto, en fracción del normal (orthographicSize o fieldOfView).")]
@@ -95,20 +100,16 @@ namespace NavesShooter.Level
 
         private void Begin()
         {
-            Mothership mothership = levelManager.Mothership;
             if (asteroidSpawner != null) asteroidSpawner.ExplodeAll();
             if (enemySpawner != null) enemySpawner.ExplodeAll();
-            mothership.DockVisible = false;
 
-            // Mirando a la nave nodriza: la dirección del nivel (A→B).
+            // Mirando en la dirección del nivel (A→B).
             LevelDefinition level = levelManager.Level;
-            ship.StartAutopilot(mothership.DockPosition, level.DirectionAngle);
+            Vector2 target = levelManager.TargetPoint;
+            ship.StartAutopilot(target + shipOffset, level.DirectionAngle);
             if (starfield != null) starfield.WarpDirection = level.Direction;
 
-            // Centro del conjunto: de la zona de acople a la popa de la nave nodriza.
-            Vector2 center = mothership.transform.position;
-            Vector2 bow = (mothership.DockPosition - center).normalized;
-            if (cameraFollow != null) cameraFollow.SetFocus((mothership.DockPosition + center - bow * mothership.HullRadius) * 0.5f);
+            if (cameraFollow != null) cameraFollow.SetFocus(target + focusOffset);
 
             phase = Phase.Align;
             time = 0f;
@@ -168,14 +169,14 @@ namespace NavesShooter.Level
             }
         }
 
-        // Pico del salto: las naves ya se fueron, el destello cubre todo y empieza el resumen.
+        // Pico del salto: la nave ya se fue, el destello cubre todo y empieza el resumen.
         private void Jumped()
         {
             SetShake(0f);
             SetFlash(1f);
             SetText(0f, 1f);
             ship.gameObject.SetActive(false);
-            levelManager.Mothership.gameObject.SetActive(false);
+            levelManager.Reactor.gameObject.SetActive(false);
             Next(Phase.Summary);
             gameManager.CompleteLevel();
         }
@@ -189,10 +190,8 @@ namespace NavesShooter.Level
             time = 0f;
             if (!fromSummary && starfield != null) starfield.Warp = 0f;
 
-            Mothership mothership = levelManager.Mothership;
-            mothership.gameObject.SetActive(true);
+            levelManager.Reactor.gameObject.SetActive(true);
             if (cameraFollow != null) cameraFollow.ClearFocus();
-            mothership.DockVisible = true;
             SetGlow(0f);
             SetShake(0f);
             SetFlash(0f);
@@ -219,7 +218,6 @@ namespace NavesShooter.Level
         private void SetGlow(float value)
         {
             if (shipGlow != null) shipGlow.Glow = value;
-            if (mothershipGlow != null) mothershipGlow.Glow = value;
         }
 
         private void SetShake(float amplitude)
