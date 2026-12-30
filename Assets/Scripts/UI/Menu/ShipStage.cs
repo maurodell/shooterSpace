@@ -126,7 +126,8 @@ namespace NavesShooter.UI.Menu
         private void Release()
         {
             if (texture == null) return;
-            shipCamera.targetTexture = null;
+            // Al descargar la escena la cámara puede haberse destruido antes.
+            if (shipCamera != null) shipCamera.targetTexture = null;
             texture.Release();
             Destroy(texture);
             texture = null;
