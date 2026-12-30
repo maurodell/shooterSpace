@@ -49,12 +49,15 @@ namespace NavesShooter.UI
             text.Append("Progreso: ").Append(Mathf.RoundToInt(director.Progress * 100f)).Append("%  vuelta ").Append(director.Cycle).Append('\n');
 
             int used = director.UsedBudget;
-            int reserved = director.ReservedCount(ThreatKind.Enemy) * director.Cost(ThreatKind.Enemy);
+            int reserved = director.ReservedCount(ThreatKind.Enemy) * director.Cost(ThreatKind.Enemy)
+                + director.ReservedCount(ThreatKind.HeavyEnemy) * director.Cost(ThreatKind.HeavyEnemy);
             string budgetColor = used + reserved >= director.Budget ? "#ff8040" : "#80ff80";
             text.Append("Presupuesto: <color=").Append(budgetColor).Append('>').Append(used).Append(" / ")
                 .Append(director.Budget).Append("</color>  (reservado ").Append(reserved).Append(")\n");
 
-            text.Append("Enemigos: ").Append(director.ActiveCount(ThreatKind.Enemy)).Append(" / ").Append(director.MaxEnemies);
+            int heavies = director.ActiveCount(ThreatKind.HeavyEnemy);
+            text.Append("Enemigos: ").Append(director.ActiveCount(ThreatKind.Enemy) + heavies).Append(" / ").Append(director.MaxEnemies)
+                .Append(" (pesadas ").Append(heavies).Append(" / ").Append(director.HeavyEnemies).Append(')');
             if (enemySpawner != null)
             {
                 if (enemySpawner.InWave)

@@ -30,7 +30,7 @@ namespace NavesShooter.Asteroids
         private int initialPoolSize = 10;
 
         [Header("Spawn")]
-        [SerializeField, Tooltip("Layers, además de la de los cometas, sobre las que no se puede spawnear (p. ej. la nave nodriza).")]
+        [SerializeField, Tooltip("Layers, además de la de los cometas, sobre las que no se puede spawnear (p. ej. Mothership).")]
         private LayerMask extraBlockingLayers;
 
         private const float ViewMargin = 0.5f;   // unidades entre el asteroide y el borde visible al aparecer (cubre el ancho de línea)
@@ -44,6 +44,8 @@ namespace NavesShooter.Asteroids
         private int resumeFrame;
 
         public int ActiveCount => active.Count;
+
+        private float MaxAsteroidRadius => config.Asteroids.radius * config.Asteroids.sizeRange.y;
 
         private void Awake()
         {
@@ -79,7 +81,7 @@ namespace NavesShooter.Asteroids
             resumeFrame = Time.frameCount + 1;
         }
 
-        // Final del nivel (acople): todos los activos explotan (emiten `Destroyed`; fuera de Playing no suman puntaje).
+        // Final del nivel: todos los activos explotan (emiten `Destroyed`; fuera de Playing no suman puntaje).
         public void ExplodeAll()
         {
             foreach (Asteroid asteroid in active) asteroid.TakeHit();
@@ -125,7 +127,7 @@ namespace NavesShooter.Asteroids
 
         private bool TrySpawn(Vector2 center)
         {
-            float radius = config.Asteroids.radius;
+            float radius = MaxAsteroidRadius;
             float inner = InnerSpawnRadius(targetCamera, radius);
 
             for (int attempt = 0; attempt < SpawnAttempts; attempt++)
@@ -166,7 +168,7 @@ namespace NavesShooter.Asteroids
         // Si fuera menor que el borde exterior del anillo, un asteroide podría volver al pool en el mismo frame en que aparece.
         private float EffectiveDespawnDistance(Camera cam)
         {
-            float outer = InnerSpawnRadius(cam, config.Asteroids.radius) + config.AsteroidSpawner.spawnRingWidth;
+            float outer = InnerSpawnRadius(cam, MaxAsteroidRadius) + config.AsteroidSpawner.spawnRingWidth;
             return Mathf.Max(config.AsteroidSpawner.despawnDistance, outer + DespawnMargin);
         }
 
@@ -183,7 +185,7 @@ namespace NavesShooter.Asteroids
 
             Vector3 center = cam.transform.position;
             center.z = 0f;
-            float inner = InnerSpawnRadius(cam, config.Asteroids.radius);
+            float inner = InnerSpawnRadius(cam, MaxAsteroidRadius);
 
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(center, inner);

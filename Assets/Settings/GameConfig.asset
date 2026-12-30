@@ -34,6 +34,7 @@ MonoBehaviour:
     projectileLifetime: 1.2
   asteroids:
     radius: 0.4
+    sizeRange: {x: 0.75, y: 1.15}
     speedRange: {x: 1.8, y: 2.8}
     spinRange: {x: 50, y: 120}
     points: 100
@@ -50,8 +51,15 @@ MonoBehaviour:
     denseSpacing: 6.5
     halfWidth: 20
     startClearance: 8
-    targetClearance: 5
     spinRange: {x: 2, y: 7}
+    orbitChance: 0.2
+    orbitStartProgress: 0.15
+    orbitCount: {x: 3, y: 6}
+    orbitRadiusFactor: {x: 1.3, y: 1.7}
+    orbitInclination: {x: 40, y: 65}
+    orbitSpeed: {x: 20, y: 60}
+    satelliteSize: {x: 0.5, y: 1}
+    crossDepth: 0.4
   enemies:
     approachSpeed: 3.2
     attackSpeed: 1.8
@@ -74,9 +82,34 @@ MonoBehaviour:
     projectileSpeed: 6
     projectileLifetime: 2.5
     lookAhead: 4
-    avoidRadius: 0.6
+    avoidRadius: 0.75
     maxHealth: 3
     points: 250
+  heavyEnemies:
+    approachSpeed: 2.2
+    attackSpeed: 1.2
+    repositionSpeed: 2.8
+    linearAcceleration: 4
+    maxTurnSpeed: 60
+    angularAcceleration: 160
+    attackRange: 7.5
+    disengageRange: 10
+    tooClose: 3
+    repositionDistance: 8
+    repositionMaxTime: 2.5
+    repositionAngle: 50
+    burstCount: 4
+    burstInterval: 0.15
+    burstCooldown: 3
+    firstBurstDelay: 0.8
+    fireCone: 20
+    inaccuracy: 6
+    projectileSpeed: 6
+    projectileLifetime: 2.5
+    lookAhead: 4
+    avoidRadius: 0.95
+    maxHealth: 8
+    points: 600
   enemySpawner:
     initialDelay: 4
     spawnRadius: 12.5
@@ -88,7 +121,41 @@ MonoBehaviour:
   threat:
     smallCometCost: 1
     enemyCost: 3
+    heavyEnemyCost: 6
     countPerCycle: 0.25
     aggressionPerCycle: 0.15
     densityPerCycle: 0.08
     maxCycles: 4
+  pickups:
+    ammoAmount: 8
+    driftSpeedRange: {x: 0.15, y: 0.4}
+    spinRange: {x: 25, y: 60}
+    lifetime: 20
+    blinkDuration: 3
+    magnetRadius: 2.5
+    magnetSpeed: 9
+    magnetAcceleration: 35
+    driftDeceleration: 3
+    routeDensity: 1
+    groupSpacing: 40
+    groupSize: {x: 2, y: 3}
+    groupSpread: 1.4
+    lateralSpread: 10
+    startOffset: 12
+    wanderRadius: 1
+    cometClearance: 1
+    smallCometDropChance: 0.35
+    smallCometDropCount: 1
+    enemyDropChance: 1
+    enemyDropCount: 2
+    heavyEnemyDropCount: 3
+    dropSpeed: 1.6
+    dropInheritVelocity: 0.3
+  economy:
+    levelReward: 60
+    perEnemy: 5
+    perSmallComet: 1
+    timedMultiplier: 2
+  reactor:
+    arriveRadius: 1.3
+    openRadius: 6

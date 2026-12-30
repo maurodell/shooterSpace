@@ -19,6 +19,7 @@ namespace NavesShooter.Weapons
         private GameManager gameManager;
         [SerializeField, Tooltip("Cadencia, velocidad y vida del proyectil (sección Weapon).")] private GameConfig config;
         [SerializeField, Tooltip("Munición del jugador. Vacío = munición infinita.")] private Ammo ammo;
+        [SerializeField, Tooltip("Mejoras de la nave (cañón). Vacío = sin mejoras.")] private ShipStats stats;
 
         [Header("Disparo")]
         [SerializeField, Tooltip("Punto de salida en coordenadas locales de la nave (la punta).")]
@@ -99,7 +100,7 @@ namespace NavesShooter.Weapons
 
             Fire();
             // Sumar en vez de asignar conserva la cadencia exacta aunque el intervalo no sea múltiplo del frame.
-            cooldown += 1f / config.Weapon.fireRate;
+            cooldown += 1f / (config.Weapon.fireRate * (stats != null ? stats.FireRateScale : 1f));
         }
 
         private void Fire()

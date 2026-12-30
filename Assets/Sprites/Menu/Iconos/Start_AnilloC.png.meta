@@ -1,0 +1,2069 @@
+fileFormatVersion: 2
+guid: aaefc2eabbe5e5645880d1fd90ef29d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5697402634078298085
+    second: Start_AnilloC_0
+  - first:
+      213: 4871085770922253355
+    second: Start_AnilloC_1
+  - first:
+      213: 1697928535743121385
+    second: Start_AnilloC_2
+  - first:
+      213: -3091353827823925306
+    second: Start_AnilloC_3
+  - first:
+      213: 3835212743499431084
+    second: Start_AnilloC_4
+  - first:
+      213: 731910676736001009
+    second: Start_AnilloC_5
+  - first:
+      213: -9187318121215714148
+    second: Start_AnilloC_6
+  - first:
+      213: 3243246798422046081
+    second: Start_AnilloC_7
+  - first:
+      213: 3392787952337630221
+    second: Start_AnilloC_8
+  - first:
+      213: 3153145333713723912
+    second: Start_AnilloC_9
+  - first:
+      213: 212810336494392698
+    second: Start_AnilloC_10
+  - first:
+      213: -8239150481726494533
+    second: Start_AnilloC_11
+  - first:
+      213: -1874243543677308027
+    second: Start_AnilloC_12
+  - first:
+      213: 7313653603344330715
+    second: Start_AnilloC_13
+  - first:
+      213: 5402121769716220178
+    second: Start_AnilloC_14
+  - first:
+      213: 341115343731090752
+    second: Start_AnilloC_15
+  - first:
+      213: -5122203591392039563
+    second: Start_AnilloC_16
+  - first:
+      213: -2688138653640001118
+    second: Start_AnilloC_17
+  - first:
+      213: -3460663064885420393
+    second: Start_AnilloC_18
+  - first:
+      213: -3508981448685483287
+    second: Start_AnilloC_19
+  - first:
+      213: -8407406344667933472
+    second: Start_AnilloC_20
+  - first:
+      213: -1129256838458932185
+    second: Start_AnilloC_21
+  - first:
+      213: 4698846940790580582
+    second: Start_AnilloC_22
+  - first:
+      213: -1662944126614392553
+    second: Start_AnilloC_23
+  - first:
+      213: 5377148118926764585
+    second: Start_AnilloC_24
+  - first:
+      213: 6625007104841062159
+    second: Start_AnilloC_25
+  - first:
+      213: -6242785058133419000
+    second: Start_AnilloC_26
+  - first:
+      213: 59650394345113783
+    second: Start_AnilloC_27
+  - first:
+      213: 298358274296993230
+    second: Start_AnilloC_28
+  - first:
+      213: -2180399307061330947
+    second: Start_AnilloC_29
+  - first:
+      213: 6305727053942250273
+    second: Start_AnilloC_30
+  - first:
+      213: 441264336162215368
+    second: Start_AnilloC_31
+  - first:
+      213: -1274196432664968767
+    second: Start_AnilloC_32
+  - first:
+      213: -8925255804055734849
+    second: Start_AnilloC_33
+  - first:
+      213: -86259726595545756
+    second: Start_AnilloC_34
+  - first:
+      213: -4063821159574160520
+    second: Start_AnilloC_35
+  - first:
+      213: 587762572796827419
+    second: Start_AnilloC_36
+  - first:
+      213: -5838210428564171147
+    second: Start_AnilloC_37
+  - first:
+      213: -2058514456733086624
+    second: Start_AnilloC_38
+  - first:
+      213: -5930337321372369769
+    second: Start_AnilloC_39
+  - first:
+      213: 4523191037573173983
+    second: Start_AnilloC_40
+  - first:
+      213: 2048759946977832182
+    second: Start_AnilloC_41
+  - first:
+      213: -473680494235476455
+    second: Start_AnilloC_42
+  - first:
+      213: 2534233716576479833
+    second: Start_AnilloC_43
+  - first:
+      213: 2635683711815329247
+    second: Start_AnilloC_44
+  - first:
+      213: 1231366496638445052
+    second: Start_AnilloC_45
+  - first:
+      213: -8508479489362473817
+    second: Start_AnilloC_46
+  - first:
+      213: 288780521108482496
+    second: Start_AnilloC_47
+  - first:
+      213: -2321157077479082924
+    second: Start_AnilloC_48
+  - first:
+      213: -4842228234614423690
+    second: Start_AnilloC_49
+  - first:
+      213: 4108294399210880144
+    second: Start_AnilloC_50
+  - first:
+      213: -5357800382941275572
+    second: Start_AnilloC_51
+  - first:
+      213: 310979340513299407
+    second: Start_AnilloC_52
+  - first:
+      213: 1152791656313691244
+    second: Start_AnilloC_53
+  - first:
+      213: -8112227528191520552
+    second: Start_AnilloC_54
+  - first:
+      213: -5059323043316392860
+    second: Start_AnilloC_55
+  - first:
+      213: -8157633684671540659
+    second: Start_AnilloC_56
+  - first:
+      213: -8683966974867635769
+    second: Start_AnilloC_57
+  - first:
+      213: 5957704672309700089
+    second: Start_AnilloC_58
+  - first:
+      213: 2986609929833716546
+    second: Start_AnilloC_59
+  - first:
+      213: 5852611129010197047
+    second: Start_AnilloC_60
+  - first:
+      213: 5408998753417266518
+    second: Start_AnilloC_61
+  - first:
+      213: -1039509871394700199
+    second: Start_AnilloC_62
+  - first:
+      213: -6817798632835663816
+    second: Start_AnilloC_63
+  - first:
+      213: -8362108263626188923
+    second: Start_AnilloC_64
+  - first:
+      213: -5075419914655188699
+    second: Start_AnilloC_65
+  - first:
+      213: 4234127810808435640
+    second: Start_AnilloC_66
+  - first:
+      213: -8811749340469310112
+    second: Start_AnilloC_67
+  - first:
+      213: 1061994264022971718
+    second: Start_AnilloC_68
+  - first:
+      213: 1669065175386649327
+    second: Start_AnilloC_69
+  - first:
+      213: 4700466735404519087
+    second: Start_AnilloC_70
+  - first:
+      213: -1153327962700481935
+    second: Start_AnilloC_71
+  - first:
+      213: 873100095574003063
+    second: Start_AnilloC_72
+  - first:
+      213: 146571550197227848
+    second: Start_AnilloC_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Start_AnilloC_0
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 567
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10636d8d72cee0b0800000000000000
+      internalID: -5697402634078298085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_1
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 573
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cd74653b2999340800000000000000
+      internalID: 4871085770922253355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 578
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7c7fad101409710800000000000000
+      internalID: 1697928535743121385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_3
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 581
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7c281821e4915d0800000000000000
+      internalID: -3091353827823925306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_4
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 571
+        width: 8
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacb55e9ba9693530800000000000000
+      internalID: 3835212743499431084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_5
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 581
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f34a26f1e4482a00800000000000000
+      internalID: 731910676736001009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_6
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 578
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c9d6268d6108080800000000000000
+      internalID: -9187318121215714148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_7
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 573
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1857eda97c3520d20800000000000000
+      internalID: 3243246798422046081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_8
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 567
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d043f49baaa951f20800000000000000
+      internalID: 3392787952337630221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_9
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 540
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802ef2599f832cb20800000000000000
+      internalID: 3153145333713723912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_10
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 558
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75974f9fdd04f200800000000000000
+      internalID: 212810336494392698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_11
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 559
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb824bd2a48a8ad80800000000000000
+      internalID: -8239150481726494533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_12
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 540
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5837b8c5d695df5e0800000000000000
+      internalID: -1874243543677308027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_13
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 525
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf289de3315f7560800000000000000
+      internalID: 7313653603344330715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_14
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 537
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211075db02138fa40800000000000000
+      internalID: 5402121769716220178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_15
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 537
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045e68a0992ebb400800000000000000
+      internalID: 341115343731090752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_16
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 525
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57de8d3e8f64ae8b0800000000000000
+      internalID: -5122203591392039563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_17
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 495
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a97aca0320d1bad0800000000000000
+      internalID: -2688138653640001118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_18
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 511
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e9032274149ffc0800000000000000
+      internalID: -3460663064885420393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_19
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 511
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea8aabb6f79d4fc0800000000000000
+      internalID: -3508981448685483287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_20
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 495
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4d3bf4974e25b80800000000000000
+      internalID: -8407406344667933472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_21
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 478
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724897373e21450f0800000000000000
+      internalID: -1129256838458932185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_22
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 478
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665e0c7a568a53140800000000000000
+      internalID: 4698846940790580582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_23
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 442
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711b3d3a0290ce8e0800000000000000
+      internalID: -1662944126614392553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_24
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 456
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a2a4d89b77f9a40800000000000000
+      internalID: 5377148118926764585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_25
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 455
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f079d7e6cd0c0fb50800000000000000
+      internalID: 6625007104841062159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_26
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 442
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c57d8b01c2d59a0800000000000000
+      internalID: -6242785058133419000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_27
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 423
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b807a5b7bbe3d000800000000000000
+      internalID: 59650394345113783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_28
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 423
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5554b054bf32400800000000000000
+      internalID: 298358274296993230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_29
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 286
+        width: 15
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbf91ae16aadb1e0800000000000000
+      internalID: -2180399307061330947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 403
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b5ccca851728750800000000000000
+      internalID: 6305727053942250273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_31
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 403
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c55ff8639faf1600800000000000000
+      internalID: 441264336162215368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_32
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 286
+        width: 15
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c14fe07815215ee0800000000000000
+      internalID: -1274196432664968767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_33
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 383
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5b3cd522f132480800000000000000
+      internalID: -8925255804055734849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_34
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 383
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465a9d55c3b8dcef0800000000000000
+      internalID: -86259726595545756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_35
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 362
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bbdd8bf286a97c0800000000000000
+      internalID: -4063821159574160520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_36
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 362
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1713d322f6282800800000000000000
+      internalID: 587762572796827419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_37
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 341
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57693712c828afea0800000000000000
+      internalID: -5838210428564171147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_38
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 341
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c0b611200be63e0800000000000000
+      internalID: -2058514456733086624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_39
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 319
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79cbb5160a533bda0800000000000000
+      internalID: -5930337321372369769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_40
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 319
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd297c5a84a95ce30800000000000000
+      internalID: 4523191037573173983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_41
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 297
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc69a52158ae6c10800000000000000
+      internalID: 2048759946977832182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_42
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 297
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e1014a9162d69f0800000000000000
+      internalID: -473680494235476455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_43
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 275
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95aeb5663286b2320800000000000000
+      internalID: 2534233716576479833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_44
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 275
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd529071f54d39420800000000000000
+      internalID: 2635683711815329247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_45
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 254
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5a37cfd41b61110800000000000000
+      internalID: 1231366496638445052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_46
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 254
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac4ad9fbfecbe980800000000000000
+      internalID: -8508479489362473817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_47
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 234
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c929ba9a54f10400800000000000000
+      internalID: 288780521108482496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_48
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 214
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454b9f0afe799cfd0800000000000000
+      internalID: -2321157077479082924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_49
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 214
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fb07a6313fcccb0800000000000000
+      internalID: -4842228234614423690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_50
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 234
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cf0b94df7930930800000000000000
+      internalID: 4108294399210880144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_51
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 195
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a555540f445a5b0800000000000000
+      internalID: -5357800382941275572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_52
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 178
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbc7c30012d05400800000000000000
+      internalID: 310979340513299407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_53
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 178
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c9c9657e98fff00800000000000000
+      internalID: 1152791656313691244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_54
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 195
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0dff42b049b6f80800000000000000
+      internalID: -8112227528191520552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_55
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 162
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c9d2f5f7ca9c9b0800000000000000
+      internalID: -5059323043316392860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_56
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 147
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42546182634ace80800000000000000
+      internalID: -8157633684671540659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_57
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 147
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c18ac5cb0a5c7780800000000000000
+      internalID: -8683966974867635769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_58
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 162
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f564bd85d40ea250800000000000000
+      internalID: 5957704672309700089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_59
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 133
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b946e48e1927920800000000000000
+      internalID: 2986609929833716546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_60
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 121
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732962930d6a83150800000000000000
+      internalID: 5852611129010197047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_61
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 122
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65587f745bf901b40800000000000000
+      internalID: 5408998753417266518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_62
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 133
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954c10f874be291f0800000000000000
+      internalID: -1039509871394700199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_63
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 111
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838bfa304405261a0800000000000000
+      internalID: -6817798632835663816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_64
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 103
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587d33da6d2d3fb80800000000000000
+      internalID: -8362108263626188923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_65
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 97
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529b8057a7c7099b0800000000000000
+      internalID: -5075419914655188699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_66
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 92
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3d6d08fc4a2ca30800000000000000
+      internalID: 4234127810808435640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_67
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 88
+        width: 8
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d4b8759a066b580800000000000000
+      internalID: -8811749340469310112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_68
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 92
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645779c0826fcbe00800000000000000
+      internalID: 1061994264022971718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_69
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 97
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe275e51fe5b92710800000000000000
+      internalID: 1669065175386649327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_70
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 103
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae835a77996b3140800000000000000
+      internalID: 4700466735404519087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_71
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 112
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a76b9145e8effe0800000000000000
+      internalID: -1153327962700481935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_72
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 89
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d4c0a39efdd1c00800000000000000
+      internalID: 873100095574003063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Start_AnilloC_73
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 89
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8412faf5c0ab80200800000000000000
+      internalID: 146571550197227848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Start_AnilloC_0: -5697402634078298085
+      Start_AnilloC_1: 4871085770922253355
+      Start_AnilloC_10: 212810336494392698
+      Start_AnilloC_11: -8239150481726494533
+      Start_AnilloC_12: -1874243543677308027
+      Start_AnilloC_13: 7313653603344330715
+      Start_AnilloC_14: 5402121769716220178
+      Start_AnilloC_15: 341115343731090752
+      Start_AnilloC_16: -5122203591392039563
+      Start_AnilloC_17: -2688138653640001118
+      Start_AnilloC_18: -3460663064885420393
+      Start_AnilloC_19: -3508981448685483287
+      Start_AnilloC_2: 1697928535743121385
+      Start_AnilloC_20: -8407406344667933472
+      Start_AnilloC_21: -1129256838458932185
+      Start_AnilloC_22: 4698846940790580582
+      Start_AnilloC_23: -1662944126614392553
+      Start_AnilloC_24: 5377148118926764585
+      Start_AnilloC_25: 6625007104841062159
+      Start_AnilloC_26: -6242785058133419000
+      Start_AnilloC_27: 59650394345113783
+      Start_AnilloC_28: 298358274296993230
+      Start_AnilloC_29: -2180399307061330947
+      Start_AnilloC_3: -3091353827823925306
+      Start_AnilloC_30: 6305727053942250273
+      Start_AnilloC_31: 441264336162215368
+      Start_AnilloC_32: -1274196432664968767
+      Start_AnilloC_33: -8925255804055734849
+      Start_AnilloC_34: -86259726595545756
+      Start_AnilloC_35: -4063821159574160520
+      Start_AnilloC_36: 587762572796827419
+      Start_AnilloC_37: -5838210428564171147
+      Start_AnilloC_38: -2058514456733086624
+      Start_AnilloC_39: -5930337321372369769
+      Start_AnilloC_4: 3835212743499431084
+      Start_AnilloC_40: 4523191037573173983
+      Start_AnilloC_41: 2048759946977832182
+      Start_AnilloC_42: -473680494235476455
+      Start_AnilloC_43: 2534233716576479833
+      Start_AnilloC_44: 2635683711815329247
+      Start_AnilloC_45: 1231366496638445052
+      Start_AnilloC_46: -8508479489362473817
+      Start_AnilloC_47: 288780521108482496
+      Start_AnilloC_48: -2321157077479082924
+      Start_AnilloC_49: -4842228234614423690
+      Start_AnilloC_5: 731910676736001009
+      Start_AnilloC_50: 4108294399210880144
+      Start_AnilloC_51: -5357800382941275572
+      Start_AnilloC_52: 310979340513299407
+      Start_AnilloC_53: 1152791656313691244
+      Start_AnilloC_54: -8112227528191520552
+      Start_AnilloC_55: -5059323043316392860
+      Start_AnilloC_56: -8157633684671540659
+      Start_AnilloC_57: -8683966974867635769
+      Start_AnilloC_58: 5957704672309700089
+      Start_AnilloC_59: 2986609929833716546
+      Start_AnilloC_6: -9187318121215714148
+      Start_AnilloC_60: 5852611129010197047
+      Start_AnilloC_61: 5408998753417266518
+      Start_AnilloC_62: -1039509871394700199
+      Start_AnilloC_63: -6817798632835663816
+      Start_AnilloC_64: -8362108263626188923
+      Start_AnilloC_65: -5075419914655188699
+      Start_AnilloC_66: 4234127810808435640
+      Start_AnilloC_67: -8811749340469310112
+      Start_AnilloC_68: 1061994264022971718
+      Start_AnilloC_69: 1669065175386649327
+      Start_AnilloC_7: 3243246798422046081
+      Start_AnilloC_70: 4700466735404519087
+      Start_AnilloC_71: -1153327962700481935
+      Start_AnilloC_72: 873100095574003063
+      Start_AnilloC_73: 146571550197227848
+      Start_AnilloC_8: 3392787952337630221
+      Start_AnilloC_9: 3153145333713723912
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace NavesShooter.Level
 {
+    // Sin uso desde que el destino del nivel es el Reactor; se conserva para NERIS.
     // Nave nodriza: destino del nivel (B). Estática. Casco hexagonal alargado con detalles internos, todo en contorno
     // neón verde (un LineRenderer hijo por trazo, generados por código), y delante de la proa (+Y local) una zona de
     // acople circular que pulsa. El casco es sólido (PolygonCollider2D); la zona de acople es un trigger que solo

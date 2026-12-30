@@ -16,6 +16,8 @@ namespace NavesShooter.UI
 
         [SerializeField, Tooltip("Puntos por cometa chico (sección Asteroids).")] private GameConfig config;
 
+        [SerializeField, Tooltip("Para anotar en el ranking en qué planeta se jugó.")] private LevelManager levelManager;
+
         public int Score { get; private set; }
 
         private void Start() => Refresh();
@@ -24,14 +26,29 @@ namespace NavesShooter.UI
         {
             Asteroid.Destroyed += OnAsteroidDestroyed;
             EnemyShip.Destroyed += OnEnemyDestroyed;
-            if (gameManager != null) gameManager.Restarted += ResetScore;
+            if (gameManager != null)
+            {
+                gameManager.Restarted += ResetScore;
+                gameManager.StateChanged += OnStateChanged;
+            }
         }
 
         private void OnDisable()
         {
             Asteroid.Destroyed -= OnAsteroidDestroyed;
             EnemyShip.Destroyed -= OnEnemyDestroyed;
-            if (gameManager != null) gameManager.Restarted -= ResetScore;
+            if (gameManager != null)
+            {
+                gameManager.Restarted -= ResetScore;
+                gameManager.StateChanged -= OnStateChanged;
+            }
+        }
+
+        // El intento termina al morir o al acoplarse (Jumping).
+        private void OnStateChanged(GameState state)
+        {
+            if (levelManager != null && (state == GameState.GameOver || state == GameState.Jumping))
+                PlayerProgress.RecordRun(levelManager.LevelIndex, levelManager.Cycle, Score);
         }
 
         private void OnAsteroidDestroyed(AsteroidDestroyed destroyed) => Add(config != null ? config.Asteroids.points : 0);
@@ -53,7 +70,11 @@ namespace NavesShooter.UI
 
         private void Refresh()
         {
-            if (label != null) label.SetText("{0}", Score);
+            if (label == null) return;
+            // Miles separados con espacio fino, sin armar strings.
+            if (Score < 1000) label.SetText("{0}", Score);
+            else if (Score < 1000000) label.SetText("{0}<space=0.22em>{1:000}", (float)(Score / 1000), (float)(Score % 1000));
+            else label.SetText("{0}<space=0.22em>{1:000}<space=0.22em>{2:000}", (float)(Score / 1000000), (float)(Score / 1000 % 1000), (float)(Score % 1000));
         }
     }
 }

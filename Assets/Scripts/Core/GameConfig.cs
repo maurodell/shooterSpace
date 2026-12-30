@@ -26,7 +26,7 @@ namespace NavesShooter.Core
             [Range(0f, 0.9f), Tooltip("Magnitud mínima del joystick para avanzar y girar. Dentro de ella la nave sigue recta.")]
             public float deadZone = 0.2f;
             [Range(0f, 0.5f), Tooltip("Cuánto se angosta la nave en X al girar a velocidad máxima.")] public float bankAmount = 0.25f;
-            [Min(0f), Tooltip("Piloto automático (acople): velocidad hacia el punto por unidad de distancia (1/s).")]
+            [Min(0f), Tooltip("Piloto automático (final del nivel): velocidad hacia el punto por unidad de distancia (1/s).")]
             public float autopilotGain = 3f;
 
             [Header("Vida y choques")]
@@ -51,7 +51,9 @@ namespace NavesShooter.Core
         [Serializable]
         public class AsteroidSettings
         {
-            [Min(0.05f), Tooltip("Radio máximo del contorno de un cometa chico (unidades).")] public float radius = 0.4f;
+            [Min(0.05f), Tooltip("Radio base de un cometa chico (unidades).")] public float radius = 0.4f;
+            [Tooltip("Multiplicador de `radius` mínimo (x) y máximo (y): cada cometa chico sale con un tamaño al azar.")]
+            public Vector2 sizeRange = new Vector2(0.75f, 1.15f);
             [Tooltip("Velocidad lineal mínima (x) y máxima (y), en unidades/s, antes del multiplicador de dificultad.")]
             public Vector2 speedRange = new Vector2(1.8f, 2.8f);
             [Tooltip("Giro mínimo (x) y máximo (y) en valor absoluto, en grados/s. El sentido es aleatorio.")]
@@ -81,9 +83,21 @@ namespace NavesShooter.Core
             [Min(0.1f), Tooltip("Separación mínima entre centros con densidad 1.")] public float denseSpacing = 6.5f;
             [Min(0f), Tooltip("Ancho de la franja con cometas a cada lado de la recta A→B (unidades).")] public float halfWidth = 20f;
             [Min(0f), Tooltip("Radio alrededor de A sin cometas.")] public float startClearance = 8f;
-            [Min(0f), Tooltip("Espacio libre mínimo entre un cometa y la zona de acople o el casco de la nave nodriza.")]
-            public float targetClearance = 5f;
             [Tooltip("Giro visual mínimo (x) y máximo (y) en valor absoluto, en grados/s.")] public Vector2 spinRange = new Vector2(2f, 7f);
+
+            [Header("Rocas en órbita")]
+            [Range(0f, 1f), Tooltip("Fracción de los cometas grandes con rocas orbitando (si hay lugar).")]
+            public float orbitChance = 0.2f;
+            [Range(0f, 1f), Tooltip("Sin órbitas antes de este progreso del recorrido.")] public float orbitStartProgress = 0.15f;
+            [Tooltip("Rocas por grupo, mínimo (x) y máximo (y).")] public Vector2Int orbitCount = new Vector2Int(3, 6);
+            [Tooltip("Radio de la órbita, en radios del núcleo.")] public Vector2 orbitRadiusFactor = new Vector2(1.3f, 1.7f);
+            [Tooltip("Inclinación de la órbita respecto del plano de juego (grados).")]
+            public Vector2 orbitInclination = new Vector2(40f, 65f);
+            [Tooltip("Velocidad angular en valor absoluto (grados/s).")] public Vector2 orbitSpeed = new Vector2(20f, 60f);
+            [Tooltip("Radio de cada roca, en radios de cometa chico (Asteroids.radius).")]
+            public Vector2 satelliteSize = new Vector2(0.5f, 1f);
+            [Min(0.05f), Tooltip("La roca choca y recibe disparos solo a menos de esta profundidad del plano de juego.")]
+            public float crossDepth = 0.4f;
         }
 
         [Serializable]
@@ -121,7 +135,7 @@ namespace NavesShooter.Core
 
             [Header("Esquive")]
             [Min(0f), Tooltip("Largo del circle cast hacia adelante.")] public float lookAhead = 4f;
-            [Min(0.01f), Tooltip("Radio del circle cast (un poco más que la nave).")] public float avoidRadius = 0.6f;
+            [Min(0.01f), Tooltip("Radio del circle cast (un poco más que la nave).")] public float avoidRadius = 0.75f;
 
             [Header("Vida y puntaje")]
             [Min(1)] public int maxHealth = 3;
@@ -149,6 +163,7 @@ namespace NavesShooter.Core
             [Header("Costo de cada amenaza")]
             [Min(0)] public int smallCometCost = 1;
             [Min(0)] public int enemyCost = 3;
+            [Min(0), Tooltip("Costo de una nave enemiga pesada.")] public int heavyEnemyCost = 6;
 
             [Header("Incremento por vuelta a los niveles")]
             [Min(0f), Tooltip("Fracción extra por vuelta de cometas chicos, tamaño de oleada y presupuesto.")]
@@ -201,9 +216,27 @@ namespace NavesShooter.Core
             [Range(0f, 1f), Tooltip("Probabilidad de que una nave enemiga destruida suelte cristales.")]
             public float enemyDropChance = 1f;
             [Min(0)] public int enemyDropCount = 2;
+            [Min(0), Tooltip("Cristales que suelta una pesada (misma probabilidad que las otras).")] public int heavyEnemyDropCount = 3;
             [Min(0f), Tooltip("Velocidad con que salen despedidos los cristales soltados (después frenan hasta la deriva).")]
             public float dropSpeed = 1.6f;
             [Range(0f, 1f), Tooltip("Fracción de la velocidad de lo destruido que heredan.")] public float dropInheritVelocity = 0.3f;
+        }
+
+        [Serializable]
+        public class EconomySettings
+        {
+            [Header("Minerales al completar un nivel")]
+            [Min(0)] public int levelReward = 60;
+            [Min(0), Tooltip("Extra por nave enemiga destruida.")] public int perEnemy = 5;
+            [Min(0), Tooltip("Extra por cometa chico destruido.")] public int perSmallComet = 1;
+            [Min(1), Tooltip("Multiplicador de la misión temporal, una vez por ventana.")] public int timedMultiplier = 2;
+        }
+
+        [Serializable]
+        public class ReactorSettings
+        {
+            [Min(0.1f), Tooltip("El nivel se completa con el centro de la nave a esta distancia de B.")] public float arriveRadius = 1.3f;
+            [Min(0f), Tooltip("A esta distancia de B se abren las columnas.")] public float openRadius = 6f;
         }
 
         [SerializeField] private ShipSettings ship = new ShipSettings();
@@ -212,16 +245,28 @@ namespace NavesShooter.Core
         [SerializeField] private AsteroidSpawnerSettings asteroidSpawner = new AsteroidSpawnerSettings();
         [SerializeField] private LargeCometSettings largeComets = new LargeCometSettings();
         [SerializeField] private EnemySettings enemies = new EnemySettings();
+        [SerializeField, Tooltip("Bombardero pesado (nave-2).")]
+        private EnemySettings heavyEnemies = new EnemySettings
+        {
+            approachSpeed = 2.2f, attackSpeed = 1.2f, repositionSpeed = 2.8f, maxTurnSpeed = 60f, angularAcceleration = 160f,
+            burstCount = 4, burstCooldown = 3f, avoidRadius = 0.95f, maxHealth = 8, points = 600,
+        };
         [SerializeField] private EnemySpawnerSettings enemySpawner = new EnemySpawnerSettings();
         [SerializeField] private ThreatSettings threat = new ThreatSettings();
         [SerializeField] private PickupSettings pickups = new PickupSettings();
 
+        [SerializeField] private EconomySettings economy = new EconomySettings();
+        [SerializeField] private ReactorSettings reactor = new ReactorSettings();
+
         public ShipSettings Ship => ship;
+        public EconomySettings Economy => economy;
+        public ReactorSettings Reactor => reactor;
         public WeaponSettings Weapon => weapon;
         public AsteroidSettings Asteroids => asteroids;
         public AsteroidSpawnerSettings AsteroidSpawner => asteroidSpawner;
         public LargeCometSettings LargeComets => largeComets;
         public EnemySettings Enemies => enemies;
+        public EnemySettings HeavyEnemies => heavyEnemies;
         public EnemySpawnerSettings EnemySpawner => enemySpawner;
         public ThreatSettings Threat => threat;
         public PickupSettings Pickups => pickups;

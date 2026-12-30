@@ -19,7 +19,5 @@ namespace NavesShooter.Core
         public float regenDelayAfterFire = 1.5f;
         [Range(0f, 1f), Tooltip("La regeneración se detiene al llegar a esta fracción del máximo.")]
         public float regenCapFraction = 0.15f;
-
-        public int RegenCap => Mathf.Min(Mathf.FloorToInt(maxAmmo * regenCapFraction), maxAmmo);
     }
 }

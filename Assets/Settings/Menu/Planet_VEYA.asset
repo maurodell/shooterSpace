@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9c4a3f111f932f4b92fd2d47de81be8, type: 3}
+  m_Name: Planet_VEYA
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.PlanetDefinition
+  displayName: VEYA
+  level: {fileID: 11400000, guid: ee326aeb491017a49915ffce46f25b3a, type: 2}
+  orbit: {x: 0.37, y: 0.33}
+  angle: 150
+  size: 144
+  fit: 0.185
+  tilt: 0.5
+  points: 900

@@ -18,8 +18,9 @@ namespace NavesShooter.Player
         [Header("Referencias")]
         [SerializeField] private GameManager gameManager;
         [SerializeField, Tooltip("Vida, invulnerabilidad y empuje (sección Ship).")] private GameConfig config;
+        [SerializeField, Tooltip("Mejoras de la nave (blindaje y escudo). Vacío = sin mejoras.")] private ShipStats stats;
         [SerializeField] private ExplosionEffect explosion;
-        [SerializeField, Tooltip("Renderer que parpadea durante la invulnerabilidad (el contorno del hijo Visual).")]
+        [SerializeField, Tooltip("Renderer que parpadea durante la invulnerabilidad (el modelo 3D del hijo Visual).")]
         private Renderer visual;
 
         [Header("Daño")]
@@ -63,7 +64,8 @@ namespace NavesShooter.Player
             if (config == null)
                 Debug.LogError($"{nameof(ShipLife)}: falta asignar el GameConfig.", this);
             else
-                health.Configure(config.Ship.maxHealth, config.Ship.invulnerabilityOnHit);
+                health.Configure(config.Ship.maxHealth + (stats != null ? stats.BonusHealth : 0),
+                    config.Ship.invulnerabilityOnHit + (stats != null ? stats.BonusProtection : 0f));
             health.Damaged += OnDamaged;
             health.Died += OnDied;
             if (gameManager != null) gameManager.Restarted += Respawn;

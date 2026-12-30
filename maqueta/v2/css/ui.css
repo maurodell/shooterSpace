@@ -1,6 +1,13 @@
 /* UI del juego en la maqueta v2. Medidas en unidades de 1080 de ancho: calc(N * var(--px)).
    Las animaciones usan solo anchors, alfa y posición, para poder repetirlas en uGUI. */
 
+/* Un solo peso (Bold), como en el juego: vale para todos los font-weight. */
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fonts/ChakraPetch-Bold.ttf") format("truetype");
+  font-weight: 100 900;
+}
+
 #screen {
   /* Paleta definida: fondo, holograma y acentos (los mismos valores en js/hub-mission.js). */
   --hielo: #C4D6E4;
@@ -17,8 +24,8 @@
   overflow: hidden;
   background: #030303;
   color: #fff;
-  /* TMP usa LiberationSans SDF por defecto. */
-  font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+  /* La misma fuente que el juego (TMP: ChakraPetch-Bold SDF). */
+  font-family: "Chakra Petch", Arial, Helvetica, sans-serif;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;

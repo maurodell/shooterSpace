@@ -1,0 +1,23 @@
+# ninja log v5
+2045	4140	8202421918044470	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5cdac8dbe61270d9
+3153	3679	8202421913382749	C:/Users/mdo/UnityProjects/NavesShooter/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/41r2230v/obj/arm64-v8a/libswappywrapper.so	9fc9dd927936c583
+2	2960	8202421904593199	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	bc70f5d94b62e2ec
+632	3073	8202421907410096	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	1e86a78aac9c1552
+324	3152	8202421908159081	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	964cb30055f3ecba
+2696	3153	8202421908267120	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	cfbad9e761d1a5b9
+917	3419	8202421910812416	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	c06bcaf648486ec3
+1192	3477	8202421911434930	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	78b317466c481c5b
+1692	3732	8202421913977442	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	f25deb3b76f197c1
+2397	4230	8202421919002892	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	532f10b572fa2537
+4231	4718	8202421923841070	C:/Users/mdo/UnityProjects/NavesShooter/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/41r2230v/obj/arm64-v8a/libgame.so	5d5a5e3459787cd5
+16	2334	8202557968733640	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	964cb30055f3ecba
+261	2337	8202557968242002	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	bc70f5d94b62e2ec
+509	2405	8202557971088064	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	1e86a78aac9c1552
+2065	2565	8202557972806223	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	cfbad9e761d1a5b9
+759	2602	8202557973132336	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	f25deb3b76f197c1
+1003	2972	8202557976834025	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5cdac8dbe61270d9
+2565	3121	8202557978202330	C:/Users/mdo/UnityProjects/NavesShooter/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/41r2230v/obj/arm64-v8a/libswappywrapper.so	9fc9dd927936c583
+1260	3285	8202557979966021	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	c06bcaf648486ec3
+1530	3362	8202557980707568	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	78b317466c481c5b
+1794	3546	8202557982430839	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	532f10b572fa2537
+3546	4014	8202557987259268	C:/Users/mdo/UnityProjects/NavesShooter/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/Debug/41r2230v/obj/arm64-v8a/libgame.so	5d5a5e3459787cd5

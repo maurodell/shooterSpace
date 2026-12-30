@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abe3369239b236f4f97538317b51dc69, type: 3}
+  m_Name: Upgrade_escudo
+  m_EditorClassIdentifier: Assembly-CSharp::NavesShooter.Core.UpgradeDefinition
+  id: escudo
+  displayName: ESCUDO
+  icon: {fileID: 21300000, guid: bc2e5c97ce609204ba99480d80fdf4d9, type: 3}
+  cost: 300
+  planetsRequired: 2
+  effect: "+0,5 s de protecci\xF3n despu\xE9s de un golpe"
+  perLevel: 0.5
+  barSpeed: 0
+  barArmor: 0.3
+  barAttack: 0

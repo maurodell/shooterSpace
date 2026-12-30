@@ -31,6 +31,7 @@ namespace NavesShooter.Pickups
         [SerializeField, Tooltip("Cristales, imán, recorrido y drops (sección Pickups).")] private GameConfig config;
         [SerializeField, Tooltip("Munición del jugador (PlayerShip): la recargan los cristales y decide el imán.")]
         private Ammo playerAmmo;
+        [SerializeField, Tooltip("Mejoras de la nave (imán). Vacío = sin mejoras.")] private ShipStats stats;
         [SerializeField] private AmmoPickup pickupPrefab;
         [SerializeField, Tooltip("Centro de la activación. Si está vacío usa Camera.main.")] private Camera targetCamera;
 
@@ -64,6 +65,8 @@ namespace NavesShooter.Pickups
         private ObjectPool<AmmoPickup> pool;
 
         private GameConfig.PickupSettings Settings => config.Pickups;
+
+        private float MagnetScale => stats != null ? stats.MagnetScale : 1f;
 
         public int RouteCount => route.Length;
         public int ActiveCount => active.Count + drops.Count;
@@ -165,7 +168,7 @@ namespace NavesShooter.Pickups
                 if ((route[index].Position - center).sqrMagnitude > activateSqr) continue;
 
                 AmmoPickup pickup = pool.Get(route[index].Position, Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
-                pickup.Launch(pool, Settings, playerAmmo, Vector2.zero, index);
+                pickup.Launch(pool, Settings, playerAmmo, Vector2.zero, MagnetScale, index);
                 instances[index] = pickup;
                 active.Add(index);
             }
@@ -226,7 +229,8 @@ namespace NavesShooter.Pickups
 
         private void OnEnemyDestroyed(EnemyDestroyed destroyed)
         {
-            if (!destroyed.Rammed) Drop(destroyed.Position, destroyed.Velocity, Settings.enemyDropChance, Settings.enemyDropCount);
+            if (!destroyed.Rammed) Drop(destroyed.Position, destroyed.Velocity, Settings.enemyDropChance,
+                destroyed.Heavy ? Settings.heavyEnemyDropCount : Settings.enemyDropCount);
         }
 
         private void Drop(Vector2 position, Vector2 velocity, float chance, int count)
@@ -241,7 +245,7 @@ namespace NavesShooter.Pickups
                 float angle = baseAngle + 2f * Mathf.PI * i / count;
                 Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                 AmmoPickup pickup = pool.Get(position + direction * 0.15f, Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
-                pickup.Launch(pool, Settings, playerAmmo, inherited + direction * Settings.dropSpeed);
+                pickup.Launch(pool, Settings, playerAmmo, inherited + direction * Settings.dropSpeed, MagnetScale);
                 // La misma instancia puede volver como drop en el mismo frame en que expiró: sin repetirla en la lista.
                 if (!drops.Contains(pickup)) drops.Add(pickup);
             }

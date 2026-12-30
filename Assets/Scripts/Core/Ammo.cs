@@ -15,6 +15,7 @@ namespace NavesShooter.Core
     public class Ammo : MonoBehaviour
     {
         [SerializeField] private AmmoConfig config;
+        [SerializeField, Tooltip("Mejoras de la nave: máximo y velocidad de recarga. Vacío = sin mejoras.")] private ShipStats stats;
         [SerializeField, Tooltip("Solo Editor: R recarga completo, T vacía la munición.")] private bool debugKeys = true;
 
         // (actual, máximo) ante cualquier cambio de `Current`.
@@ -27,12 +28,17 @@ namespace NavesShooter.Core
         private float regenTimer;
         private float regenBlockedUntil;
 
-        public int Max => config.maxAmmo;
+        public int Max => config.maxAmmo + Bonus;
         public int Current { get; private set; }
         public int CostPerShot => config.costPerShot;
         public bool IsEmpty => Current <= 0;
         public bool IsFull => Current >= Max;
         public float Normalized => Max > 0 ? (float)Current / Max : 0f;
+
+        private int Bonus => stats != null ? stats.BonusAmmo : 0;
+        private int Initial => Mathf.Min(config.initialAmmo + Bonus, Max);
+        private int RegenCap => Mathf.Min(Mathf.FloorToInt(Max * config.regenCapFraction), Max);
+        private float RegenInterval => config.regenInterval / (stats != null ? stats.RegenScale : 1f);
 
         private void Awake()
         {
@@ -42,7 +48,7 @@ namespace NavesShooter.Core
                 enabled = false;
                 return;
             }
-            Current = Mathf.Min(config.initialAmmo, config.maxAmmo);
+            Current = Initial;
         }
 
         // Devuelve si había suficiente munición; si no, no gasta nada.
@@ -82,7 +88,7 @@ namespace NavesShooter.Core
             if (!enabled) return;
             regenTimer = 0f;
             regenBlockedUntil = 0f;
-            int initial = Mathf.Min(config.initialAmmo, Max);
+            int initial = Initial;
             if (initial > Current) Add(initial - Current);
             else if (initial < Current) Set(initial);
         }
@@ -100,13 +106,13 @@ namespace NavesShooter.Core
             // Si se bajó el máximo en vivo desde el asset.
             if (Current > Max) Set(Max);
 
-            if (config.regenEnabled && Current < config.RegenCap && Time.time >= regenBlockedUntil)
+            if (config.regenEnabled && Current < RegenCap && Time.time >= regenBlockedUntil)
             {
                 regenTimer += Time.deltaTime;
-                if (regenTimer >= config.regenInterval)
+                if (regenTimer >= RegenInterval)
                 {
-                    regenTimer -= config.regenInterval;
-                    Add(Mathf.Min(config.regenAmount, config.RegenCap - Current));
+                    regenTimer -= RegenInterval;
+                    Add(Mathf.Min(config.regenAmount, RegenCap - Current));
                 }
             }
             // Arriba del tope o disparando no acumula: el primer tick llega un intervalo completo después.

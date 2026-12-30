@@ -6,8 +6,9 @@ namespace NavesShooter.Core
     // Brillo creciente de un objeto dibujado con LineRenderers neón (los de sus hijos): con `Glow` > 0 los contornos se
     // aclaran hacia blanco y se engrosan, y cada uno suma halos (copias más anchas y transparentes, detrás). Con 0
     // vuelve al aspecto original. Los colores y anchos originales se toman al encender el brillo, así respeta lo que
-    // haya armado cada dueño (ApplyShape). Un contorno apagado (parpadeo, zona de acople oculta) apaga sus halos.
+    // haya armado cada dueño (ApplyShape). Un contorno apagado (parpadeo) apaga sus halos.
     // Los halos se crean una sola vez, la primera vez que se enciende.
+    // Los modelos 3D (MeshRenderer con un shader que tenga `_Glow`, como NaveLit) reciben el brillo por MaterialPropertyBlock.
     public class NeonGlow : MonoBehaviour
     {
         [SerializeField, Range(0f, 1f), Tooltip("Cuánto se aclara el contorno hacia blanco con Glow = 1.")]
@@ -29,6 +30,11 @@ namespace NavesShooter.Core
         }
 
         private readonly List<Entry> entries = new List<Entry>();
+        private static readonly int GlowId = Shader.PropertyToID("_Glow");
+        private static readonly int GlowColorId = Shader.PropertyToID("_GlowColor");
+        private Color? modelColor;
+        private readonly List<MeshRenderer> models = new List<MeshRenderer>();
+        private MaterialPropertyBlock block;
         private bool captured;
         private float glow;
 
@@ -42,6 +48,17 @@ namespace NavesShooter.Core
                 if (!captured) Capture();
                 glow = value;
                 Apply();
+            }
+        }
+
+        // Color del brillo de los modelos 3D (`_GlowColor`); null = el del material.
+        public Color? ModelColor
+        {
+            get => modelColor;
+            set
+            {
+                modelColor = value;
+                if (glow > 0f) Apply();
             }
         }
 
@@ -74,6 +91,11 @@ namespace NavesShooter.Core
                 for (int i = 0; i < haloWidths.Length; i++) entry.halos[i] = CreateHalo(line, i);
                 entries.Add(entry);
             }
+
+            models.Clear();
+            foreach (MeshRenderer model in GetComponentsInChildren<MeshRenderer>(true))
+                if (model.sharedMaterial != null && model.sharedMaterial.HasProperty(GlowId)) models.Add(model);
+            if (block == null) block = new MaterialPropertyBlock();
         }
 
         // Copia del contorno como hijo (sigue su transform, también el banking), un orden de dibujo atrás.
@@ -104,6 +126,12 @@ namespace NavesShooter.Core
         private void Apply()
         {
             float g = Mathf.Clamp01(glow);
+            block.Clear();
+            block.SetFloat(GlowId, g);
+            if (modelColor.HasValue) block.SetColor(GlowColorId, modelColor.Value);
+            foreach (MeshRenderer model in models)
+                if (model != null) model.SetPropertyBlock(g > 0f ? block : null);
+
             foreach (Entry entry in entries)
             {
                 if (entry.line == null) continue;

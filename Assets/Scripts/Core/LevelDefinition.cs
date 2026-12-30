@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace NavesShooter.Core
 {
-    // Datos de un nivel: cuánto hay que viajar desde el inicio (A) hasta la zona de acople de la nave nodriza (B), en
+    // Datos de un nivel: cuánto hay que viajar desde el inicio (A) hasta el reactor (B), en
     // qué dirección (siempre hacia arriba de la pantalla, con un desvío acotado), y la semilla de la generación
     // procedural. Toda la aleatoriedad del nivel sale de `seed` (vía CreateRandom), así el mismo asset genera siempre
     // el mismo nivel.
@@ -32,7 +32,7 @@ namespace NavesShooter.Core
         [SerializeField, Tooltip("Densidad de cometas grandes según el progreso del punto del recorrido: 0 = separación máxima " +
             "entre ellos, 1 = mínima (LargeCometField). Los pasillos navegables se respetan con cualquier valor.")]
         private AnimationCurve largeCometDensity = Curve((0f, 0.1f), (0.15f, 0.2f), (0.6f, 0.6f), (0.9f, 0.85f), (1f, 0.85f));
-        [SerializeField, Min(0f), Tooltip("Radio alrededor de la zona de acople (B) sin cometas grandes: el acercamiento final queda despejado.")]
+        [SerializeField, Min(0f), Tooltip("Radio alrededor del reactor (B) sin cometas grandes: el acercamiento final queda despejado.")]
         private float arrivalClearRadius = 22f;
         [SerializeField, Tooltip("Cometas chicos activos alrededor del jugador (se redondea).")]
         private AnimationCurve smallCometCount = Curve((0f, 3f), (0.15f, 4f), (0.5f, 7f), (0.85f, 10f), (1f, 10f));
@@ -42,6 +42,8 @@ namespace NavesShooter.Core
         [Header("Dificultad: enemigos")]
         [SerializeField, Tooltip("Tamaño de cada oleada = enemigos simultáneos como máximo (se redondea).")]
         private AnimationCurve maxEnemies = Curve((0f, 0f), (0.12f, 0f), (0.2f, 1f), (0.45f, 2f), (0.75f, 3f), (0.9f, 4f), (1f, 4f));
+        [SerializeField, Tooltip("Cuántas naves de cada oleada son pesadas (se redondea; nunca más que el tamaño de la oleada).")]
+        private AnimationCurve heavyEnemies = Curve((0f, 0f), (0.749f, 0f), (0.75f, 1f), (1f, 1f));
         [SerializeField, Tooltip("Segundos entre apariciones dentro de una oleada.")]
         private AnimationCurve enemySpawnInterval = Curve((0f, 5f), (0.5f, 3f), (1f, 1.5f));
         [SerializeField, Tooltip("Segundos de calma después de eliminar (o perder de vista) a toda una oleada.")]
@@ -63,6 +65,7 @@ namespace NavesShooter.Core
         public AnimationCurve SmallCometCount => smallCometCount;
         public AnimationCurve SmallCometSpeed => smallCometSpeed;
         public AnimationCurve MaxEnemies => maxEnemies;
+        public AnimationCurve HeavyEnemies => heavyEnemies;
         public AnimationCurve EnemySpawnInterval => enemySpawnInterval;
         public AnimationCurve WaveBreak => waveBreak;
         public AnimationCurve EnemyFireRate => enemyFireRate;
@@ -96,5 +99,5 @@ namespace NavesShooter.Core
         }
     }
 
-    public enum RandomStream { Direction, LargeComets, Pickups }
+    public enum RandomStream { Direction, LargeComets, Pickups, Orbits }
 }

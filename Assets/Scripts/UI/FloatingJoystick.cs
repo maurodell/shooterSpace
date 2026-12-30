@@ -1,3 +1,4 @@
+using NavesShooter.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.OnScreen;
@@ -41,6 +42,7 @@ namespace NavesShooter.UI
         {
             zone = (RectTransform)transform;
             defaultPosition = joystickBase.anchoredPosition;
+            mode = GameSettings.FloatingJoystick ? Mode.Floating : Mode.Fixed;
             ApplyMode();
         }
 

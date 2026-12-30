@@ -7,7 +7,7 @@ namespace NavesShooter.Weapons
     // Proyectil con contorno neón. Rigidbody2D kinematic movido por velocidad y collider trigger: no empuja nada, solo
     // detecta. Vuelve a su pool al cumplir el tiempo de vida o al tocar cualquier collider (la matriz de colisiones
     // de layers decide con qué puede chocar); si lo tocado es `IDamageable` y está en `damageLayers`, antes le avisa
-    // del impacto. Si no (cometas grandes, casco de la nave nodriza; para el proyectil enemigo, también los cometas
+    // del impacto. Si no (cometas grandes; para el proyectil enemigo, también los cometas
     // chicos), avisa por `Blocked` para el destello. Lo usan el jugador (Projectile.prefab) y los enemigos (EnemyProjectile.prefab).
     [RequireComponent(typeof(Rigidbody2D), typeof(PolygonCollider2D), typeof(LineRenderer))]
     public class Projectile : MonoBehaviour
